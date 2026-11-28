@@ -44,6 +44,7 @@ const productRouter = express.Router();
  * /api/products:
  *   get:
  *     summary: Hakee kaikki myynnissä olevat tuotteet
+ *     tags: [Products]
  *     parameters:
  *       - in: query
  *         name: limit
@@ -132,6 +133,7 @@ productRouter
  * /api/products/{id}:
  *   get:
  *     summary: Hakee yksittäisen tuotteen ID:llä
+ *     tags: [Products]
  *     parameters:
  *       - in: path
  *         name: id

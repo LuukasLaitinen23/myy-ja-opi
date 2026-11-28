@@ -23,6 +23,7 @@ const categoryRouter = express.Router();
  * /api/categories:
  *   get:
  *     summary: Hakee kaikki tuotekategoriat
+ *  tags: [Categories]
  *     responses:
  *       200:
  *         description: Lista kategorioista
