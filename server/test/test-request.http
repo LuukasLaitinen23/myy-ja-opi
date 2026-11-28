@@ -251,3 +251,23 @@ Content-Type: application/json
 ### Poista kommentti
 DELETE {{baseUrl}}/comments/1
 Authorization: Bearer {{login.response.body.token}}
+
+
+### Hae tuotteen tykkäykset
+GET {{baseUrl}}/favorites/product/2
+
+### Hae käyttäjän tykätyt tuotteet
+GET {{baseUrl}}/favorites/user/1
+
+### Tykkää tuotteesta (vaatii tokenin)
+POST {{baseUrl}}/favorites
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "product_id": 2
+}
+
+### Poista tykkäys tuotteelta (vaatii tokenin)
+DELETE {{baseUrl}}/favorites/2
+Authorization: Bearer {{login.response.body.token}}

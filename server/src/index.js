@@ -9,6 +9,7 @@ import categoryRouter from './routes/category-routes.js';
 import commentRouter from './routes/comment-routes.js';
 import userRouter from './routes/user-routes.js';
 import authRouter from './routes/auth-routes.js';
+import favoriteRouter from './routes/favorite-routes.js';
 
 import {errorHandler, notFoundHandler} from './middlewares/error-handler.js';
 
@@ -63,6 +64,7 @@ app.use('/api/categories', categoryRouter);
 app.use('/api/comments', commentRouter);
 app.use('/api/users', userRouter);
 app.use('/api/auth', authRouter);
+app.use('/api/favorites', favoriteRouter);
 
 // oletusreitti kaikille http-pyynnöille, joille ei ole määritelty reittiä.
 app.use(notFoundHandler);
