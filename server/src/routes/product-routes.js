@@ -149,8 +149,77 @@ productRouter
  *             schema:
  *               $ref: '#/components/schemas/Product'
  *       404:
- *         description: Tuotetta ei löydy
+ *         description: Tuotetta ei löytynyt
+ *   put:
+ *     summary: Muokkaa olemassa olevaa tuotetta (vain oma ilmoitus tai admin)
+ *     tags: [Products]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: Tuotteen ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         multipart/form-data:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               title:
+ *                 type: string
+ *               category_id:
+ *                 type: integer
+ *               condition:
+ *                 type: integer
+ *               description:
+ *                 type: string
+ *               price:
+ *                 type: number
+ *               quantity:
+ *                 type: integer
+ *               street_address:
+ *                 type: string
+ *               city:
+ *                 type: string
+ *               postal_code:
+ *                 type: string
+ *               image:
+ *                 type: string
+ *                 format: binary
+ *     responses:
+ *       200:
+ *         description: Tuote päivitetty onnistuneesti
+ *       400:
+ *         description: Virheellinen pyyntö
+ *       401:
+ *         description: Kirjautuminen vaaditaan
+ *       404:
+ *         description: Tuotetta ei löytynyt tai ei käyttöoikeutta
+ *   delete:
+ *     summary: Poistaa tuotteen ID:llä (vain oma ilmoitus tai admin)
+ *     tags: [Products]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: Tuotteen ID
+ *     responses:
+ *       200:
+ *         description: Tuote poistettu onnistuneesti
+ *       401:
+ *         description: Kirjautuminen vaaditaan
+ *       404:
+ *         description: Tuotetta ei löytynyt tai ei käyttöoikeutta
  */
+
 productRouter
   .route('/:id')
   .get(getProductById)
