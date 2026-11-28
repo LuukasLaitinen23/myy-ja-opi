@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" type="text/css" href="src/style.css">
+  <script src="build/main.js" type="module"></script>
 </head>
 
 <body class="w-full flex flex-col items-center">
@@ -60,8 +61,8 @@
 
     <!-- content here -->
     <div class="flex flex-col items-center w-[60%] sm:w-[50%] lg:sticky lg:top-[15vh] lg:h-[75vh]">
-      <h1 id="product-title" class="text-2xl font-bold">Tavaran nimi</h1>
-      <img src="images/placeholder.jpg" id="product-big-img" class="w-full">
+      <h1 id="product-title" class="text-2xl font-bold"></h1>
+      <img src="images/placeholder.jpg" id="product-img" class="w-full">
     </div>
     <div class="gap-4 lg:w-[50vw]">
       <section class="flex flex-row justify-between">
@@ -90,9 +91,7 @@
 
       <section>
         <h2 class="text-2xl font-bold my-2">Kuvaus</h2>
-        <p id="product-description">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Animi facilis recusandae
-          reprehenderit. Aspernatur, libero. Consequatur repellat, delectus accusantium rerum, expedita facilis est
-          molestiae nisi quas aperiam, aliquid libero et odit!</p>
+        <p id="product-description"></p>
       </section>
 
       <section>
@@ -113,7 +112,7 @@
         <div id="product-seller-info" class="flex flex-row gap-3 bg-gray-200 p-3 rounded-full w-fit">
           <img src="images/user-svgrepo-com.svg" id="product-seller-avatar" class="bg-white size-12 rounded-full">
           <div>
-            <p>@<a id="product-seller-name" href="#">Myyjänkäyttis</a></p>
+            <p><a id="product-seller-name" href="#">Myyjänkäyttis</a></p>
             <p><span id="product-seller-rating">0</span> tähteä</p>
           </div>
           <button class="bg-blue-600 text-white rounded-full p-3
@@ -181,9 +180,6 @@
 
     </ul>
   </nav>
-
-
-
 </body>
 
 </html>
