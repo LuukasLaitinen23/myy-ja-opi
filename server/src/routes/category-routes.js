@@ -23,6 +23,7 @@ const categoryRouter = express.Router();
  * /api/categories:
  *   get:
  *     summary: Hakee kaikki tuotekategoriat
+ *     tags: [Categories]
  *     responses:
  *       200:
  *         description: Lista kategorioista
@@ -33,6 +34,7 @@ const categoryRouter = express.Router();
  *               items:
  *                 $ref: '#/components/schemas/Category'
  */
+
 categoryRouter.route('/').get(getCategories);
 
 export default categoryRouter;
