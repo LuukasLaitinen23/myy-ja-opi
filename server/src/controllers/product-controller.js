@@ -1,4 +1,10 @@
-import {listAllProducts, findProductById} from '../models/product-model.js';
+import {
+  listAllProducts,
+  findProductById,
+  addProduct,
+  modifyProduct,
+  deleteProduct as removeProduct,
+} from '../models/product-model.js';
 
 // Hakee kaikki tuotteet, joilla is_sold = false
 const getProducts = async (req, res) => {
@@ -25,4 +31,71 @@ const getProductById = async (req, res) => {
   res.json(product);
 };
 
-export {getProducts, getProductById};
+const postProduct = async (req, res, next) => {
+  try {
+    const newProduct = {
+      ...req.body,
+      user_id: req.user.user_id,
+      image: req.file ? req.file.filename : 'default_product.png',
+    };
+
+    const result = await addProduct(newProduct);
+    if (!result) {
+      const error = new Error('Tuotteen lisääminen epäonnistui');
+      error.status = 400;
+      return next(error);
+    }
+
+    res.status(201).json({
+      message: 'Uusi tuote lisätty',
+      result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const putProduct = async (req, res, next) => {
+  try {
+    const updatedProduct = {
+      ...req.body,
+      ...(req.file && {image: req.file.filename}),
+    };
+
+    const result = await modifyProduct(req.params.id, updatedProduct, req.user);
+    if (!result) {
+      const error = new Error('Product not found or unauthorized');
+      error.status = 404;
+      return next(error);
+    }
+    if (result.error) {
+      const error = new Error(result.error);
+      error.status = 400;
+      return next(error);
+    }
+    res.json(result);
+  } catch (error) {
+    next(error);
+  }
+};
+
+const deleteProduct = async (req, res, next) => {
+  try {
+    const result = await removeProduct(req.params.id, req.user);
+    if (!result) {
+      const error = new Error('Product not found or unauthorized');
+      error.status = 404;
+      return next(error);
+    }
+    if (result.error) {
+      const error = new Error(result.error);
+      error.status = 400;
+      return next(error);
+    }
+    res.json(result);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export {getProducts, getProductById, postProduct, putProduct, deleteProduct};
