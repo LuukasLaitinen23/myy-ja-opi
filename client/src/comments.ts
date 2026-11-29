@@ -1,4 +1,4 @@
-import { Comment } from "./types/comment_types";
+import { Comment } from "./types/comments_types";
 const apiUrl = "http://127.0.0.1:3000/api/"
 
 const getAllProductComments = async (product_id: number) => {
@@ -35,5 +35,6 @@ const renderComments = (comments: Comment[]) => {
     }
 }
 
+//testausta varten
 const comments = await getAllProductComments(1);
 renderComments(comments);
