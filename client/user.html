@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" type="text/css" href="src/style.css">
+  <script src="build/user.js" type="module"></script>
 </head>
 
 <body class="w-full flex flex-col items-center">
@@ -48,8 +49,9 @@
       hover:bg-blue-500
       active:bg-blue-700
       ">
-        <img class="rounded-full size-10 p-2" id="user-avatar" alt="User avatar" src="../images/user-svgrepo-com.svg">
-        <span id="user-name" class="nav-label">Anonyymi</span>
+        <img class="rounded-full size-10 p-2" id="nav-user-avatar" alt="User avatar"
+          src="../images/user-svgrepo-com.svg">
+        <span id="nav-user-name" class="nav-label">Anonyymi</span>
       </button>
 
     </nav>
@@ -64,7 +66,7 @@
         <img src="images/user-svgrepo-com.svg" id="user-avatar" class="size-20 rounded-full bg-white">
         <div>
           <p>@<span id="user-name">Käyttäjänimi</span></p>
-          <p><span id="user-f-name">Matti</span> <span id="user-l-name">Meikäläinen</span></p>
+          <p><span id="user-first-name">Etu</span> <span id="user-last-name">Suku</span></p>
           <p><span id="user-rating">0</span> tähteä</p>
         </div>
       </div>
