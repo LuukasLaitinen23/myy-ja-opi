@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" type="text/css" href="src/style.css">
-  <script src="build/product.js" type="module"></script>
+  <script src="build/comments.js" type="module"></script>
 </head>
 
 <body class="w-full flex flex-col items-center">
@@ -49,8 +49,9 @@
       hover:bg-blue-500
       active:bg-blue-700
       ">
-        <img class="rounded-full size-10 p-2" id="user-avatar" alt="User avatar" src="../images/user-svgrepo-com.svg">
-        <span id="user-name" class="nav-label">Anonyymi</span>
+        <img class="rounded-full size-10 p-2 bg-white" id="nav-user-avatar" alt="User avatar"
+          src="../images/user-svgrepo-com.svg">
+        <span id="nav-user-name" class="nav-label">Anonyymi</span>
       </button>
 
     </nav>
@@ -125,19 +126,7 @@
       <section class="">
         <h2 class="text-2xl font-bold my-2">Kommentit</h2>
 
-        <div id="product-comment-section">
-
-          <div id="comment-1" class="flex flex-row bg-gray-200 gap-2 p-3 rounded-3xl">
-            <img src="images/user-svgrepo-com.svg" id="comment-1-avatar" class="size-20 rounded-full bg-white">
-            <div>
-              @<a id="comment-1-username" href="#">Käyttäjä1</a>
-              <span id="comment-1-timestamp" class="text-gray-500">1.1.2026</span>
-              <p id="comment-1-body">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Placeat fuga atque
-                ratione laborum quibusdam
-                voluptatem, consequuntur autem eos dolorem voluptate ducimus natus dignissimos, ipsa facilis quisquam
-                aperiam rem reprehenderit tempora.</p>
-            </div>
-          </div>
+        <div id="product-comment-section" class="flex flex-col gap-2">
 
         </div>
 

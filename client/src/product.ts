@@ -16,9 +16,9 @@ const getProductById = async (id: number) => {
 
 const renderProductPage = (productData: Product) => {
     // define variables
-    const {product_id, title, condition, price, is_sold, image, street_address, city, postal_code, category_id, category_name, seller, created_at} = productData;
+    const {product_id, title, condition, price, is_sold, image, street_address, city, postal_code, category_id, category_name, seller} = productData;
     const description = productData.description || ""
-    const creationDate = new Date(created_at)
+    const creationDate = new Date(productData.created_at)
 
     // render info to page
     document.querySelector("#product-title")!.innerText = title;
