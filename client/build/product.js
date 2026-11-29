@@ -1,4 +1,17 @@
 const apiUrl = "http://127.0.0.1:3000/api/";
+const getAllProducts = async () => {
+    try {
+        const response = await fetch(`${apiUrl}products`);
+        if (!response.ok)
+            throw new Error('Invalid input!');
+        const jsonData = await response.json();
+        console.log(jsonData);
+        return jsonData;
+    }
+    catch (error) {
+        console.log(error);
+    }
+};
 const getProductById = async (id) => {
     try {
         const response = await fetch(`${apiUrl}products/${id}`);
@@ -10,6 +23,37 @@ const getProductById = async (id) => {
     }
     catch (error) {
         console.log(error);
+    }
+};
+const renderFrontpageProducts = (productsList) => {
+    const target = document.querySelector("#product-row");
+    for (const product of productsList) {
+        const { product_id, title, price, image } = product;
+        let cardHtml = `
+        <div class="product-card group" id="product-${product_id}-card">
+          <button id="product-${product_id}-heart"
+          class="absolute hidden
+          rounded-full
+          bg-white
+          text-stone-400
+          w-10
+          h-10
+          top-4
+          left-4
+          shadow-md
+          shadow-black/30
+          group-hover:block
+          hover:text-red-400
+          active:text-red-600">
+          <i class="fa-solid fa-heart"></i>
+          </button>
+          <img src="../images/${image}.png" alt="" aria-hidden="true" class="product-img">
+          <a class="product-name" href="products/${product_id}">${title}</a>
+          <span class="text-xl">${price}€</span>
+        </div>
+
+        `;
+        target.innerHTML += cardHtml;
     }
 };
 const renderProductPage = (productData) => {
@@ -62,7 +106,4 @@ const renderProductPage = (productData) => {
     document.querySelector("#product-seller-name").innerText = `@${seller}`;
     document.querySelector("#product-seller-name").href = `users/${seller}`;
 };
-// testausta että toimii
-const product = await getProductById(1);
-renderProductPage(product);
 export {};

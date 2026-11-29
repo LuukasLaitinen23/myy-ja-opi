@@ -38,7 +38,4 @@ const renderProductSeller = (userData: User) => {
     document.querySelector("#product-seller-avatar")!.src = `${avatar}`;
 }
 
-const user = await getUserById(1)
-renderProductSeller(user)
-
 export {}

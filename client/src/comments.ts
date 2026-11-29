@@ -35,6 +35,4 @@ const renderComments = (comments: Comment[]) => {
     }
 }
 
-//testausta varten
-const comments = await getAllProductComments(1);
-renderComments(comments);
+export{}

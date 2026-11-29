@@ -1,5 +1,3 @@
-import { User } from "./user_types"
-
 type Comment = {
     comment_id: number,
     content: string,
