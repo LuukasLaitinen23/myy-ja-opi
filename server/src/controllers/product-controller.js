@@ -1,14 +1,18 @@
 import {
   listAllProducts,
   findProductById,
+  searchProducts,
   addProduct,
   modifyProduct,
   deleteProduct as removeProduct,
 } from '../models/product-model.js';
 
-// Hakee kaikki tuotteet, joilla is_sold = false
-const getProducts = async (req, res) => {
-  const result = await listAllProducts(req.query.limit);
+// Hakee kaikki tuotteet, joilla is_sold = false / tai hakee tuotteita hakusanan perusteella
+const getProducts = async (req, res, next) => {
+  const {limit, search} = req.query;
+  const result = search
+    ? await searchProducts(search, limit)
+    : await listAllProducts(limit);
   if (!result.error) {
     res.json(result);
   } else {

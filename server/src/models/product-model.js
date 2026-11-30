@@ -85,6 +85,53 @@ const findProductById = async (id) => {
   }
 };
 
+// Hakee tuotteet hakusanalla otsikosta tai kuvauksesta
+const searchProducts = async (search, limit) => {
+  try {
+    let sqlQuery = `
+      SELECT
+        p.product_id,
+        p.title,
+        p.condition,
+        p.description,
+        p.price,
+        p.quantity,
+        p.is_sold,
+        p.image,
+        p.street_address,
+        p.city,
+        p.postal_code,
+        p.created_at,
+        p.category_id,
+        c.name AS category_name,
+        p.user_id,
+        u.username AS seller,
+        p.event_id,
+        e.title AS event_title
+      FROM products p
+      JOIN categories c ON p.category_id = c.category_id
+      JOIN users u ON p.user_id = u.user_id
+      LEFT JOIN events e ON p.event_id = e.event_id
+      WHERE p.is_sold = false
+      AND (p.title LIKE ? OR p.description LIKE ?)
+      ORDER BY p.created_at DESC`;
+
+    const wildcard = `%${search}%`;
+    const params = [wildcard, wildcard];
+
+    if (limit) {
+      sqlQuery += ' LIMIT ?';
+      params.push(parseInt(limit, 10));
+    }
+
+    const [rows] = await promisePool.query(sqlQuery, params);
+    return rows;
+  } catch (e) {
+    console.error('error', e.message);
+    return {error: e.message};
+  }
+};
+
 const addProduct = async (product) => {
   const {
     user_id,
@@ -208,6 +255,7 @@ const deleteProduct = async (id, currentUser) => {
 export {
   listAllProducts,
   findProductById,
+  searchProducts,
   addProduct,
   modifyProduct,
   deleteProduct,
