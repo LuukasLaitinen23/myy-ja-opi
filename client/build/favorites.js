@@ -1,16 +1,7 @@
+import { fetchData } from "./functions";
 const apiUrl = "http://127.0.0.1:3000/api/";
 const getAllUserFavorites = async (user_id) => {
-    try {
-        const response = await fetch(`${apiUrl}favorites/user/${user_id}`);
-        if (!response.ok)
-            throw new Error('Invalid input!');
-        const jsonData = await response.json();
-        console.log(jsonData);
-        return jsonData;
-    }
-    catch (error) {
-        console.log(error);
-    }
+    return await fetchData(`${apiUrl}favorites/user/${user_id}`);
 };
 const renderUserFavorites = (favesList) => {
     if (favesList.length > 0) {
@@ -30,4 +21,3 @@ const renderUserFavorites = (favesList) => {
 };
 // testausta
 renderUserFavorites(await getAllUserFavorites(1));
-export {};

@@ -1,17 +1,9 @@
+import { fetchData } from "./functions";
 import { User } from "./types/user_types";
 const apiUrl = "http://127.0.0.1:3000/api/"
 
 const getUserById = async (id: number) => {
-    try{
-        const response = await fetch(`${apiUrl}users/${id}`);
-        if (!response.ok) throw new Error('Invalid input!');
-        const jsonData = await response.json();
-        console.log(jsonData);
-        return jsonData
-
-    } catch (error){
-        console.log(error);
-    }
+    return await fetchData(`${apiUrl}users/${id}`);
 }
 
 const renderUserProfile = (userData: User) => {

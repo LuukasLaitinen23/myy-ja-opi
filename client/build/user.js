@@ -1,16 +1,7 @@
+import { fetchData } from "./functions";
 const apiUrl = "http://127.0.0.1:3000/api/";
 const getUserById = async (id) => {
-    try {
-        const response = await fetch(`${apiUrl}users/${id}`);
-        if (!response.ok)
-            throw new Error('Invalid input!');
-        const jsonData = await response.json();
-        console.log(jsonData);
-        return jsonData;
-    }
-    catch (error) {
-        console.log(error);
-    }
+    return await fetchData(`${apiUrl}users/${id}`);
 };
 const renderUserProfile = (userData) => {
     // variables
@@ -32,4 +23,3 @@ const renderProductSeller = (userData) => {
     document.querySelector("#product-seller-name").href = `users/${user_id}`;
     document.querySelector("#product-seller-avatar").src = `${avatar}`;
 };
-export {};

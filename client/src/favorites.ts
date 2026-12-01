@@ -1,18 +1,10 @@
+import { fetchData } from "./functions";
 import { Favorite } from "./types/favorites_type";
 
 const apiUrl = "http://127.0.0.1:3000/api/"
 
 const getAllUserFavorites = async (user_id: Number) => {
-    try{
-        const response = await fetch(`${apiUrl}favorites/user/${user_id}`);
-        if (!response.ok) throw new Error('Invalid input!');
-        const jsonData = await response.json();
-        console.log(jsonData);
-        return jsonData
-
-    } catch (error){
-        console.log(error);
-    }
+    return await fetchData(`${apiUrl}favorites/user/${user_id}`);
 }
 
 const renderUserFavorites = (favesList: Favorite[]) => {

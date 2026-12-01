@@ -1,31 +1,18 @@
 import { Product } from "./types/product_types";
+import { fetchData } from "./functions";
 const apiUrl = "http://127.0.0.1:3000/api/"
 
-const getAllProducts = async () => {
-    try{
-        const response = await fetch(`${apiUrl}products`);
-        if (!response.ok) throw new Error('Invalid input!');
-        const jsonData = await response.json();
-        console.log(jsonData);
-        return jsonData
+// requests to API
 
-    } catch (error){
-        console.log(error);
-    }
+const getAllProducts = async () => {
+    return await fetchData(`${apiUrl}products`)
 }
 
 const getProductById = async (product_id: number) => {
-    try{
-        const response = await fetch(`${apiUrl}products/${product_id}`);
-        if (!response.ok) throw new Error('Invalid input!');
-        const jsonData = await response.json();
-        console.log(jsonData);
-        return jsonData
-
-    } catch (error){
-        console.log(error);
-    }
+    return await fetchData(`${apiUrl}products/${product_id}`);
 }
+
+// render on pages
 
 const renderFrontpageProducts = (productsList: Product[]) => {
     const target = document.querySelector("#product-row")!;
@@ -133,6 +120,6 @@ const renderUsersProducts = (products: Product[], user_id: number) => {
     }
 }
 
-renderUsersProducts(await getAllProducts(), 2);
+console.log(await getProductById(1));
 
 export{}

@@ -1,18 +1,9 @@
+import { fetchData } from "./functions";
 const apiUrl = "http://127.0.0.1:3000/api/";
 const getAllProductComments = async (product_id) => {
-    try {
-        const response = await fetch(`${apiUrl}comments/product/${product_id}`);
-        if (!response.ok)
-            throw new Error('Invalid input!');
-        const jsonData = await response.json();
-        console.log(jsonData);
-        return jsonData;
-    }
-    catch (error) {
-        console.log(error);
-    }
+    return await fetchData(`${apiUrl}comments/product/${product_id}`);
 };
-const renderComments = (comments) => {
+const renderProductComments = (comments) => {
     const commentSection = document.querySelector("#product-comment-section");
     for (const comment of comments) {
         // variables
@@ -30,4 +21,3 @@ const renderComments = (comments) => {
         commentSection.innerHTML += commentHtml;
     }
 };
-export {};

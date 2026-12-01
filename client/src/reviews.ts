@@ -1,16 +1,9 @@
+import { fetchData } from "./functions";
+
 const apiUrl = "http://127.0.0.1:3000/api/"
 
 const getUserReceivedReviews = async (user_id: number) => {
-    try{
-        const response = await fetch(`${apiUrl}reviews/seller/${user_id}`);
-        if (!response.ok) throw new Error('Invalid input!');
-        const jsonData = await response.json();
-        console.log(jsonData);
-        return jsonData
-
-    } catch (error){
-        console.log(error);
-    }
+    return await fetchData(`${apiUrl}reviews/seller/${user_id}`);
 }
 
 const renderUserPageReviews = (reviews: Review[]) => {
