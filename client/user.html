@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" type="text/css" href="src/style.css">
-  <script src="build/product.js" type="module"></script>
+  <script src="build/reviews.js" type="module"></script>
 </head>
 
 <body class="w-full flex flex-col items-center">
@@ -100,8 +100,7 @@
       <h2 id="user-selling" class="text-3xl font-bold">Käyttäjä myy</h2>
       <!-- mitä käyttäjä myy -->
 
-      <div id="user-selling-container"
-        class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 text-lg text-gray-500
+      <div id="user-selling-container" class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 text-lg text-gray-500
         [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 
         Ei tuotteita.
@@ -114,8 +113,7 @@
       <h2 id="user-favorites" class="text-3xl font-bold">Käyttäjän suosikit</h2>
       <!-- mistä tuotteista tämä käyttäjä on tykännyt -->
 
-      <div id="user-favorites-container"
-        class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 text-lg text-gray-500
+      <div id="user-favorites-container" class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 text-lg text-gray-500
         [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 
         Ei tuotteita.
@@ -137,41 +135,15 @@
             <i class="fa-regular fa-star text-gray-300"></i>
           </div>
           <span id="rating-average" class="font-bold">0.0</span>
-          <span id="rating-count" class="text-gray-500">(0 arvostelua)</span>
+          <span id="rating-count" class="text-gray-500">(<span id="rating-amount">0</span> arvostelua)</span>
         </div>
       </div>
       <!-- käyttäjän saamat arvostelut muilta -->
 
-      <div id="reviews-container"
-        class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3
+      <div id="reviews-container" class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3
         [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 
-        <div class="review-card flex flex-row items-center gap-4 bg-white p-4 shadow-md rounded-3xl min-w-[260px]"
-          data-stars="0">
-          <img src="images/user-svgrepo-com.svg" alt="Arvostelijan kuva" class="bg-gray-100 p-1 size-14 rounded-full">
-          <div class="text-lg">
-            <p class="font-semibold">@<span class="review-user">Käyttäjänimi</span></p>
-            <p><span class="review-stars">0</span>/5 tähteä</p>
-          </div>
-        </div>
-
-        <div class="review-card flex flex-row items-center gap-4 bg-white p-4 shadow-md rounded-3xl min-w-[260px]"
-          data-stars="0">
-          <img src="images/user-svgrepo-com.svg" alt="Arvostelijan kuva" class="bg-gray-100 p-1 size-14 rounded-full">
-          <div class="text-lg">
-            <p class="font-semibold">@<span class="review-user">Käyttäjänimi</span></p>
-            <p><span class="review-stars">0</span>/5 tähteä</p>
-          </div>
-        </div>
-
-        <div class="review-card flex flex-row items-center gap-4 bg-white p-4 shadow-md rounded-3xl min-w-[260px]"
-          data-stars="0">
-          <img src="images/user-svgrepo-com.svg" alt="Arvostelijan kuva" class="bg-gray-100 p-1 size-14 rounded-full">
-          <div class="text-lg">
-            <p class="font-semibold">@<span class="review-user">Käyttäjänimi</span></p>
-            <p><span class="review-stars">0</span>/5 tähteä</p>
-          </div>
-        </div>
+        Ei arvosteluja.
 
       </div>
     </section>
@@ -216,23 +188,6 @@
     </ul>
   </nav>
 
-  <script>
-    // Arvostelujen keskiarvo ja tähdet
-    const reviews = document.querySelectorAll('.review-card');
-    const total = [...reviews].reduce((sum, r) => sum + Number(r.dataset.stars || 0), 0);
-    const average = reviews.length ? total / reviews.length : 0;
-
-    document.getElementById('rating-average').textContent = average.toFixed(1);
-    document.getElementById('rating-count').textContent = `(${reviews.length} arvostelua)`;
-    document.getElementById('user-rating').textContent = average.toFixed(1);
-
-    const filled = Math.round(average);
-    document.querySelectorAll('#rating-stars i').forEach((star, i) => {
-      star.className = i < filled
-        ? 'fa-solid fa-star text-yellow-400'
-        : 'fa-regular fa-star text-gray-300';
-    });
-  </script>
-
 </body>
+
 </html>

@@ -7,9 +7,9 @@ const renderUserProfile = (userData) => {
     // variables
     const { username, first_name, last_name, avatar } = userData;
     // user card
-    document.querySelector("#user-name").innerText = username;
-    document.querySelector("#user-first-name").innerText = first_name;
-    document.querySelector("#user-last-name").innerText = last_name;
+    document.querySelector("#user-name").textContent = username;
+    document.querySelector("#user-first-name").textContent = first_name;
+    document.querySelector("#user-last-name").textContent = last_name;
     // avatar?
     if (avatar) {
         document.querySelector("#user-avatar").src = avatar;
@@ -19,7 +19,7 @@ const renderProductSeller = (userData) => {
     // variables
     const { user_id, username, avatar } = userData;
     // user card
-    document.querySelector("#product-seller-name").innerText = `@${username}`;
+    document.querySelector("#product-seller-name").textContent = `@${username}`;
     document.querySelector("#product-seller-name").href = `users/${user_id}`;
     document.querySelector("#product-seller-avatar").src = `${avatar}`;
 };
