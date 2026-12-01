@@ -125,7 +125,6 @@ header button:first-child:hover {
   height: 38px;
   width: 38px;
   padding: 7px;*/
-  background-color: var(--primary-soft);
   object-fit: contain;
 }
 
