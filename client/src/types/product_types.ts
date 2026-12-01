@@ -1,5 +1,6 @@
 type Product = {
     product_id: number,
+    user_id: number,
     title: string,
     condition: number,
     description?: string,

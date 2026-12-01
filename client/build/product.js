@@ -12,9 +12,9 @@ const getAllProducts = async () => {
         console.log(error);
     }
 };
-const getProductById = async (id) => {
+const getProductById = async (product_id) => {
     try {
-        const response = await fetch(`${apiUrl}products/${id}`);
+        const response = await fetch(`${apiUrl}products/${product_id}`);
         if (!response.ok)
             throw new Error('Invalid input!');
         const jsonData = await response.json();
@@ -106,4 +106,20 @@ const renderProductPage = (productData) => {
     document.querySelector("#product-seller-name").innerText = `@${seller}`;
     document.querySelector("#product-seller-name").href = `users/${seller}`;
 };
+const renderUsersProducts = (products, user_id) => {
+    const sellingContainer = document.querySelector("#user-selling-container");
+    sellingContainer.innerHTML = "";
+    // filter to only this user
+    const usersProducts = products.filter((product) => product.user_id == user_id);
+    for (const product of usersProducts) {
+        const { product_id, image, title, price } = product;
+        const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px]">
+          <img id="card-${product_id}-img" src="${image}.png" class="w-full">
+          <a id="card-${product_id}-title" class="font-bold text-lg" href="product/${product_id}">${title}</a>
+          <p class="text-lg">${price}€</p>
+        </div>`;
+        sellingContainer.innerHTML += cardHtml;
+    }
+};
+renderUsersProducts(await getAllProducts(), 2);
 export {};
