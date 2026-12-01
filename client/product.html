@@ -66,28 +66,31 @@
       <img src="images/placeholder.jpg" id="product-img" class="w-full">
     </div>
     <div class="gap-4 lg:w-[50vw]">
-      <section class="flex flex-row gap-2 justify-between">
-        <div>
-          <p id="product-sold-status" class="text-md">Myydään</p>
-          <!-- teksti muutetaan "myyty" jos on saatu myydyksi -->
-          <p class="text-xl"><span id="product-price">0</span>€</p>
-        </div>
+      <div>
+        <p id="product-sold-status" class="text-md">Myydään</p>
+        <!-- teksti muutetaan "myyty" jos on saatu myydyksi -->
+        <p class="text-xl"><span id="product-price">0</span>€</p>
+      </div>
+      <section class="flex flex-row gap-2">
 
-        <div>
-          <button id="purchase-btn" class="bg-blue-600 text-white rounded-full p-3
-          shadow-md
-          shadow-black/10
-          hover:bg-blue-500
-          active:bg-blue-700">Lisää ostoskoriin</button>
-          <button id="like-btn" class="rounded-full
-          bg-white
-          text-stone-400
-          shadow-md
-          shadow-black/10
-          hover:text-red-400
-          p-3
-          active:text-red-600"><i class="fa-solid fa-heart"></i> <span class="text-black">Tykkää</span></button>
-        </div>
+        <!-- näkyy vain käyttäjälle itselle -->
+        <button class="flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700"
+          id="user-edit-btn"><i class="fa-solid fa-pen-to-square"></i><span class="hidden md:block">
+            Muokkaa</span></button>
+
+        <!-- näkyy muille käyttäjille -->
+        <button id="purchase-btn" class="flex flex-row items-center gap-2 bg-blue-600 text-white rounded-xl p-3
+          active:bg-blue-700"><i class="fa-solid fa-cart-shopping"></i><span class="hidden md:block"> Lisää
+            ostoskoriin</span></button>
+        <button id="like-btn" class="flex flex-row items-center gap-2
+          rounded-xl
+          bg-red-100 p-3
+          text-red-300
+          active:text-red-600"><i class="fa-solid fa-heart"></i> <span class="text-black hidden md:block">
+            Tykkää</span></button>
+        <button class="flex flex-row items-center gap-2 bg-red-600 rounded-xl text-white p-3 active:bg-red-700"
+          id="user-report-btn"><i class="fa-solid fa-triangle-exclamation"></i><span class="hidden md:block">
+            Raportoi</span></button>
       </section>
 
       <section>
@@ -116,9 +119,10 @@
             <p><a id="product-seller-name" href="#">Myyjänkäyttis</a></p>
             <p><span id="product-seller-rating">0</span> tähteä</p>
           </div>
-          <button class="bg-blue-600 text-white rounded-full p-3
+          <button class="flex flex-row items-center gap-2
+          bg-blue-600 text-white rounded-full p-3
           hover:bg-blue-500
-          active:bg-blue-700" id="purchase-btn">Arvostele</button>
+          active:bg-blue-700" id="purchase-btn"><i class="fa-solid fa-ranking-star"></i> Arvostele</button>
         </div>
 
       </section>
