@@ -19,7 +19,7 @@ const renderFrontpageProducts = (productsList: Product[]) => {
     for (const product of productsList) {
         const {product_id, title, price, image} = product;
         let cardHtml = `
-        <div class="product-card group" id="product-${product_id}-card">
+        <div class="flex flex-col bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] product-card group" id="product-${product_id}-card">
           <button id="product-${product_id}-heart"
           class="absolute hidden
           rounded-full
@@ -36,7 +36,7 @@ const renderFrontpageProducts = (productsList: Product[]) => {
           active:text-red-600">
           <i class="fa-solid fa-heart"></i>
           </button>
-          <img src="../images/${image}.png" alt="" aria-hidden="true" class="product-img">
+          <img src="../images/${image}.png" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-cover">
           <a class="product-name" href="products/${product_id}">${title}</a>
           <span class="text-xl">${price}€</span>
         </div>
@@ -110,8 +110,8 @@ const renderUsersProducts = (products: Product[], user_id: number) => {
         const usersProducts = products.filter((product) => product.user_id == user_id)
         for (const product of usersProducts) {
             const {product_id, image, title, price} = product;
-            const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px]">
-            <img id="card-${product_id}-img" src="${image}.png" class="w-full">
+            const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white text-black shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px]">
+            <img id="card-${product_id}-img" src="${image}.png" class="w-[100%] h-auto aspect-square rounded-2xl object-cover">
             <a id="card-${product_id}-title" class="font-bold text-lg" href="product/${product_id}">${title}</a>
             <p class="text-lg">${price}€</p>
             </div>`
@@ -120,6 +120,7 @@ const renderUsersProducts = (products: Product[], user_id: number) => {
     }
 }
 
-console.log(await getProductById(1));
+const products: Product[] = await getAllProducts()
+renderUsersProducts(products, 1);
 
 export{}
