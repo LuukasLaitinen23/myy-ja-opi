@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fi">
 
 <head>
   <meta charset="UTF-8">
@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" type="text/css" href="src/style.css">
-  <script src="build/reviews.js" type="module"></script>
+  <script src="build/product.js" type="module"></script>
 </head>
 
 <body class="w-full flex flex-col items-center">
@@ -32,15 +32,26 @@
       <button class="flex flex-row items-center gap-2
       rounded-full bg-orange-400 text-purple-950 p-3
       hover:bg-orange-300
-      active:bg-orange-500"><i class="fa-solid fa-sack-dollar"></i><span class="nav-label">Myy</span></button>
+      active:bg-orange-500">
+        <i class="fa-solid fa-sack-dollar"></i>
+        <span class="nav-label">Myy</span>
+      </button>
+
       <button class="flex flex-row items-center gap-2
       rounded-full bg-transparent text-white p-3
       hover:bg-blue-500
-      active:bg-blue-700"><i class="fa-solid fa-cart-shopping"></i><span class="nav-label">Ostoskori</span></button>
+      active:bg-blue-700">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="nav-label">Ostoskori</span>
+      </button>
+
       <button class="flex flex-row items-center gap-2
       rounded-full bg-transparent text-white p-3
       hover:bg-blue-500
-      active:bg-blue-700"><i class="fa-solid fa-bell"></i><span class="nav-label">Ilmoitukset</span></button>
+      active:bg-blue-700">
+        <i class="fa-solid fa-bell"></i>
+        <span class="nav-label">Ilmoitukset</span>
+      </button>
 
       <button class="
       flex items-center gap-2
@@ -58,59 +69,109 @@
 
   </header>
 
-  <main class="w-[92%] max-w-6xl mx-auto mb-20 px-2 py-6 flex flex-col items-center gap-8">
+  <main class="w-full max-w-6xl self-start items-stretch mb-32 px-5 py-8 md:pl-16 md:pr-24 flex flex-col gap-12">
 
-    <!-- content here -->
+    <!-- Käyttäjän tiedot -->
     <section>
-      <div id="user-info" class="flex flex-row gap-3 bg-gray-200 p-3 rounded-xl w-fit">
-        <img src="images/user-svgrepo-com.svg" id="user-avatar" class="size-20 rounded-full bg-white">
-        <div>
-          <p>@<span id="user-name">Käyttäjänimi</span></p>
+      <div id="user-info" class="flex flex-row items-center gap-5 bg-gray-200 p-5 rounded-2xl w-fit">
+        <img src="images/user-svgrepo-com.svg" id="user-avatar" alt="Käyttäjän kuva"
+          class="size-24 rounded-full bg-white p-2">
+        <div class="flex flex-col gap-1 text-lg">
+          <p class="text-2xl font-bold">@<span id="user-name">Käyttäjänimi</span></p>
           <p><span id="user-first-name">Etu</span> <span id="user-last-name">Suku</span></p>
-          <p><span id="user-rating">0</span> tähteä</p>
+          <p><i class="fa-solid fa-star text-yellow-400"></i> <span id="user-rating">0.0</span> tähteä</p>
         </div>
       </div>
-
     </section>
 
     <section>
-      <!-- näkyy vain käyttäjälle itselle -->
-      <button class="bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700" id="user-edit-btn"><i
-          class="fa-solid fa-pen-to-square"></i>Muokkaa
-        tietoja</button>
+      <button class="bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700" id="user-edit-btn">
+        <i class="fa-solid fa-pen-to-square"></i>Muokkaa tietoja
+      </button>
+
       <!-- näkyy muille käyttäjille -->
-      <button class="bg-red-600 rounded-xl text-white p-3 active:bg-red-700" id="user-report-btn"><i
-          class="fa-solid fa-triangle-exclamation"></i>Raportoi</button>
+      <button class="bg-red-600 rounded-xl text-white p-3 active:bg-red-700" id="user-report-btn">
+        <i class="fa-solid fa-triangle-exclamation"></i>Raportoi
+      </button>
     </section>
 
-    <section class="w-full">
-      <h2 id="user-selling" class="text-2xl font-bold my-2">Käyttäjä myy</h2>
+    <!-- Käyttäjä myy -->
+    <section class="w-full flex flex-col gap-4">
+      <h2 id="user-selling" class="text-3xl font-bold">Käyttäjä myy</h2>
       <!-- mitä käyttäjä myy -->
 
-      <div id="user-selling-container" class="overflow-x-scroll flex flex-row flex-nowrap gap-2 w-full p-3">
+      <div id="user-selling-container"
+        class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 text-lg text-gray-500
+        [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 
         Ei tuotteita.
 
       </div>
     </section>
 
-    <section class="w-full">
-      <h2 id="user-favorites" class="text-2xl font-bold my-2">Käyttäjän suosikit</h2>
+    <!-- Suosikit -->
+    <section class="w-full flex flex-col gap-4">
+      <h2 id="user-favorites" class="text-3xl font-bold">Käyttäjän suosikit</h2>
       <!-- mistä tuotteista tämä käyttäjä on tykännyt -->
 
-      <div id="user-favorites-container" class="overflow-x-scroll flex flex-row flex-nowrap gap-2 w-full p-3">
+      <div id="user-favorites-container"
+        class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 text-lg text-gray-500
+        [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 
         Ei tuotteita.
 
       </div>
     </section>
 
-    <section class="w-full">
-      <h2 id="user-reviews" class="text-2xl font-bold my-2">Saadut arvostelut</h2>
-      <!-- käyttäjän saamat arvostelut muilta -->
-      <div id="user-reviews-container" class="overflow-x-scroll flex flex-row flex-nowrap gap-2 w-full p-3">
+    <!-- Arvostelut -->
+    <section class="w-full flex flex-col gap-4">
 
-        Ei arvosteluja.
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <h2 id="user-reviews" class="text-3xl font-bold">Saadut arvostelut</h2>
+        <div class="flex items-center gap-2 text-lg">
+          <div id="rating-stars" class="flex gap-1">
+            <i class="fa-regular fa-star text-gray-300"></i>
+            <i class="fa-regular fa-star text-gray-300"></i>
+            <i class="fa-regular fa-star text-gray-300"></i>
+            <i class="fa-regular fa-star text-gray-300"></i>
+            <i class="fa-regular fa-star text-gray-300"></i>
+          </div>
+          <span id="rating-average" class="font-bold">0.0</span>
+          <span id="rating-count" class="text-gray-500">(0 arvostelua)</span>
+        </div>
+      </div>
+      <!-- käyttäjän saamat arvostelut muilta -->
+
+      <div id="reviews-container"
+        class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3
+        [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+
+        <div class="review-card flex flex-row items-center gap-4 bg-white p-4 shadow-md rounded-3xl min-w-[260px]"
+          data-stars="0">
+          <img src="images/user-svgrepo-com.svg" alt="Arvostelijan kuva" class="bg-gray-100 p-1 size-14 rounded-full">
+          <div class="text-lg">
+            <p class="font-semibold">@<span class="review-user">Käyttäjänimi</span></p>
+            <p><span class="review-stars">0</span>/5 tähteä</p>
+          </div>
+        </div>
+
+        <div class="review-card flex flex-row items-center gap-4 bg-white p-4 shadow-md rounded-3xl min-w-[260px]"
+          data-stars="0">
+          <img src="images/user-svgrepo-com.svg" alt="Arvostelijan kuva" class="bg-gray-100 p-1 size-14 rounded-full">
+          <div class="text-lg">
+            <p class="font-semibold">@<span class="review-user">Käyttäjänimi</span></p>
+            <p><span class="review-stars">0</span>/5 tähteä</p>
+          </div>
+        </div>
+
+        <div class="review-card flex flex-row items-center gap-4 bg-white p-4 shadow-md rounded-3xl min-w-[260px]"
+          data-stars="0">
+          <img src="images/user-svgrepo-com.svg" alt="Arvostelijan kuva" class="bg-gray-100 p-1 size-14 rounded-full">
+          <div class="text-lg">
+            <p class="font-semibold">@<span class="review-user">Käyttäjänimi</span></p>
+            <p><span class="review-stars">0</span>/5 tähteä</p>
+          </div>
+        </div>
 
       </div>
     </section>
@@ -144,7 +205,9 @@
       </li>
 
       <li>
-        <a href="#" class="flex flex-col items-center gap-1 text-[11px] font-medium text-blue-600">
+        <!-- aktiivinen sivu: tumma pyöreä tausta -->
+        <a href="#" aria-current="page"
+          class="flex flex-col items-center gap-1 rounded-full bg-blue-600/20 px-5 py-2 text-[11px] font-semibold text-blue-800">
           <i class="fa-solid fa-user text-xl"></i>
           Oma käyttäjä
         </a>
@@ -153,8 +216,23 @@
     </ul>
   </nav>
 
+  <script>
+    // Arvostelujen keskiarvo ja tähdet
+    const reviews = document.querySelectorAll('.review-card');
+    const total = [...reviews].reduce((sum, r) => sum + Number(r.dataset.stars || 0), 0);
+    const average = reviews.length ? total / reviews.length : 0;
 
+    document.getElementById('rating-average').textContent = average.toFixed(1);
+    document.getElementById('rating-count').textContent = `(${reviews.length} arvostelua)`;
+    document.getElementById('user-rating').textContent = average.toFixed(1);
+
+    const filled = Math.round(average);
+    document.querySelectorAll('#rating-stars i').forEach((star, i) => {
+      star.className = i < filled
+        ? 'fa-solid fa-star text-yellow-400'
+        : 'fa-regular fa-star text-gray-300';
+    });
+  </script>
 
 </body>
-
 </html>
