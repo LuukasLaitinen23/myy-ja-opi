@@ -66,7 +66,7 @@
       <p class="text-gray-600">Tähdellä merkityt kentät ovat pakollisia.</p>
     </div>
 
-       <!-- Kuva -->
+    <!-- Kuva -->
     <div class="flex flex-col gap-3 w-full">
       <span class="text-xl font-bold">Kuva*</span>
       <img src="images/placeholder.jpg" id="product-big-img"
@@ -95,7 +95,7 @@
     <div class="flex flex-col gap-3 w-full">
       <label for="price" class="text-xl font-bold">Hinta*</label>
       <div class="relative w-44">
-        <input id="price" name="price" type="number" placeholder="0" min="1" required
+        <input id="price" name="price" type="number" placeholder="0" step="0.01" min="0.01" required
           class="w-full rounded-xl border-2 border-gray-300 p-3 pr-10 text-lg focus:border-blue-600 focus:outline-none
           [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
         <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-lg text-gray-500">€</span>
@@ -126,39 +126,45 @@
             <input class="peer sr-only" type="radio" id="cond-1" name="condition" value="1" data-label="Uusi">
             <label for="cond-1"
               class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Uusi</label>
-            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Käyttämätön, ei kulumia. Mahdollisesti alkuperäispakkauksessa.</p>
+            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Käyttämätön, ei kulumia. Mahdollisesti
+              alkuperäispakkauksessa.</p>
           </div>
 
           <div>
             <input class="peer sr-only" type="radio" id="cond-2" name="condition" value="2" data-label="Erinomainen">
             <label for="cond-2"
               class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Erinomainen</label>
-            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Käytetty vähän, ei näkyviä vikoja tai kulumia.</p>
+            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Käytetty vähän, ei näkyviä vikoja tai kulumia.
+            </p>
           </div>
 
           <div>
             <input class="peer sr-only" type="radio" id="cond-3" name="condition" value="3" data-label="Hyvä">
             <label for="cond-3"
               class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Hyvä</label>
-            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Normaalia käyttöjälkeä, toimii täysin moitteettomasti.</p>
+            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Normaalia käyttöjälkeä, toimii täysin
+              moitteettomasti.</p>
           </div>
 
           <div>
             <input class="peer sr-only" type="radio" id="cond-4" name="condition" value="4" data-label="Kohtalainen">
             <label for="cond-4"
               class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Kohtalainen</label>
-            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Selvää kulumista tai pieniä vikoja, mutta käyttökelpoinen.</p>
+            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Selvää kulumista tai pieniä vikoja, mutta
+              käyttökelpoinen.</p>
           </div>
 
           <div>
             <input class="peer sr-only" type="radio" id="cond-5" name="condition" value="5" data-label="Huono">
             <label for="cond-5"
               class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Huono</label>
-            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Paljon kulumista tai vikoja. Kerro tarkemmin kuvauksessa.</p>
+            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Paljon kulumista tai vikoja. Kerro tarkemmin
+              kuvauksessa.</p>
           </div>
 
         </div>
-        <button type="button" id="condition-done" class="mt-6 w-full rounded-2xl bg-blue-600 p-3 text-white text-lg">Valmis</button>
+        <button type="button" id="condition-done"
+          class="mt-6 w-full rounded-2xl bg-blue-600 p-3 text-white text-lg">Valmis</button>
       </dialog>
     </div>
 
@@ -189,7 +195,8 @@
         class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
     </div>
 
-    <input type="submit" value="Myy" class="w-full bg-blue-600 p-4 rounded-2xl text-white text-lg font-semibold cursor-pointer">
+    <input type="submit" value="Myy"
+      class="w-full bg-blue-600 p-4 rounded-2xl text-white text-lg font-semibold cursor-pointer">
   </form>
 
   <nav
