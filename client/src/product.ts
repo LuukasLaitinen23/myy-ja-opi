@@ -116,18 +116,20 @@ const renderProductPage = (productData: Product) => {
 }
 
 const renderUsersProducts = (products: Product[], user_id: number) => {
-    const sellingContainer = document.querySelector("#user-selling-container")!;
-    sellingContainer.innerHTML = ""
-    // filter to only this user
-    const usersProducts = products.filter((product) => product.user_id == user_id)
-    for (const product of usersProducts) {
-        const {product_id, image, title, price} = product;
-        const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px]">
-          <img id="card-${product_id}-img" src="${image}.png" class="w-full">
-          <a id="card-${product_id}-title" class="font-bold text-lg" href="product/${product_id}">${title}</a>
-          <p class="text-lg">${price}€</p>
-        </div>`
-        sellingContainer.innerHTML += cardHtml;
+    if (products.length > 0) {
+        const sellingContainer = document.querySelector("#user-selling-container")!;
+        sellingContainer.innerHTML = ""
+        // filter to only this user
+        const usersProducts = products.filter((product) => product.user_id == user_id)
+        for (const product of usersProducts) {
+            const {product_id, image, title, price} = product;
+            const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px]">
+            <img id="card-${product_id}-img" src="${image}.png" class="w-full">
+            <a id="card-${product_id}-title" class="font-bold text-lg" href="product/${product_id}">${title}</a>
+            <p class="text-lg">${price}€</p>
+            </div>`
+            sellingContainer.innerHTML += cardHtml;
+        }
     }
 }
 
