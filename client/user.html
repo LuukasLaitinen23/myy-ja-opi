@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" type="text/css" href="src/style.css">
-  <script src="build/user.js" type="module"></script>
+  <script src="build/favorites.js" type="module"></script>
 </head>
 
 <body class="w-full flex flex-col items-center">
@@ -74,7 +74,7 @@
     </section>
 
     <section class="w-full">
-      <h2 id="user-selling" class="text-2xl font-bold my-2">Myynnissä nyt</h2>
+      <h2 id="user-selling" class="text-2xl font-bold my-2">Käyttäjä myy</h2>
       <!-- mitä käyttäjä myy -->
 
       <div class="overflow-x-scroll flex flex-row flex-nowrap gap-2 w-full p-3">
@@ -99,26 +99,12 @@
     </section>
 
     <section class="w-full">
-      <h2 id="user-favorites" class="text-2xl font-bold my-2">Omat suosikit</h2>
+      <h2 id="user-favorites" class="text-2xl font-bold my-2">Käyttäjän suosikit</h2>
       <!-- mistä tuotteista tämä käyttäjä on tykännyt -->
 
-      <div class="overflow-x-scroll flex flex-row flex-nowrap gap-2 w-full p-3">
+      <div id="user-favorites-container" class="overflow-x-scroll flex flex-row flex-nowrap gap-2 w-full p-3">
 
-        <div id="card-1" class="flex flex-col bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px]">
-          <img id="card-1-img" src="images/placeholder.png" class="w-full">
-          <a id="card-1-title" class="font-bold text-lg" href="#">Tuotteen nimi</a>
-          <p class="text-lg"><span id="card-1-price">0</span>€</p>
-        </div>
-        <div id="card-2" class="flex flex-col bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px]">
-          <img id="card-2-img" src="images/placeholder.png" class="w-full">
-          <a id="card-2-title" class="font-bold text-lg" href="#">Tuotteen nimi</a>
-          <p class="text-lg"><span id="card-2-price">0</span>€</p>
-        </div>
-        <div id="card-3" class="flex flex-col bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px]">
-          <img id="card-3-img" src="images/placeholder.png" class="w-full">
-          <a id="card-3-title" class="font-bold text-lg" href="#">Tuotteen nimi</a>
-          <p class="text-lg"><span id="card-3-price">0</span>€</p>
-        </div>
+
 
       </div>
     </section>

@@ -115,5 +115,4 @@ const renderProductPage = (productData: Product) => {
     document.querySelector("#product-seller-name")!.href = `users/${seller}`;
 }
 
-
 export{}
