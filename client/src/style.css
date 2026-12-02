@@ -338,3 +338,36 @@ header {
     padding-bottom: calc(112px + env(safe-area-inset-bottom));
   }
 }
+
+/* Etusivun tuoteruudukko */
+#product-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Tuotekortit */
+#product-row .product-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+/* Tuotteiden kuvat */
+#product-row .product-card img {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+}
+
+/* Tabletit ja tietokoneet */
+@media (min-width: 768px) {
+    #product-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
