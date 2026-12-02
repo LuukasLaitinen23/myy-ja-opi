@@ -1,3 +1,4 @@
+import { initLoginForm } from "./authentication";
 import { getAllProductComments, renderProductComments } from "./comments";
 import { getAllUserFavorites, renderUserFavorites } from "./favorites";
 import { getAllProducts, getProductById, renderFrontpageProducts, renderProductPage, renderUsersProducts } from "./product";
@@ -8,7 +9,8 @@ const url = new URL(window.location.href);
 const pathname: string = url.pathname.split("/")[1];
 const id = url.search.split("=")[1];
 
-if (pathname == "index.html") {
+if (pathname == "index.html" || pathname == "") {
+    console.log("FRON TPAGE")
     renderFrontpageProducts(await getAllProducts());
 }
 
@@ -23,4 +25,8 @@ if (pathname == "user.html" && id) {
     renderUserFavorites(await getAllUserFavorites(id));
     renderUserPageReviews(await getUserReceivedReviews(id));
     calculateUserReviewAverages();
+}
+
+if (pathname == "login.html") {
+    initLoginForm();
 }
