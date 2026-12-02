@@ -1,5 +1,5 @@
-import { fetchData } from "./functions";
-import { apiUrl } from "./variables";
+import { fetchData } from "./functions.js";
+import { apiUrl } from "./variables.js";
 const getAllProductComments = async (product_id) => {
     return await fetchData(`${apiUrl}comments/product/${product_id}`);
 };
