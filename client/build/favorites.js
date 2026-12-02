@@ -11,8 +11,10 @@ const renderUserFavorites = (favesList) => {
             const { title, image, price, product_id } = fave;
             console.log(title, image, price, product_id);
             const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 w-[200px]">
-            <img id="card-${product_id}-img" src="${imgUrl}${image}" class="w-full">
-            <a id="card-${product_id}-title" class="font-bold text-lg text-black" href="product.html?=${product_id}">${title}</a>
+            <a id="card-${product_id}-title" class="font-bold text-lg text-black" href="product.html?=${product_id}">
+            <img id="card-${product_id}-img" src="${imgUrl}${image}" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
+            ${title}
+            </a>
             <p class="text-lg text-blue-600"><span id="card-${product_id}-price">${price}</span>€</p>
             </div>`;
             favoritesContainer.innerHTML += cardHtml;
