@@ -5,7 +5,7 @@ import { calculateUserReviewAverages, getUserReceivedReviews, renderUserPageRevi
 import { getUserById, renderUserProfile } from "./user";
 
 const url = new URL(window.location.href);
-const pathname = url.pathname.split("/")[1];
+const pathname: string = url.pathname.split("/")[1];
 const id = url.search.split("=")[1];
 
 if (pathname == "index.html") {

@@ -11,9 +11,9 @@ const getProductById = async (product_id) => {
 const renderFrontpageProducts = (productsList) => {
     const target = document.querySelector("#product-row");
     for (const product of productsList) {
-        const { product_id, title, price, image } = product;
+        const { product_id, title, price, image, postal_code, city } = product;
         let cardHtml = `
-        <div class="flex flex-col bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] product-card group" id="product-${product_id}-card">
+        <div class="flex flex-col justify-around bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] product-card group" id="product-${product_id}-card">
           <button id="product-${product_id}-heart"
           class="absolute hidden
           rounded-full
@@ -30,9 +30,12 @@ const renderFrontpageProducts = (productsList) => {
           active:text-red-600">
           <i class="fa-solid fa-heart"></i>
           </button>
-          <img src="${imgUrl}${image}" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
-          <a class="product-name" href="product.html?=${product_id}">${title}</a>
-          <span class="text-xl text-blue-600">${price}€</span>
+          <a class="text-xl font-bold text-black" href="product.html?=${product_id}"><img src="${imgUrl}${image}" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
+          ${title}</a>
+          <div>
+            <p class="text-sm text-gray-600">${postal_code} ${city}</p>
+            <p class="text-xl text-blue-600">${price}€</p>
+          </div>
         </div>
 
         `;
