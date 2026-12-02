@@ -24,18 +24,6 @@ const renderUserPageReviews = (reviews) => {
         }
     }
 };
-const renderUserRatingAverage = (reviews) => {
-    // sivun yläosan keskiarvo arvosteluista
-    // ei tee mitään jos ei ole arvosteluja
-    if (reviews.length > 0) {
-        let average = 0;
-        for (const review of reviews) {
-            average += review.rating;
-        }
-        average = average / reviews.length;
-        document.querySelector("#user-rating").textContent = `${average}`;
-    }
-};
 const calculateUserReviewAverages = () => {
     // Arvostelujen keskiarvo ja tähdet
     const reviews = document.querySelectorAll('.review-card');
