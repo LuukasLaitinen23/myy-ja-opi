@@ -1,4 +1,4 @@
-import { initLoginForm } from "./authentication";
+import { logUserIn } from "./authentication";
 import { getAllProductComments, renderProductComments } from "./comments";
 import { getAllUserFavorites, renderUserFavorites } from "./favorites";
 import { getAllProducts, getProductById, renderFrontpageProducts, renderProductPage, renderUsersProducts } from "./product";
@@ -7,8 +7,7 @@ import { getUserById, renderUserProfile } from "./user";
 const url = new URL(window.location.href);
 const pathname = url.pathname.split("/")[1];
 const id = url.search.split("=")[1];
-if (pathname == "index.html" || pathname == "") {
-    console.log("FRON TPAGE");
+if (pathname == "index.html") {
     renderFrontpageProducts(await getAllProducts());
 }
 if (pathname == "product.html" && id) {
@@ -23,5 +22,10 @@ if (pathname == "user.html" && id) {
     calculateUserReviewAverages();
 }
 if (pathname == "login.html") {
-    initLoginForm();
+    const form = document.querySelector("#login-form");
+    form.addEventListener("submit", async function (evt) {
+        evt.preventDefault();
+        const user = await logUserIn();
+        localStorage.setItem("token", user.token);
+    });
 }
