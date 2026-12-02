@@ -1,4 +1,4 @@
-import { logUserIn } from "./authentication";
+import { checkToken, logUserIn } from "./authentication";
 import { getAllProductComments, renderProductComments } from "./comments";
 import { getAllUserFavorites, renderUserFavorites } from "./favorites";
 import { getAllProducts, getProductById, renderFrontpageProducts, renderProductPage, renderUsersProducts } from "./product";
@@ -7,6 +7,7 @@ import { getUserById, renderUserProfile } from "./user";
 const url = new URL(window.location.href);
 const pathname = url.pathname.split("/").pop() || "index.html";
 const id = url.search.split("=")[1];
+await checkToken();
 if (pathname == "index.html") {
     renderFrontpageProducts(await getAllProducts());
 }

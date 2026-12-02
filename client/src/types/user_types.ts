@@ -5,7 +5,7 @@ type User = {
     username: string,
     email: string,
     user_level: number,
-    avatar?: string,
+    avatar: string,
     created_at: Date,
 }
 
