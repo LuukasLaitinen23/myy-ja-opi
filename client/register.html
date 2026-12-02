@@ -29,17 +29,9 @@
     <nav id="top-navi" class="flex flex-wrap items-center gap-2">
 
       <button class="flex flex-row items-center gap-2
-      rounded-full bg-orange-400 text-purple-950 p-3
-      hover:bg-orange-300
-      active:bg-orange-500"><i class="fa-solid fa-sack-dollar"></i><span class="nav-label">Myy</span></button>
-      <button class="flex flex-row items-center gap-2
-      rounded-full bg-transparent text-white p-3
-      hover:bg-blue-500
-      active:bg-blue-700"><i class="fa-solid fa-cart-shopping"></i><span class="nav-label">Ostoskori</span></button>
-      <button class="flex flex-row items-center gap-2
-      rounded-full bg-transparent text-white p-3
-      hover:bg-blue-500
-      active:bg-blue-700"><i class="fa-solid fa-bell"></i><span class="nav-label">Ilmoitukset</span></button>
+      rounded-full bg-blue-200 text-purple-950 p-3
+       hover:bg-blue-500
+      active:bg-blue-900"><i class="fa-solid fa-sack-dollar"></i><span class="nav-label">Myy</span></button>
 
       <button class="
       flex items-center gap-2
@@ -70,11 +62,12 @@
     <div class="flex flex-col gap-3 w-full">
       <label for="username" class="text-xl font-bold">Käyttäjänimi*</label>
       <input type="text" id="username" name="username" placeholder="Keksi käyttäjänimi..." required minlength="2"
-        maxlength="30"
+        maxlength="30" aria-describedby="username-error"
         class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
       <ul id="username-rules" class="text-sm flex flex-col gap-1">
         <li data-rule="length" style="color:#6b7280">* Vähintään 2 merkkiä (<span id="username-count">0</span> / 2)</li>
       </ul>
+      <p id="username-error" class="text-sm text-red-600" hidden></p>
     </div>
 
     <!-- Salasana -->
@@ -82,6 +75,7 @@
       <label for="password" class="text-xl font-bold">Salasana*</label>
       <div class="relative w-full">
         <input type="password" id="password" name="password" placeholder="Keksi salasana..." required minlength="8"
+          aria-describedby="password-error"
           class="w-full rounded-xl border-2 border-gray-300 p-3 pr-14 text-lg focus:border-blue-600 focus:outline-none">
         <button type="button" id="toggle-password" aria-label="Näytä salasana"
           class="absolute inset-y-0 right-0 px-4 text-gray-500 hover:text-blue-600">
@@ -93,27 +87,33 @@
         <li data-rule="upper" style="color:#6b7280">* Iso kirjain</li>
         <li data-rule="number" style="color:#6b7280">* Numero</li>
       </ul>
+      <p id="password-error" class="text-sm text-red-600" hidden></p>
     </div>
 
     <!-- Sähköposti -->
     <div class="flex flex-col gap-3 w-full">
       <label for="email" class="text-xl font-bold">Sähköposti*</label>
-      <input type="email" id="email" name="email" placeholder="Anna sähköpostiosoite..." required
+      <input type="email" id="email" name="email" placeholder="esimerkki@hfjdk.com" required
+        aria-describedby="email-error"
         class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
+      <p id="email-error" class="text-sm text-red-600" hidden></p>
     </div>
 
     <!-- Henkilötiedot -->
     <div class="flex flex-col gap-3 w-full">
       <h2 class="text-xl font-bold">Henkilötiedot*</h2>
+
       <label for="first-name">Etunimi</label>
-      <input type="text" name="first-name" id="first-name" placeholder="Anna etunimi..."
-        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none"
-        required>
+      <input type="text" name="first-name" id="first-name" placeholder="Anna etunimi..." required
+        aria-describedby="first-name-error"
+        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
+      <p id="first-name-error" class="text-sm text-red-600" hidden></p>
 
       <label for="last-name">Sukunimi</label>
-      <input type="text" name="last-name" id="last-name" placeholder="Anna sukunimi..."
-        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none"
-        required>
+      <input type="text" name="last-name" id="last-name" placeholder="Anna sukunimi..." required
+        aria-describedby="last-name-error"
+        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
+      <p id="last-name-error" class="text-sm text-red-600" hidden></p>
     </div>
 
     <input type="submit" value="Rekisteröidy"
@@ -133,12 +133,6 @@
         <a href="#" class="flex flex-col items-center gap-1 text-[11px] font-medium text-blue-600">
           <i class="fa-solid fa-plus text-xl"></i>
           Lisää oma
-        </a>
-      </li>
-      <li>
-        <a href="#" class="flex flex-col items-center gap-1 text-[11px] font-medium text-blue-600">
-          <i class="fa-solid fa-bell text-xl"></i>
-          Ilmoitukset
         </a>
       </li>
       <li>

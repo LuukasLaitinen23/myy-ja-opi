@@ -2,6 +2,8 @@
   const form = document.getElementById("register-form");
   const username = document.getElementById("username");
   const password = document.getElementById("password");
+  const email = document.getElementById("email");
+  const emailError = document.getElementById("email-error");
   const usernameRules = document.getElementById("username-rules");
   const passwordRules = document.getElementById("password-rules");
   const usernameCount = document.getElementById("username-count");
@@ -12,6 +14,7 @@
   const PASSWORD_MIN = 8;
   const GREEN = "#16a34a";
   const GREY = "#6b7280";
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.(com|fi)$/i;
 
   // Rivi muuttuu vihreäksi kun ehto täyttyy, muuten harmaa
   function setRule(list, rule, ok) {
@@ -43,9 +46,35 @@
     return lengthOk && upperOk && numberOk;
   }
 
+  // Sähköposti: virhe kentän alla ja punainen reunus
+  function checkEmail() {
+    const value = email.value.trim();
+    let message = "";
+
+    if (value === "") {
+      message = "Sähköposti on pakollinen.";
+    } else if (!EMAIL_PATTERN.test(value)) {
+      message = "Anna sähköposti muodossa esimerkki@hfjdk.com tai esimerkki@hfjdk.fi";
+    }
+
+    emailError.textContent = message;
+    emailError.hidden = message === "";
+    email.classList.toggle("border-red-600", message !== "");
+    email.classList.toggle("border-gray-300", message === "");
+
+    return message === "";
+  }
+
   // Tarkistus kirjoittaessa
   username.addEventListener("input", checkUsername);
   password.addEventListener("input", checkPassword);
+
+  // Sähköposti: tarkistus kun kentästä poistutaan,
+  // ja kirjoittaessa vasta kun virhe on jo näkyvissä
+  email.addEventListener("blur", checkEmail);
+  email.addEventListener("input", function () {
+    if (!emailError.hidden) checkEmail();
+  });
 
   // Näytä/piilota salasana
   toggleButton.addEventListener("click", function () {
@@ -59,21 +88,25 @@
 
   // Tarkistus lähetettäessä
   form.addEventListener("submit", function (e) {
+    // Ajetaan kaikki, jotta kaikki virheet näkyvät kerralla
     const usernameOk = checkUsername();
     const passwordOk = checkPassword();
+    const emailOk = checkEmail();
 
-    if (!usernameOk || !passwordOk) {
+    if (!usernameOk || !passwordOk || !emailOk) {
       e.preventDefault();
+      if (!usernameOk) username.focus();
+      else if (!passwordOk) password.focus();
+      else email.focus();
       return;
     }
 
-    // Tarkistaa muut pakolliset kentät (sähköposti, etunimi, sukunimi)
+    // Tarkistaa muut pakolliset kentät (etunimi, sukunimi)
     if (!form.checkValidity()) {
       e.preventDefault();
       form.reportValidity();
       return;
     }
-
   });
 
   console.log("register.js ladattu");
