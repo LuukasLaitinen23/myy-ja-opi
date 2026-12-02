@@ -36,7 +36,7 @@ const renderFrontpageProducts = (productsList: Product[]) => {
           active:text-red-600">
           <i class="fa-solid fa-heart"></i>
           </button>
-          <img src="../images/${image}.png" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-cover">
+          <img src="${imgUrl}${image}" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
           <a class="product-name" href="product.html?=${product_id}">${title}</a>
           <span class="text-xl text-blue-600">${price}€</span>
         </div>
@@ -49,10 +49,8 @@ const renderFrontpageProducts = (productsList: Product[]) => {
 const renderProductPage = (productData: Product) => {
     // define variables
     const {product_id, title, condition, price, is_sold, image, street_address, city, postal_code, category_id, category_name, seller, user_id} = productData;
-    console.log(productData);
     const description = productData.description || ""
     const creationDate = new Date(productData.created_at)
-    console.log(`${imgUrl}${image}`)
 
     // render info to page
     document.querySelector("#product-title")!.textContent = title;
@@ -112,8 +110,8 @@ const renderUsersProducts = (products: Product[], user_id: number) => {
         const usersProducts = products.filter((product) => product.user_id == user_id)
         for (const product of usersProducts) {
             const {product_id, image, title, price} = product;
-            const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white text-black shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px]">
-            <img id="card-${product_id}-img" src="${image}.png" class="w-[100%] h-auto aspect-square rounded-2xl object-cover">
+            const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white text-black shadow-md shadow-black-950 rounded-3xl p-3 gap-3 w-[200px]">
+            <img id="card-${product_id}-img" src="${imgUrl}${image}" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
             <a id="card-${product_id}-title" class="font-bold text-lg text-black" href="product.html?=${product_id}">${title}</a>
             <p class="text-lg text-blue-600">${price}€</p>
             </div>`

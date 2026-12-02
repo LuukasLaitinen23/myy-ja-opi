@@ -1,5 +1,5 @@
 import { fetchData } from "./functions";
-import { apiUrl } from "./variables";
+import { apiUrl, imgUrl } from "./variables";
 const getAllUserFavorites = async (user_id) => {
     return await fetchData(`${apiUrl}favorites/user/${user_id}`);
 };
@@ -10,8 +10,8 @@ const renderUserFavorites = (favesList) => {
         for (const fave of favesList) {
             const { title, image, price, product_id } = fave;
             console.log(title, image, price, product_id);
-            const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px]">
-            <img id="card-${product_id}-img" src="${image}.png" class="w-full">
+            const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 w-[200px]">
+            <img id="card-${product_id}-img" src="${imgUrl}${image}" class="w-full">
             <a id="card-${product_id}-title" class="font-bold text-lg text-black" href="product.html?=${product_id}">${title}</a>
             <p class="text-lg text-blue-600"><span id="card-${product_id}-price">${price}</span>€</p>
             </div>`;

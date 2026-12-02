@@ -13,7 +13,7 @@ if (pathname == "index.html") {
 }
 
 if (pathname == "product.html" && id) {
-    //renderProductPage(await getProductById(id));
+    renderProductPage(await getProductById(id));
     renderProductComments(await getAllProductComments(id));
 }
 

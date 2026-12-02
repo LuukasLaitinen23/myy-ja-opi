@@ -1,6 +1,6 @@
 import { getAllProductComments, renderProductComments } from "./comments";
 import { getAllUserFavorites, renderUserFavorites } from "./favorites";
-import { getAllProducts, renderFrontpageProducts, renderUsersProducts } from "./product";
+import { getAllProducts, getProductById, renderFrontpageProducts, renderProductPage, renderUsersProducts } from "./product";
 import { calculateUserReviewAverages, getUserReceivedReviews, renderUserPageReviews } from "./reviews";
 import { getUserById, renderUserProfile } from "./user";
 const url = new URL(window.location.href);
@@ -10,7 +10,7 @@ if (pathname == "index.html") {
     renderFrontpageProducts(await getAllProducts());
 }
 if (pathname == "product.html" && id) {
-    //renderProductPage(await getProductById(id));
+    renderProductPage(await getProductById(id));
     renderProductComments(await getAllProductComments(id));
 }
 if (pathname == "user.html" && id) {
