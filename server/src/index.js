@@ -41,7 +41,11 @@ app.use(express.json());
 // CORS sallii API:n olla käytössä eri lähteistä
 app.use(cors());
 // Helmet auttaa suojaamaan sovellusta tunnetuilta web-haavoittuvuuksilta asettamalla asianmukaiset HTTP-headers.
-app.use(helmet());
+app.use(
+  helmet({
+    crossOriginResourcePolicy: {policy: 'cross-origin'},
+  })
+);
 
 // public-kansion kuvat tarjoillaan /public-urlissa
 app.use('/public', express.static('public'));
