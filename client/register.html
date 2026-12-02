@@ -26,20 +26,21 @@
       <img src="images/myy-ja-opi-logo.png" alt="Myy ja Opi" class="h-10 w-auto md:h-12">
     </a>
 
-    <nav id="top-navi" class="flex flex-wrap items-center gap-2">
+    <nav id="top-navi" class="relative flex flex-wrap items-center gap-2">
 
-      <button class="flex flex-row items-center gap-2
-      rounded-full bg-orange-400 text-white p-3
-       hover:bg-orange-300
-      active:bg-orange-500"><i class="fa-solid fa-sack-dollar"></i><span class="nav-label">Myy</span></button>
+      <button type="button" data-auth-trigger data-auth-title="Kirjaudu myydäksesi"
+        data-auth-text="Jotta voit myydä tuotteita, sinun täytyy kirjautua sisään tai rekisteröityä." class="flex flex-row items-center gap-2
+        rounded-full bg-orange-400 text-white p-3
+        hover:bg-orange-300
+        active:bg-orange-500"><i class="fa-solid fa-sack-dollar"></i><span class="nav-label">Myy</span></button>
 
-      <button class="
-      flex items-center gap-2
-      rounded-full bg-transparent text-white p-2
-      border border-white/20
-      hover:bg-blue-500
-      active:bg-blue-700
-      ">
+      <button type="button" data-auth-trigger class="
+        flex items-center gap-2
+        rounded-full bg-transparent text-white p-2
+        border border-white/20
+        hover:bg-blue-500
+        active:bg-blue-700
+        ">
         <img class="rounded-full size-10 p-2 bg-white" id="nav-user-avatar" alt="User avatar"
           src="../images/user-svgrepo-com.svg">
         <span id="nav-user-name" class="nav-label">Kirjaudu</span>
@@ -49,8 +50,7 @@
 
   </header>
 
-  <form id="register-form" novalidate
-    class="w-full max-w-6xl self-start items-stretch mb-32 px-5 py-8 md:pl-16 md:pr-24 flex flex-col gap-8"
+  <form id="register-form" novalidate class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8"
     name="register-form">
 
     <div class="flex flex-col gap-2">
@@ -103,13 +103,13 @@
     <div class="flex flex-col gap-3 w-full">
       <h2 class="text-xl font-bold">Henkilötiedot*</h2>
 
-      <label for="first-name">Etunimi</label>
+      <label for="first-name" class="text-gray-700">Etunimi</label>
       <input type="text" name="first-name" id="first-name" placeholder="Anna etunimi..." required
         aria-describedby="first-name-error"
         class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
       <p id="first-name-error" class="text-sm text-red-600" hidden></p>
 
-      <label for="last-name">Sukunimi</label>
+      <label for="last-name" class="text-gray-700">Sukunimi</label>
       <input type="text" name="last-name" id="last-name" placeholder="Anna sukunimi..." required
         aria-describedby="last-name-error"
         class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">

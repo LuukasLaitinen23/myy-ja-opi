@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" type="text/css" href="src/style.css">
+  <script src="build/nav.js" type="module"></script>
   <script src="build/main.js" type="module"></script>
 </head>
 
@@ -27,36 +28,34 @@
       <img src="images/myy-ja-opi-logo.png" alt="Myy ja Opi" class="h-10 w-auto md:h-12">
     </a>
 
-    <nav id="top-navi" class="flex flex-wrap items-center gap-2">
+    <nav id="top-navi" class="relative flex flex-wrap items-center gap-2">
 
-      <button class="flex flex-row items-center gap-2
-      rounded-full bg-orange-400 text-white p-3
-      hover:bg-orange-300
-      active:bg-orange-500">
-        <i class="fa-solid fa-sack-dollar"></i>
-        <span class="nav-label">Myy</span>
-      </button>
+      <button type="button" data-auth-trigger data-auth-title="Kirjaudu myydäksesi"
+        data-auth-text="Jotta voit myydä tuotteita, sinun täytyy kirjautua sisään tai rekisteröityä." class="flex flex-row items-center gap-2
+        rounded-full bg-orange-400 text-white p-3
+        hover:bg-orange-300
+        active:bg-orange-500"><i class="fa-solid fa-sack-dollar"></i><span class="nav-label">Myy</span></button>
 
-      <button class="
-      flex items-center gap-2
-      rounded-full bg-transparent text-white p-2
-      border border-white/20
-      hover:bg-blue-500
-      active:bg-blue-700
-      ">
+      <button type="button" data-auth-trigger class="
+        flex items-center gap-2
+        rounded-full bg-transparent text-white p-2
+        border border-white/20
+        hover:bg-blue-500
+        active:bg-blue-700
+        ">
         <img class="rounded-full size-10 p-2 bg-white" id="nav-user-avatar" alt="User avatar"
           src="../images/user-svgrepo-com.svg">
-        <span id="nav-user-name" class="nav-label">Kiejaudu</span>
+        <span id="nav-user-name" class="nav-label">Kirjaudu</span>
       </button>
 
     </nav>
 
   </header>
 
-  <main class="w-full max-w-6xl self-start items-stretch mb-32 px-5 py-8 md:pl-16 md:pr-24 flex flex-col gap-12">
+  <main class="w-[92%] max-w-6xl mx-auto mb-32 px-2 py-6 flex flex-col gap-10">
 
     <!-- Käyttäjän tiedot -->
-    <section>
+    <section class="flex flex-col gap-4">
       <div id="user-info" class="flex flex-row items-center gap-5 bg-gray-200 p-5 rounded-2xl w-fit">
         <img src="images/user-svgrepo-com.svg" id="user-avatar" alt="Käyttäjän kuva"
           class="size-24 rounded-full bg-white p-2">
@@ -67,17 +66,18 @@
           <p><i class="fa-solid fa-star text-yellow-400"></i> <span id="user-rating">0.0</span> tähteä</p>
         </div>
       </div>
-    </section>
 
-    <section>
-      <button class="bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700" id="user-edit-btn">
-        <i class="fa-solid fa-pen-to-square"></i>Muokkaa tietoja
-      </button>
+      <div>
+        <button type="button" id="user-edit-btn"
+          class="flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700">
+          <i class="fa-solid fa-pen-to-square"></i>Muokkaa tietoja
+        </button>
+      </div>
     </section>
 
     <!-- Käyttäjä myy -->
     <section class="w-full flex flex-col gap-4">
-      <h2 id="user-selling" class="text-3xl font-bold">Käyttäjä myy</h2>
+      <h2 id="user-selling" class="text-2xl font-bold">Käyttäjä myy</h2>
       <!-- mitä käyttäjä myy -->
 
       <div id="user-selling-container" class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 text-lg text-gray-500
@@ -90,7 +90,7 @@
 
     <!-- Suosikit -->
     <section class="w-full flex flex-col gap-4">
-      <h2 id="user-favorites" class="text-3xl font-bold">Käyttäjän suosikit</h2>
+      <h2 id="user-favorites" class="text-2xl font-bold">Käyttäjän suosikit</h2>
       <!-- mistä tuotteista tämä käyttäjä on tykännyt -->
 
       <div id="user-favorites-container" class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 text-lg text-gray-500
@@ -105,7 +105,7 @@
     <section class="w-full flex flex-col gap-4">
 
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <h2 id="user-reviews" class="text-3xl font-bold">Saadut arvostelut</h2>
+        <h2 id="user-reviews" class="text-2xl font-bold">Saadut arvostelut</h2>
         <div class="flex items-center gap-2 text-lg">
           <div id="rating-stars" class="flex gap-1">
             <i class="fa-regular fa-star text-gray-300"></i>
@@ -128,7 +128,6 @@
       </div>
     </section>
 
-    <!-- content above -->
   </main>
 
   <nav id="bottom-nav"
@@ -162,6 +161,26 @@
 
     </ul>
   </nav>
+
+  <!-- Kirjautumis- / rekisteröitymispopup -->
+  <dialog id="auth-dialog"
+    class="m-auto w-[90%] max-w-sm rounded-3xl p-7 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
+    <div class="flex flex-col gap-4 text-center">
+      <h2 id="auth-dialog-title" class="text-xl font-bold">Kirjaudu sisään</h2>
+      <p id="auth-dialog-text" class="text-gray-600">Haluatko kirjautua sisään vai luoda uuden tunnuksen?</p>
+
+      <a href="login.html" class="rounded-full bg-blue-600 px-6 py-3 text-white hover:bg-blue-500 active:bg-blue-700">
+        Kirjaudu
+      </a>
+      <a href="register.html"
+        class="rounded-full bg-sky-200 px-6 py-3 text-blue-900 hover:bg-sky-300 active:bg-sky-400">
+        Rekisteröidy
+      </a>
+      <button type="button" id="auth-dialog-close" class="text-sm text-gray-500 hover:text-gray-700">
+        Peruuta
+      </button>
+    </div>
+  </dialog>
 
 </body>
 

@@ -27,20 +27,21 @@
       <img src="images/myy-ja-opi-logo.png" alt="Myy ja Opi" class="h-10 w-auto md:h-12">
     </a>
 
-    <nav id="top-navi" class="flex flex-wrap items-center gap-2">
+    <nav id="top-navi" class="relative flex flex-wrap items-center gap-2">
 
-      <button class="flex flex-row items-center gap-2
-      rounded-full bg-orange-400 text-white p-3
-      hover:bg-orange-300
-      active:bg-orange-500"><i class="fa-solid fa-sack-dollar"></i><span class="nav-label">Myy</span></button>
-      
-      <button class="
-      flex items-center gap-2
-      rounded-full bg-transparent text-white p-2
-      border border-white/20
-      hover:bg-blue-500
-      active:bg-blue-700
-      ">
+      <button type="button" data-auth-trigger data-auth-title="Kirjaudu myydäksesi"
+        data-auth-text="Jotta voit myydä tuotteita, sinun täytyy kirjautua sisään tai rekisteröityä." class="flex flex-row items-center gap-2
+        rounded-full bg-orange-400 text-white p-3
+        hover:bg-orange-300
+        active:bg-orange-500"><i class="fa-solid fa-sack-dollar"></i><span class="nav-label">Myy</span></button>
+
+      <button type="button" data-auth-trigger class="
+        flex items-center gap-2
+        rounded-full bg-transparent text-white p-2
+        border border-white/20
+        hover:bg-blue-500
+        active:bg-blue-700
+        ">
         <img class="rounded-full size-10 p-2 bg-white" id="nav-user-avatar" alt="User avatar"
           src="../images/user-svgrepo-com.svg">
         <span id="nav-user-name" class="nav-label">Kirjaudu</span>
@@ -50,8 +51,7 @@
 
   </header>
 
-  <form class="w-full max-w-6xl self-start items-stretch mb-32 px-5 py-8 md:pl-16 md:pr-24 flex flex-col gap-8"
-    name="login-form" id="login-form">
+  <form class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8" name="login-form" id="login-form">
 
     <div class="flex flex-col gap-2">
       <h1 class="text-3xl font-bold">Kirjaudu sisään</h1>
@@ -102,7 +102,6 @@
       </li>
     </ul>
   </nav>
-
 </body>
 
 </html>

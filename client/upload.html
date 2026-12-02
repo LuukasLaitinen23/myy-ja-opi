@@ -12,7 +12,7 @@
   <link rel="stylesheet" type="text/css" href="src/style.css">
   <script src="build/product.js" type="module"></script>
   <script src="build/nav.js" type="module"></script>
-<script src="build/main.js" type="module"></script>
+  <script src="build/main.js" type="module"></script>
 </head>
 
 <body class="w-full flex flex-col items-center">
@@ -29,20 +29,21 @@
       <img src="images/myy-ja-opi-logo.png" alt="Myy ja Opi" class="h-10 w-auto md:h-12">
     </a>
 
-    <nav id="top-navi" class="flex flex-wrap items-center gap-2">
+    <nav id="top-navi" class="relative flex flex-wrap items-center gap-2">
 
-      <button class="flex flex-row items-center gap-2
-      rounded-full bg-orange-400 text-white p-3
-      hover:bg-orange-300
-      active:bg-orange-500"><i class="fa-solid fa-sack-dollar"></i><span class="nav-label">Myy</span></button>
-      
-      <button class="
-      flex items-center gap-2
-      rounded-full bg-transparent text-white p-2
-      border border-white/20
-      hover:bg-blue-500
-      active:bg-blue-700
-      ">
+      <button type="button" data-auth-trigger data-auth-title="Kirjaudu myydäksesi"
+        data-auth-text="Jotta voit myydä tuotteita, sinun täytyy kirjautua sisään tai rekisteröityä." class="flex flex-row items-center gap-2
+        rounded-full bg-orange-400 text-white p-3
+        hover:bg-orange-300
+        active:bg-orange-500"><i class="fa-solid fa-sack-dollar"></i><span class="nav-label">Myy</span></button>
+
+      <button type="button" data-auth-trigger class="
+        flex items-center gap-2
+        rounded-full bg-transparent text-white p-2
+        border border-white/20
+        hover:bg-blue-500
+        active:bg-blue-700
+        ">
         <img class="rounded-full size-10 p-2 bg-white" id="nav-user-avatar" alt="User avatar"
           src="../images/user-svgrepo-com.svg">
         <span id="nav-user-name" class="nav-label">Kirjaudu</span>
@@ -52,8 +53,7 @@
 
   </header>
 
-  <form class="w-full max-w-6xl self-start items-stretch mb-32 px-5 py-8 md:pl-16 md:pr-24 flex flex-col gap-8"
-    name="productform">
+  <form class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8" name="productform">
 
     <div class="flex flex-col gap-2">
       <h1 class="text-3xl font-bold">Myy tuote</h1>
@@ -64,9 +64,9 @@
     <div class="flex flex-col gap-3 w-full">
       <span class="text-xl font-bold">Kuva*</span>
       <img src="images/placeholder.jpg" id="product-big-img"
-        class="w-full max-w-xl aspect-[4/3] object-cover rounded-2xl bg-gray-100" alt="Tuotteen kuva">
+        class="w-full aspect-[4/3] object-cover rounded-2xl bg-gray-100" alt="Tuotteen kuva">
 
-      <div class="flex items-center gap-4">
+      <div class="flex flex-wrap items-center gap-4">
         <label for="image"
           class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-lg font-semibold text-white hover:bg-blue-700 active:bg-blue-800">
           <i class="fa-solid fa-image"></i>
@@ -178,13 +178,16 @@
     <!-- Sijainti -->
     <div class="flex flex-col gap-3 w-full">
       <h2 class="text-xl font-bold">Sijainti</h2>
-      <label for="street-address">Katuosoite</label>
+
+      <label for="street-address" class="text-gray-700">Katuosoite</label>
       <input type="text" name="street-address" id="street-address" placeholder="Anna osoite..."
         class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
-      <label for="postal-code">Postinumero</label>
+
+      <label for="postal-code" class="text-gray-700">Postinumero</label>
       <input type="text" name="postal-code" id="postal-code" placeholder="Anna postinumero..." maxlength="5"
         class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
-      <label for="city">Kaupunki</label>
+
+      <label for="city" class="text-gray-700">Kaupunki</label>
       <input type="text" name="city" id="city" placeholder="Anna kaupungin nimi..."
         class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
     </div>
@@ -227,21 +230,24 @@
 
   <script>
     // Kunto-popup
-    const dialog = document.getElementById('condition-dialog');
-    const label = document.getElementById('condition-label');
+    const conditionDialog = document.getElementById('condition-dialog');
+    const conditionLabel = document.getElementById('condition-label');
 
-    document.getElementById('condition-open').addEventListener('click', () => dialog.showModal());
-    document.getElementById('condition-done').addEventListener('click', () => dialog.close());
+    document.getElementById('condition-open').addEventListener('click', () => conditionDialog.showModal());
+    document.getElementById('condition-done').addEventListener('click', () => conditionDialog.close());
 
-    dialog.addEventListener('change', (e) => {
-      label.textContent = e.target.dataset.label;
-      label.classList.remove('text-gray-500');
+    conditionDialog.addEventListener('change', (e) => {
+      conditionLabel.textContent = e.target.dataset.label;
+      conditionLabel.classList.remove('text-gray-500');
     });
 
     // Kuvan esikatselu
     document.getElementById('image').addEventListener('change', (e) => {
       const file = e.target.files[0];
-      if (file) document.getElementById('product-big-img').src = URL.createObjectURL(file);
+      if (file) {
+        document.getElementById('product-big-img').src = URL.createObjectURL(file);
+        document.getElementById('image-name').textContent = file.name;
+      }
     });
   </script>
 
