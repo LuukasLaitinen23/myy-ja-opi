@@ -50,9 +50,11 @@ const renderProductPage = (productData) => {
     // render info to page
     document.querySelector("#product-title").textContent = title;
     document.querySelector("#product-img").src = `${imgUrl}${image}`;
+    const isSoldText = document.querySelector("#product-sold-status");
     // sold or not
     if (is_sold) {
-        document.querySelector("#product-sold-status").textContent = "Myyty";
+        isSoldText.textContent = "Myyty";
+        isSoldText.classList.add("text-red-600");
     }
     else {
         document.querySelector("#product-sold-status").textContent = "Myydään";
