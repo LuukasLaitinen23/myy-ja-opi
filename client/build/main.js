@@ -3,9 +3,11 @@ import { getAllUserFavorites, renderUserFavorites } from "./favorites.js";
 import { getAllProducts, getProductById, renderFrontpageProducts, renderProductPage, renderUsersProducts } from "./product.js";
 import { calculateUserReviewAverages, getUserReceivedReviews, renderUserPageReviews } from "./reviews.js";
 import { getUserById, renderUserProfile } from "./user.js";
+
 const url = new URL(window.location.href);
-const pathname = url.pathname.split("/")[1];
-const id = url.search.split("=")[1];
+const pathname = url.pathname.split("/").pop() || "index.html";
+const id = url.searchParams.get("id");
+
 if (pathname == "index.html") {
     renderFrontpageProducts(await getAllProducts());
 }
