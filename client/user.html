@@ -30,27 +30,11 @@
     <nav id="top-navi" class="flex flex-wrap items-center gap-2">
 
       <button class="flex flex-row items-center gap-2
-      rounded-full bg-orange-400 text-purple-950 p-3
+      rounded-full bg-orange-400 text-white p-3
       hover:bg-orange-300
       active:bg-orange-500">
         <i class="fa-solid fa-sack-dollar"></i>
         <span class="nav-label">Myy</span>
-      </button>
-
-      <button class="flex flex-row items-center gap-2
-      rounded-full bg-transparent text-white p-3
-      hover:bg-blue-500
-      active:bg-blue-700">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <span class="nav-label">Ostoskori</span>
-      </button>
-
-      <button class="flex flex-row items-center gap-2
-      rounded-full bg-transparent text-white p-3
-      hover:bg-blue-500
-      active:bg-blue-700">
-        <i class="fa-solid fa-bell"></i>
-        <span class="nav-label">Ilmoitukset</span>
       </button>
 
       <button class="
@@ -62,7 +46,7 @@
       ">
         <img class="rounded-full size-10 p-2 bg-white" id="nav-user-avatar" alt="User avatar"
           src="../images/user-svgrepo-com.svg">
-        <span id="nav-user-name" class="nav-label">Anonyymi</span>
+        <span id="nav-user-name" class="nav-label">Kiejaudu</span>
       </button>
 
     </nav>
@@ -88,11 +72,6 @@
     <section>
       <button class="bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700" id="user-edit-btn">
         <i class="fa-solid fa-pen-to-square"></i>Muokkaa tietoja
-      </button>
-
-      <!-- näkyy muille käyttäjille -->
-      <button class="bg-red-600 rounded-xl text-white p-3 active:bg-red-700" id="user-report-btn">
-        <i class="fa-solid fa-triangle-exclamation"></i>Raportoi
       </button>
     </section>
 
@@ -152,35 +131,30 @@
     <!-- content above -->
   </main>
 
-  <nav
+  <nav id="bottom-nav"
     class="mobile-only fixed inset-x-4 bottom-4 z-20 rounded-full border border-white/50 bg-white/40 px-3 shadow-lg shadow-black/10 backdrop-blur-xl backdrop-saturate-150">
     <ul class="flex h-16 items-center justify-around">
 
       <li>
-        <a href="index.html" class="flex flex-col items-center gap-1 text-[11px] font-medium text-blue-600">
+        <a href="index.html" data-nav="home"
+          class="nav-item flex flex-col items-center gap-1 text-[11px] font-medium text-gray-500">
           <i class="fa-solid fa-house text-xl"></i>
           Etusivu
         </a>
       </li>
 
       <li>
-        <a href="#" class="flex flex-col items-center gap-1 text-[11px] font-medium text-blue-600">
+        <a href="add.html" data-nav="add" data-auth-trigger data-auth-title="Kirjaudu myydäksesi"
+          data-auth-text="Jotta voit myydä tuotteita, sinun täytyy kirjautua sisään tai rekisteröityä."
+          class="nav-item flex flex-col items-center gap-1 text-[11px] font-medium text-gray-500">
           <i class="fa-solid fa-plus text-xl"></i>
           Lisää oma
         </a>
       </li>
 
       <li>
-        <a href="#" class="flex flex-col items-center gap-1 text-[11px] font-medium text-blue-600">
-          <i class="fa-solid fa-bell text-xl"></i>
-          Ilmoitukset
-        </a>
-      </li>
-
-      <li>
-        <!-- aktiivinen sivu: tumma pyöreä tausta -->
-        <a href="#" aria-current="page"
-          class="flex flex-col items-center gap-1 rounded-full bg-blue-600/20 px-5 py-2 text-[11px] font-semibold text-blue-800">
+        <a href="user.html" data-nav="profile" data-auth-trigger
+          class="nav-item flex flex-col items-center gap-1 text-[11px] font-medium text-gray-500">
           <i class="fa-solid fa-user text-xl"></i>
           Oma käyttäjä
         </a>
