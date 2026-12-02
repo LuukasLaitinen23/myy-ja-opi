@@ -57,7 +57,8 @@
 
   </header>
 
-  <form class="w-full max-w-6xl self-start items-stretch mb-32 px-5 py-8 md:pl-16 md:pr-24 flex flex-col gap-8"
+  <form id="register-form" novalidate
+    class="w-full max-w-6xl self-start items-stretch mb-32 px-5 py-8 md:pl-16 md:pr-24 flex flex-col gap-8"
     name="register-form">
 
     <div class="flex flex-col gap-2">
@@ -68,16 +69,30 @@
     <!-- Käyttäjänimi -->
     <div class="flex flex-col gap-3 w-full">
       <label for="username" class="text-xl font-bold">Käyttäjänimi*</label>
-      <input type="text" id="username" name="username" placeholder="Keksi käyttäjänimi..." required minlength="3"
+      <input type="text" id="username" name="username" placeholder="Keksi käyttäjänimi..." required minlength="2"
         maxlength="30"
         class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
+      <ul id="username-rules" class="text-sm flex flex-col gap-1">
+        <li data-rule="length" style="color:#6b7280">* Vähintään 2 merkkiä (<span id="username-count">0</span> / 2)</li>
+      </ul>
     </div>
 
     <!-- Salasana -->
     <div class="flex flex-col gap-3 w-full">
       <label for="password" class="text-xl font-bold">Salasana*</label>
-      <input type="password" id="password" name="password" placeholder="Keksi salasana..." required minlength="8"
-        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
+      <div class="relative w-full">
+        <input type="password" id="password" name="password" placeholder="Keksi salasana..." required minlength="8"
+          class="w-full rounded-xl border-2 border-gray-300 p-3 pr-14 text-lg focus:border-blue-600 focus:outline-none">
+        <button type="button" id="toggle-password" aria-label="Näytä salasana"
+          class="absolute inset-y-0 right-0 px-4 text-gray-500 hover:text-blue-600">
+          <i class="fa-solid fa-eye"></i>
+        </button>
+      </div>
+      <ul id="password-rules" class="text-sm flex flex-col gap-1">
+        <li data-rule="length" style="color:#6b7280">* Vähintään 8 merkkiä (<span id="password-count">0</span> / 8)</li>
+        <li data-rule="upper" style="color:#6b7280">* Iso kirjain</li>
+        <li data-rule="number" style="color:#6b7280">* Numero</li>
+      </ul>
     </div>
 
     <!-- Sähköposti -->
@@ -87,7 +102,7 @@
         class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
     </div>
 
-    <!-- Sijainti -->
+    <!-- Henkilötiedot -->
     <div class="flex flex-col gap-3 w-full">
       <h2 class="text-xl font-bold">Henkilötiedot*</h2>
       <label for="first-name">Etunimi</label>
@@ -135,6 +150,7 @@
     </ul>
   </nav>
 
+  <script src="build/register.js"></script>
 </body>
 
 </html>
