@@ -20,8 +20,7 @@ const renderProductSeller = (userData) => {
     const { user_id, username, avatar } = userData;
     // user card
     document.querySelector("#product-seller-name").textContent = `@${username}`;
-    document.querySelector("#product-seller-name").href = `users/${user_id}`;
+    document.querySelector("#product-seller-name").href = `user.html?=${user_id}`;
     document.querySelector("#product-seller-avatar").src = `${avatar}`;
 };
-// test
-renderUserProfile(await getUserById(1));
+export { getUserById, renderProductSeller, renderUserProfile };

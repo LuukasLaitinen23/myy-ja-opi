@@ -13,7 +13,7 @@ const renderProductComments = (comments) => {
         const commentHtml = `<div id="comment-${comment_id}" class="flex flex-row bg-gray-200 gap-2 p-3 rounded-3xl">
             <img src="${avatar}" id="comment-${comment_id}-avatar" class="size-20 rounded-full bg-white">
             <div>
-              @<a id="comment-${comment_id}-username" href="users/${user_id}">${username}</a>
+              @<a id="comment-${comment_id}-username" href="user.html?=${user_id}">${username}</a>
               <span id="comment-${comment_id}-timestamp" class="text-gray-500">${created_at}</span>
               <p id="comment-${comment_id}-body">${content}</p>
             </div>
@@ -21,3 +21,4 @@ const renderProductComments = (comments) => {
         commentSection.innerHTML += commentHtml;
     }
 };
+export { getAllProductComments, renderProductComments };

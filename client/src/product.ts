@@ -1,6 +1,6 @@
 import { Product } from "./types/product_types";
 import { fetchData } from "./functions";
-import { apiUrl } from "./variables";
+import { apiUrl, imgUrl } from "./variables";
 
 // requests to API
 
@@ -37,7 +37,7 @@ const renderFrontpageProducts = (productsList: Product[]) => {
           <i class="fa-solid fa-heart"></i>
           </button>
           <img src="../images/${image}.png" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-cover">
-          <a class="product-name" href="products/${product_id}">${title}</a>
+          <a class="product-name" href="product.html?=${product_id}">${title}</a>
           <span class="text-xl text-blue-600">${price}€</span>
         </div>
 
@@ -48,13 +48,15 @@ const renderFrontpageProducts = (productsList: Product[]) => {
 
 const renderProductPage = (productData: Product) => {
     // define variables
-    const {product_id, title, condition, price, is_sold, image, street_address, city, postal_code, category_id, category_name, seller} = productData;
+    const {product_id, title, condition, price, is_sold, image, street_address, city, postal_code, category_id, category_name, seller, user_id} = productData;
+    console.log(productData);
     const description = productData.description || ""
     const creationDate = new Date(productData.created_at)
+    console.log(`${imgUrl}${image}`)
 
     // render info to page
     document.querySelector("#product-title")!.textContent = title;
-    document.querySelector("#product-img")!.src = image;
+    document.querySelector("#product-img")!.src = `${imgUrl}${image}`;
 
     // sold or not
     if (is_sold) {
@@ -99,7 +101,7 @@ const renderProductPage = (productData: Product) => {
     document.querySelector("#product-creation-date")!.textContent = creationDate.toLocaleDateString();
     // seller url
     document.querySelector("#product-seller-name")!.textContent = `@${seller}`;
-    document.querySelector("#product-seller-name")!.href = `users/${seller}`;
+    document.querySelector("#product-seller-name")!.href = `user.html?=${user_id}`;
 }
 
 const renderUsersProducts = (products: Product[], user_id: number) => {
@@ -112,15 +114,12 @@ const renderUsersProducts = (products: Product[], user_id: number) => {
             const {product_id, image, title, price} = product;
             const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white text-black shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px]">
             <img id="card-${product_id}-img" src="${image}.png" class="w-[100%] h-auto aspect-square rounded-2xl object-cover">
-            <a id="card-${product_id}-title" class="font-bold text-lg" href="product/${product_id}">${title}</a>
-            <p class="text-lg">${price}€</p>
+            <a id="card-${product_id}-title" class="font-bold text-lg text-black" href="product.html?=${product_id}">${title}</a>
+            <p class="text-lg text-blue-600">${price}€</p>
             </div>`
             sellingContainer.innerHTML += cardHtml;
         }
     }
 }
 
-// test
-renderFrontpageProducts(await getAllProducts());
-
-export{}
+export{getAllProducts, getProductById, renderFrontpageProducts, renderUsersProducts, renderProductPage}

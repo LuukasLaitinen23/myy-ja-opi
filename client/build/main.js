@@ -1,1 +1,22 @@
-"use strict";
+import { getAllProductComments, renderProductComments } from "./comments";
+import { getAllUserFavorites, renderUserFavorites } from "./favorites";
+import { getAllProducts, renderFrontpageProducts, renderUsersProducts } from "./product";
+import { calculateUserReviewAverages, getUserReceivedReviews, renderUserPageReviews } from "./reviews";
+import { getUserById, renderUserProfile } from "./user";
+const url = new URL(window.location.href);
+const pathname = url.pathname.split("/")[1];
+const id = url.search.split("=")[1];
+if (pathname == "index.html") {
+    renderFrontpageProducts(await getAllProducts());
+}
+if (pathname == "product.html" && id) {
+    //renderProductPage(await getProductById(id));
+    renderProductComments(await getAllProductComments(id));
+}
+if (pathname == "user.html" && id) {
+    renderUserProfile(await getUserById(id));
+    renderUsersProducts(await getAllProducts(), id);
+    renderUserFavorites(await getAllUserFavorites(id));
+    renderUserPageReviews(await getUserReceivedReviews(id));
+    calculateUserReviewAverages();
+}

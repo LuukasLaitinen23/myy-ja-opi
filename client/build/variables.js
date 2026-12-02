@@ -1,2 +1,3 @@
 const apiUrl = "https://myyjaopi.belgiumcentral.cloudapp.azure.com/api/";
-export { apiUrl };
+const imgUrl = "https://myyjaopi.belgiumcentral.cloudapp.azure.com/uploads/";
+export { apiUrl, imgUrl };
