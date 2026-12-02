@@ -8,12 +8,13 @@ const getUserById = async (id: number) => {
 
 const renderUserProfile = (userData: User) => {
     // variables
-    const {username, first_name, last_name, avatar} = userData
+    const {username, first_name, last_name, email, avatar} = userData
 
     // user card
     document.querySelector("#user-name")!.textContent = username;
     document.querySelector("#user-first-name")!.textContent = first_name;
     document.querySelector("#user-last-name")!.textContent = last_name;
+    document.querySelector("#user-email")!.textContent = email;
 
     // avatar?
     if (avatar) {

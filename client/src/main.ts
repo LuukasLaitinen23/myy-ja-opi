@@ -1,3 +1,4 @@
+import { logUserIn } from "./authentication";
 import { getAllProductComments, renderProductComments } from "./comments";
 import { getAllUserFavorites, renderUserFavorites } from "./favorites";
 import { getAllProducts, getProductById, renderFrontpageProducts, renderProductPage, renderUsersProducts } from "./product";
@@ -23,6 +24,17 @@ if (pathname == "user.html" && id) {
     renderUserFavorites(await getAllUserFavorites(id));
     renderUserPageReviews(await getUserReceivedReviews(id));
     calculateUserReviewAverages();
+}
+
+if (pathname == "login.html") {
+
+    const form: HTMLFormElement = document.querySelector("#login-form")!;
+    form.addEventListener("submit", async function (evt) {
+        evt.preventDefault();
+        const user = await logUserIn();
+        localStorage.setItem("token", user.token);
+    })
+
 }
 
 const dialog = document.getElementById("auth-dialog") as HTMLDialogElement | null;
@@ -56,4 +68,3 @@ if (dialog) {
     dialog.addEventListener("click", (e) => {
         if (e.target === dialog) dialog.close();
     });
-}

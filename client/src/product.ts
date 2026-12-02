@@ -59,9 +59,11 @@ const renderProductPage = (productData: Product) => {
     document.querySelector("#product-title")!.textContent = title;
     document.querySelector("#product-img")!.src = `${imgUrl}${image}`;
 
+    const isSoldText = document.querySelector("#product-sold-status")!
     // sold or not
     if (is_sold) {
-        document.querySelector("#product-sold-status")!.textContent = "Myyty";
+        isSoldText.textContent = "Myyty";
+        isSoldText.classList.add("text-red-600");
     } else {
         document.querySelector("#product-sold-status")!.textContent = "Myydään";
     }
@@ -114,8 +116,10 @@ const renderUsersProducts = (products: Product[], user_id: number) => {
         for (const product of usersProducts) {
             const {product_id, image, title, price} = product;
             const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white text-black shadow-md shadow-black-950 rounded-3xl p-3 gap-3 w-[200px]">
+            <a id="card-${product_id}-title" class="font-bold text-lg text-black" href="product.html?=${product_id}">
             <img id="card-${product_id}-img" src="${imgUrl}${image}" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
-            <a id="card-${product_id}-title" class="font-bold text-lg text-black" href="product.html?=${product_id}">${title}</a>
+            ${title}
+            </a>
             <p class="text-lg text-blue-600">${price}€</p>
             </div>`
             sellingContainer.innerHTML += cardHtml;

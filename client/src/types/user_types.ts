@@ -9,4 +9,10 @@ type User = {
     created_at: Date,
 }
 
-export {User};
+interface LoginUser {
+    message: string;
+    token: string;
+    data: User;
+}
+
+export {User, LoginUser};
