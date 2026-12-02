@@ -1,6 +1,5 @@
 import { fetchData } from "./functions";
-
-const apiUrl = "http://127.0.0.1:3000/api/"
+import { apiUrl } from "./variables";
 
 const getUserReceivedReviews = async (user_id: number) => {
     return await fetchData(`${apiUrl}reviews/seller/${user_id}`);
@@ -45,8 +44,5 @@ const calculateUserReviewAverages = () => {
         : 'fa-regular fa-star text-gray-300';
     });
 }
-
-renderUserPageReviews(await getUserReceivedReviews(1));
-calculateUserReviewAverages();
 
 export{}

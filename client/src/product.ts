@@ -1,6 +1,6 @@
 import { Product } from "./types/product_types";
 import { fetchData } from "./functions";
-const apiUrl = "http://127.0.0.1:3000/api/"
+import { apiUrl } from "./variables";
 
 // requests to API
 
@@ -38,7 +38,7 @@ const renderFrontpageProducts = (productsList: Product[]) => {
           </button>
           <img src="../images/${image}.png" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-cover">
           <a class="product-name" href="products/${product_id}">${title}</a>
-          <span class="text-xl">${price}€</span>
+          <span class="text-xl text-blue-600">${price}€</span>
         </div>
 
         `
@@ -120,7 +120,7 @@ const renderUsersProducts = (products: Product[], user_id: number) => {
     }
 }
 
-const products: Product[] = await getAllProducts()
-renderUsersProducts(products, 1);
+// test
+renderFrontpageProducts(await getAllProducts());
 
 export{}
