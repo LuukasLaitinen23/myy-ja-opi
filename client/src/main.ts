@@ -67,4 +67,4 @@ if (dialog) {
 
     dialog.addEventListener("click", (e) => {
         if (e.target === dialog) dialog.close();
-    });
+    })};

@@ -58,3 +58,4 @@ if (dialog) {
             dialog.close();
     });
 }
+;
