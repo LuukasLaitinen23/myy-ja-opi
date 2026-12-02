@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" type="text/css" href="src/style.css">
+  <script src="build/main.js" type="module"></script>
   <script src="build/product.js" type="module"></script>
 </head>
 
@@ -42,7 +43,7 @@
       hover:bg-blue-500
       active:bg-blue-700"><i class="fa-solid fa-bell"></i><span class="nav-label">Ilmoitukset</span></button>
 
-      <button class="
+      <button data-auth-trigger class="
       flex items-center gap-2
       rounded-full bg-transparent text-white p-2
       border border-white/20
@@ -114,7 +115,7 @@
 
     <section>
 
-      <h2 class="text-2xl font-bold my-2">Suosituimmat tuotteet</h2>
+      <h2 class="text-2xl font-bold my-2">Uusimmat tuotteet</h2>
 
       <div class="grid grid-cols-2 grid-rows-[1fr] gap-3 md:grid-cols-3" id="product-row">
 
@@ -150,7 +151,7 @@
       </li>
 
       <li>
-        <a href="user.html" class="flex flex-col items-center gap-1 text-[11px] font-medium text-blue-600">
+        <a href="user.html" data-auth-trigger class="flex flex-col items-center gap-1 text-[11px] font-medium text-blue-600">
           <i class="fa-solid fa-user text-xl"></i>
           Oma käyttäjä
         </a>
@@ -159,7 +160,27 @@
     </ul>
   </nav>
 
+  <!-- Kirjautumis- / rekisteröitymispopup -->
+  <dialog id="auth-dialog"
+    class="m-auto w-[90%] max-w-sm rounded-3xl p-7 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
+    <div class="flex flex-col gap-4 text-center">
+      <h2 class="text-xl font-bold">Kirjaudu sisään</h2>
+      <p class="text-gray-600">Haluatko kirjautua sisään vai luoda uuden tunnuksen?</p>
 
+      <a href="login.html"
+        class="rounded-full bg-blue-600 px-6 py-3 text-white hover:bg-blue-500 active:bg-blue-700">
+        Kirjaudu
+      </a>
+      <a href="register.html"
+        class="rounded-full bg-sky-200 px-6 py-3 text-blue-900 hover:bg-sky-300 active:bg-sky-400">
+        Rekisteröidy
+      </a>
+      <button type="button" id="auth-dialog-close"
+        class="text-sm text-gray-500 hover:text-gray-700">
+        Peruuta
+      </button>
+    </div>
+  </dialog>
 
 </body>
 
