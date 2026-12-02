@@ -24,7 +24,4 @@ const renderUserFavorites = (favesList: Favorite[]) => {
     }
 }
 
-// testausta
-renderUserFavorites(await getAllUserFavorites(1));
-
 export{}

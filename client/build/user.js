@@ -1,5 +1,5 @@
 import { fetchData } from "./functions";
-const apiUrl = "http://127.0.0.1:3000/api/";
+import { apiUrl } from "./variables";
 const getUserById = async (id) => {
     return await fetchData(`${apiUrl}users/${id}`);
 };
@@ -23,3 +23,5 @@ const renderProductSeller = (userData) => {
     document.querySelector("#product-seller-name").href = `users/${user_id}`;
     document.querySelector("#product-seller-avatar").src = `${avatar}`;
 };
+// test
+renderUserProfile(await getUserById(1));

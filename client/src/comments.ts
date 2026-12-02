@@ -1,6 +1,6 @@
 import { fetchData } from "./functions";
 import { Comment } from "./types/comments_types";
-const apiUrl = "http://127.0.0.1:3000/api/"
+import { apiUrl } from "./variables";
 
 const getAllProductComments = async (product_id: number) => {
     return await fetchData(`${apiUrl}comments/product/${product_id}`);

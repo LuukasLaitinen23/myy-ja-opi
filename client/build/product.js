@@ -1,5 +1,5 @@
 import { fetchData } from "./functions";
-const apiUrl = "http://127.0.0.1:3000/api/";
+import { apiUrl } from "./variables";
 // requests to API
 const getAllProducts = async () => {
     return await fetchData(`${apiUrl}products`);
@@ -32,7 +32,7 @@ const renderFrontpageProducts = (productsList) => {
           </button>
           <img src="../images/${image}.png" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-cover">
           <a class="product-name" href="products/${product_id}">${title}</a>
-          <span class="text-xl">${price}€</span>
+          <span class="text-xl text-blue-600">${price}€</span>
         </div>
 
         `;
@@ -106,5 +106,5 @@ const renderUsersProducts = (products, user_id) => {
         }
     }
 };
-const products = await getAllProducts();
-renderUsersProducts(products, 1);
+// test
+renderFrontpageProducts(await getAllProducts());

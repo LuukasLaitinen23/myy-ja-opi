@@ -19,5 +19,3 @@ const renderUserFavorites = (favesList) => {
         }
     }
 };
-// testausta
-renderUserFavorites(await getAllUserFavorites(1));
