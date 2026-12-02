@@ -1,5 +1,5 @@
-import { fetchData } from "./functions.js";
-import { apiUrl, imgUrl } from "./variables.js";
+import { fetchData } from "./functions";
+import { apiUrl, imgUrl } from "./variables";
 const getAllUserFavorites = async (user_id) => {
     return await fetchData(`${apiUrl}favorites/user/${user_id}`);
 };

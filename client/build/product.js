@@ -1,5 +1,5 @@
-import { fetchData } from "./functions.js";
-import { apiUrl, imgUrl } from "./variables.js";
+import { fetchData } from "./functions";
+import { apiUrl, imgUrl } from "./variables";
 // requests to API
 const getAllProducts = async () => {
     return await fetchData(`${apiUrl}products`);

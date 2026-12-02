@@ -6,7 +6,7 @@ import { getUserById, renderUserProfile } from "./user";
 
 const url = new URL(window.location.href);
 const pathname: string = url.pathname.split("/").pop() || "index.html";
-const id = url.searchParams.get("id");
+const id = url.search.split("=")[1];
 
 if (pathname == "index.html") {
     renderFrontpageProducts(await getAllProducts());
