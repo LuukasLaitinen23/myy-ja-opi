@@ -1,24 +1,24 @@
-import { Product } from "./types/product_types";
-import { fetchData } from "./functions";
-import { apiUrl, imgUrl } from "./variables";
+import {Product} from './types/product_types';
+import {fetchData} from './functions';
+import {apiUrl, imgUrl} from './variables';
 
 // requests to API
 
 const getAllProducts = async (): Promise<Product[]> => {
-    return await fetchData(`${apiUrl}products`)
-}
+  return await fetchData(`${apiUrl}products`);
+};
 
 const getProductById = async (product_id: number): Promise<Product> => {
-    return await fetchData(`${apiUrl}products/${product_id}`);
-}
+  return await fetchData(`${apiUrl}products/${product_id}`);
+};
 
 // render on pages
 
 const renderFrontpageProducts = (productsList: Product[]) => {
-    const target = document.querySelector("#product-row")!;
-    for (const product of productsList) {
-        const {product_id, title, price, image, postal_code, city} = product;
-        let cardHtml = `
+  const target = document.querySelector('#product-row')!;
+  for (const product of productsList) {
+    const {product_id, title, price, image, postal_code, city} = product;
+    let cardHtml = `
         <div class="flex flex-col justify-around bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] product-card group" id="product-${product_id}-card">
           <button id="product-${product_id}-heart"
           class="absolute hidden
@@ -39,92 +39,119 @@ const renderFrontpageProducts = (productsList: Product[]) => {
           <a class="text-xl font-bold text-black" href="product.html?=${product_id}"><img src="${imgUrl}${image}" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
           ${title}</a>
           <div>
-            <p class="text-sm text-gray-600">${postal_code} ${city}</p>
+            <p class="text-sm text-gray-600">${city}</p>
             <p class="text-xl text-blue-600">${price}€</p>
           </div>
         </div>
 
-        `
-        target.innerHTML += cardHtml;
-    }
-}
+        `;
+    target.innerHTML += cardHtml;
+  }
+};
 
 const renderProductPage = (productData: Product) => {
-    // define variables
-    const {product_id, title, condition, price, is_sold, image, street_address, city, postal_code, category_id, category_name, seller, user_id} = productData;
-    const description = productData.description || ""
-    const creationDate = new Date(productData.created_at)
+  // define variables
+  const {
+    product_id,
+    title,
+    condition,
+    price,
+    is_sold,
+    image,
+    street_address,
+    city,
+    postal_code,
+    category_id,
+    category_name,
+    seller,
+    user_id,
+  } = productData;
+  const description = productData.description || '';
+  const creationDate = new Date(productData.created_at);
 
-    // render info to page
-    document.querySelector("#product-title")!.textContent = title;
-    document.querySelector("#product-img")!.src = `${imgUrl}${image}`;
+  // render info to page
+  document.querySelector('#product-title')!.textContent = title;
+  document.querySelector('#product-img')!.src = `${imgUrl}${image}`;
 
-    const isSoldText = document.querySelector("#product-sold-status")!
-    // sold or not
-    if (is_sold) {
-        isSoldText.textContent = "Myyty";
-        isSoldText.classList.add("text-red-600");
-    } else {
-        document.querySelector("#product-sold-status")!.textContent = "Myydään";
-    }
+  const isSoldText = document.querySelector('#product-sold-status')!;
+  // sold or not
+  if (is_sold) {
+    isSoldText.textContent = 'Myyty';
+    isSoldText.classList.add('text-red-600');
+  } else {
+    document.querySelector('#product-sold-status')!.textContent = 'Myydään';
+  }
 
-    document.querySelector("#product-price")!.textContent = `${price}`;
+  document.querySelector('#product-price')!.textContent = `${price}`;
 
-    document.querySelector("#product-description")!.textContent = description;
+  document.querySelector('#product-description')!.textContent = description;
 
-    //condition
-    const conditionDisplay: HTMLElement = document.querySelector("#product-condition")!
-    switch (condition) {
-        case 1:
-            conditionDisplay.textContent = "Uusi";
-            break
-        case 2:
-            conditionDisplay.textContent = "Erinomainen";
-            break
-        case 3:
-            conditionDisplay.textContent = "Hyvä";
-            break
-        case 4:
-            conditionDisplay.textContent = "Kohtalainen";
-            break
-        case 5:
-            conditionDisplay.textContent = "Huono";
-            break
-        default:
-            break
-    }
-    // categories
-    document.querySelector("#product-category")!.textContent = category_name;
-    document.querySelector("#product-category")!.href = `categories/${category_id}`;
-    //address
-    document.querySelector("#product-street-address")!.textContent = street_address;
-    document.querySelector("#product-city")!.textContent = city;
-    document.querySelector("#product-postal-code")!.textContent = postal_code;
+  //condition
+  const conditionDisplay: HTMLElement =
+    document.querySelector('#product-condition')!;
+  switch (condition) {
+    case 1:
+      conditionDisplay.textContent = 'Uusi';
+      break;
+    case 2:
+      conditionDisplay.textContent = 'Erinomainen';
+      break;
+    case 3:
+      conditionDisplay.textContent = 'Hyvä';
+      break;
+    case 4:
+      conditionDisplay.textContent = 'Kohtalainen';
+      break;
+    case 5:
+      conditionDisplay.textContent = 'Huono';
+      break;
+    default:
+      break;
+  }
+  // categories
+  document.querySelector('#product-category')!.textContent = category_name;
+  document.querySelector('#product-category')!.href =
+    `categories/${category_id}`;
+  //address
+  document.querySelector('#product-street-address')!.textContent =
+    street_address;
+  document.querySelector('#product-city')!.textContent = city;
+  document.querySelector('#product-postal-code')!.textContent = postal_code;
 
-    document.querySelector("#product-creation-date")!.textContent = creationDate.toLocaleDateString();
-    // seller url
-    document.querySelector("#product-seller-name")!.textContent = `@${seller}`;
-    document.querySelector("#product-seller-name")!.href = `user.html?=${user_id}`;
-}
+  document.querySelector('#product-creation-date')!.textContent =
+    creationDate.toLocaleDateString();
+  // seller url
+  document.querySelector('#product-seller-name')!.textContent = `@${seller}`;
+  document.querySelector('#product-seller-name')!.href =
+    `user.html?=${user_id}`;
+};
 
 const renderUsersProducts = (products: Product[], user_id: number) => {
-    if (products.length > 0) {
-        const sellingContainer = document.querySelector("#user-selling-container")!;
-        sellingContainer.innerHTML = ""
-        // filter to only this user
-        const usersProducts = products.filter((product) => product.user_id == user_id)
-        for (const product of usersProducts) {
-            const {product_id, image, title, price} = product;
-            const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white text-black shadow-md shadow-black-950 rounded-3xl p-3 gap-3 w-[200px]">
+  if (products.length > 0) {
+    const sellingContainer = document.querySelector('#user-selling-container')!;
+    sellingContainer.innerHTML = '';
+    // filter to only this user
+    const usersProducts = products.filter(
+      (product) => product.user_id == user_id
+    );
+    for (const product of usersProducts) {
+      const {product_id, image, title, price} = product;
+      const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white text-black shadow-md shadow-black-950 rounded-3xl p-3 gap-3 w-[200px]">
             <a id="card-${product_id}-title" class="font-bold text-lg text-black" href="product.html?=${product_id}">
             <img id="card-${product_id}-img" src="${imgUrl}${image}" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
             ${title}
             </a>
             <p class="text-lg text-blue-600">${price}€</p>
-            </div>`
-            sellingContainer.innerHTML += cardHtml;
-        }
+            </div>`;
+      sellingContainer.innerHTML += cardHtml;
     }
-}
+  }
+};
 
-export{getAllProducts, getProductById, renderFrontpageProducts, renderUsersProducts, renderProductPage}
+export {
+  getAllProducts,
+  getProductById,
+  renderFrontpageProducts,
+  renderUsersProducts,
+  renderProductPage,
+};
