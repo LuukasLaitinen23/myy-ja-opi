@@ -1,5 +1,5 @@
-import { fetchData } from "./functions";
-import { apiUrl, imgUrl } from "./variables";
+import { fetchData } from './functions';
+import { apiUrl, imgUrl } from './variables';
 // requests to API
 const getAllProducts = async () => {
     return await fetchData(`${apiUrl}products`);
@@ -9,7 +9,7 @@ const getProductById = async (product_id) => {
 };
 // render on pages
 const renderFrontpageProducts = (productsList) => {
-    const target = document.querySelector("#product-row");
+    const target = document.querySelector('#product-row');
     for (const product of productsList) {
         const { product_id, title, price, image, postal_code, city } = product;
         let cardHtml = `
@@ -33,7 +33,7 @@ const renderFrontpageProducts = (productsList) => {
           <a class="text-xl font-bold text-black" href="product.html?=${product_id}"><img src="${imgUrl}${image}" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
           ${title}</a>
           <div>
-            <p class="text-sm text-gray-600">${postal_code} ${city}</p>
+            <p class="text-sm text-gray-600">${city}</p>
             <p class="text-xl text-blue-600">${price}€</p>
           </div>
         </div>
@@ -44,60 +44,64 @@ const renderFrontpageProducts = (productsList) => {
 };
 const renderProductPage = (productData) => {
     // define variables
-    const { product_id, title, condition, price, is_sold, image, street_address, city, postal_code, category_id, category_name, seller, user_id } = productData;
-    const description = productData.description || "";
+    const { product_id, title, condition, price, is_sold, image, street_address, city, postal_code, category_id, category_name, seller, user_id, } = productData;
+    const description = productData.description || '';
     const creationDate = new Date(productData.created_at);
     // render info to page
-    document.querySelector("#product-title").textContent = title;
-    document.querySelector("#product-img").src = `${imgUrl}${image}`;
-    const isSoldText = document.querySelector("#product-sold-status");
+    document.querySelector('#product-title').textContent = title;
+    document.querySelector('#product-img').src = `${imgUrl}${image}`;
+    const isSoldText = document.querySelector('#product-sold-status');
     // sold or not
     if (is_sold) {
-        isSoldText.textContent = "Myyty";
-        isSoldText.classList.add("text-red-600");
+        isSoldText.textContent = 'Myyty';
+        isSoldText.classList.add('text-red-600');
     }
     else {
-        document.querySelector("#product-sold-status").textContent = "Myydään";
+        document.querySelector('#product-sold-status').textContent = 'Myydään';
     }
-    document.querySelector("#product-price").textContent = `${price}`;
-    document.querySelector("#product-description").textContent = description;
+    document.querySelector('#product-price').textContent = `${price}`;
+    document.querySelector('#product-description').textContent = description;
     //condition
-    const conditionDisplay = document.querySelector("#product-condition");
+    const conditionDisplay = document.querySelector('#product-condition');
     switch (condition) {
         case 1:
-            conditionDisplay.textContent = "Uusi";
+            conditionDisplay.textContent = 'Uusi';
             break;
         case 2:
-            conditionDisplay.textContent = "Erinomainen";
+            conditionDisplay.textContent = 'Erinomainen';
             break;
         case 3:
-            conditionDisplay.textContent = "Hyvä";
+            conditionDisplay.textContent = 'Hyvä';
             break;
         case 4:
-            conditionDisplay.textContent = "Kohtalainen";
+            conditionDisplay.textContent = 'Kohtalainen';
             break;
         case 5:
-            conditionDisplay.textContent = "Huono";
+            conditionDisplay.textContent = 'Huono';
             break;
         default:
             break;
     }
     // categories
-    document.querySelector("#product-category").textContent = category_name;
-    document.querySelector("#product-category").href = `categories/${category_id}`;
+    document.querySelector('#product-category').textContent = category_name;
+    document.querySelector('#product-category').href =
+        `categories/${category_id}`;
     //address
-    document.querySelector("#product-street-address").textContent = street_address;
-    document.querySelector("#product-city").textContent = city;
-    document.querySelector("#product-postal-code").textContent = postal_code;
-    document.querySelector("#product-creation-date").textContent = creationDate.toLocaleDateString();
+    document.querySelector('#product-street-address').textContent =
+        street_address;
+    document.querySelector('#product-city').textContent = city;
+    document.querySelector('#product-postal-code').textContent = postal_code;
+    document.querySelector('#product-creation-date').textContent =
+        creationDate.toLocaleDateString();
     // seller url
-    document.querySelector("#product-seller-name").textContent = `@${seller}`;
-    document.querySelector("#product-seller-name").href = `user.html?=${user_id}`;
+    document.querySelector('#product-seller-name').textContent = `@${seller}`;
+    document.querySelector('#product-seller-name').href =
+        `user.html?=${user_id}`;
 };
 const renderUsersProducts = (products, user_id) => {
     if (products.length > 0) {
-        const sellingContainer = document.querySelector("#user-selling-container");
-        sellingContainer.innerHTML = "";
+        const sellingContainer = document.querySelector('#user-selling-container');
+        sellingContainer.innerHTML = '';
         // filter to only this user
         const usersProducts = products.filter((product) => product.user_id == user_id);
         for (const product of usersProducts) {
@@ -113,4 +117,4 @@ const renderUsersProducts = (products, user_id) => {
         }
     }
 };
-export { getAllProducts, getProductById, renderFrontpageProducts, renderUsersProducts, renderProductPage };
+export { getAllProducts, getProductById, renderFrontpageProducts, renderUsersProducts, renderProductPage, };

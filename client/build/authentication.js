@@ -20,29 +20,13 @@ const logUserIn = async () => {
     };
     return await fetchData(`${apiUrl}auth/login`, options);
 };
-const registerUser = async () => {
-    const usernameField = document.querySelector("#username");
-    const passwordField = document.querySelector("#password");
-    const emailField = document.querySelector("#email");
-    const firstNameField = document.querySelector("#first-name");
-    const lastNameField = document.querySelector("#last-name");
-    if (!usernameField || !passwordField || !emailField || !firstNameField || !lastNameField) {
-        console.log("fields are missing from document");
-        return;
-    }
-    const newUserData = {
-        username: usernameField.value,
-        password: passwordField.value,
-        email: emailField.value,
-        first_name: firstNameField.value,
-        last_name: lastNameField.value,
-    };
+const registerUser = async (userForm) => {
     const options = {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify(newUserData),
+        body: JSON.stringify(userForm),
     };
     return await fetchData(`${apiUrl}users`, options);
 };
@@ -54,7 +38,6 @@ const checkToken = async () => {
     }
     try {
         const userData = await getMe(token);
-        console.log(userData);
         return userData;
     }
     catch (err) {

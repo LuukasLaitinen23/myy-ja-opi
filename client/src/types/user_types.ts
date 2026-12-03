@@ -20,4 +20,12 @@ interface NewUser {
     user_id: number,
 }
 
-export {User, LoginUser, NewUser};
+interface UserForm {
+    "first-name": string,
+    "last-name": string,
+    username: string,
+    password: string,
+    email: string,
+}
+
+export {User, LoginUser, NewUser, UserForm};

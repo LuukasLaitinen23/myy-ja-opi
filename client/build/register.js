@@ -1,4 +1,4 @@
-import {registerUser} from './authentication';
+import {registerUser, logUserIn} from './authentication';
 
 const form = document.getElementById('register-form');
 const username = document.getElementById('username');
@@ -112,11 +112,26 @@ form.addEventListener('submit', async function (e) {
     return;
   }
 
-  const userForm = new FormData(form);
+  const firstName = document.querySelector('#first-name');
+  const lastName = document.querySelector('#last-name');
+
+  const userForm = {
+    username: username.value,
+    password: password.value,
+    email: email.value,
+    first_name: firstName.value,
+    last_name: lastName.value,
+  };
 
   const user = await registerUser(userForm);
+
   if (user) {
-    window.location.replace(`user.html?=${user.user_id}`);
+    const login = await logUserIn();
+
+    if (login) {
+      localStorage.setItem('token', login.token);
+      window.location.replace('index.html');
+    }
   }
 });
 

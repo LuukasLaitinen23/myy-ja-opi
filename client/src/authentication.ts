@@ -1,5 +1,5 @@
 import { apiUrl } from "./variables";
-import { User, LoginUser, NewUser } from "./types/user_types";
+import { User, LoginUser, NewUser, UserForm } from "./types/user_types";
 import { fetchData } from "./functions";
 
 const logUserIn = async (): Promise<LoginUser | void> => {
@@ -26,33 +26,16 @@ const logUserIn = async (): Promise<LoginUser | void> => {
     return await fetchData(`${apiUrl}auth/login`, options)
 }
 
-const registerUser = async(): Promise<NewUser | void> => {
-    const usernameField: HTMLFormElement = document.querySelector("#username")!;
-    const passwordField: HTMLFormElement = document.querySelector("#password")!;
-    const emailField: HTMLFormElement = document.querySelector("#email")!;
-    const firstNameField: HTMLFormElement = document.querySelector("#first-name")!;
-    const lastNameField: HTMLFormElement = document.querySelector("#last-name")!;
-
-    if (!usernameField || !passwordField || !emailField || !firstNameField || !lastNameField) {
-        console.log("fields are missing from document")
-        return
-    }
-
-    const newUserData = {
-        username: usernameField.value,
-        password: passwordField.value,
-        email: emailField.value,
-        first_name: firstNameField.value,
-        last_name: lastNameField.value,
-    }
+const registerUser = async(userForm: UserForm): Promise<NewUser | void> => {
 
     const options: RequestInit = {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify(newUserData),
+        body: JSON.stringify(userForm),
     }
+
     return await fetchData(`${apiUrl}users`, options)
 }
 
@@ -66,7 +49,6 @@ const checkToken = async (): Promise<User | void> => {
 
     try {
         const userData = await getMe(token);
-        console.log(userData);
         return userData
     } catch (err) {
         console.log((err as Error).message)
