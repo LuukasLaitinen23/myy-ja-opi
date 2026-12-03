@@ -1,4 +1,4 @@
-import { checkToken, logUserIn } from "./authentication";
+import { checkToken, logUserIn, registerUser } from "./authentication";
 import { getAllProductComments, renderProductComments } from "./comments";
 import { getAllUserFavorites, postFavorite, renderUserFavorites } from "./favorites";
 import { getAllProducts, getProductById, renderFrontpageProducts, renderProductPage, renderUsersProducts } from "./product";
@@ -42,8 +42,8 @@ if (pathname == "login.html") {
         const user = await logUserIn();
         if (user) {
             localStorage.setItem("token", user.token);
+            window.location.replace("index.html");
         }
-        window.location.replace("index.html");
     })
 
 }
