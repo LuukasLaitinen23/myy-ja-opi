@@ -1,9 +1,29 @@
 import { fetchData } from "./functions";
-import { Favorite } from "./types/favorites_type";
+import { Favorite, SendFave } from "./types/favorites_type";
 import { apiUrl, imgUrl } from "./variables";
 
 const getAllUserFavorites = async (user_id: number): Promise<Favorite[]> => {
     return await fetchData(`${apiUrl}favorites/user/${user_id}`);
+}
+
+const postFavorite = async (product_id: number): Promise<void> => {
+
+    const token = window.localStorage.getItem("token");
+
+    const favoriteObject: SendFave = {
+        product_id: product_id
+    }
+
+    const options: RequestInit = {
+        method: "POST",
+        headers: {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(favoriteObject),
+    }
+
+    return await fetchData(`${apiUrl}favorites`, options)
 }
 
 const renderUserFavorites = (favesList: Favorite[]) => {
@@ -25,4 +45,4 @@ const renderUserFavorites = (favesList: Favorite[]) => {
     }
 }
 
-export{getAllUserFavorites, renderUserFavorites}
+export{getAllUserFavorites, postFavorite, renderUserFavorites}

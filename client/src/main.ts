@@ -1,6 +1,6 @@
 import { checkToken, logUserIn } from "./authentication";
 import { getAllProductComments, renderProductComments } from "./comments";
-import { getAllUserFavorites, renderUserFavorites } from "./favorites";
+import { getAllUserFavorites, postFavorite, renderUserFavorites } from "./favorites";
 import { getAllProducts, getProductById, renderFrontpageProducts, renderProductPage, renderUsersProducts } from "./product";
 import { calculateUserReviewAverages, getUserReceivedReviews, renderUserPageReviews } from "./reviews";
 import { getUserById, renderUserProfile } from "./user";
@@ -18,6 +18,12 @@ if (pathname == "index.html") {
 if (pathname == "product.html" && id) {
     renderProductPage(await getProductById(id));
     renderProductComments(await getAllProductComments(id));
+
+    const faveBtn = document.querySelector("#like-btn");
+    faveBtn?.addEventListener("click", async function() {
+        const response = await postFavorite(id)
+        console.log(response);
+    })
 }
 
 if (pathname == "user.html" && id) {

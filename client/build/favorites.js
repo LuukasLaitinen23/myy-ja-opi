@@ -3,6 +3,21 @@ import { apiUrl, imgUrl } from "./variables";
 const getAllUserFavorites = async (user_id) => {
     return await fetchData(`${apiUrl}favorites/user/${user_id}`);
 };
+const postFavorite = async (product_id) => {
+    const token = window.localStorage.getItem("token");
+    const favoriteObject = {
+        product_id: product_id
+    };
+    const options = {
+        method: "POST",
+        headers: {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(favoriteObject),
+    };
+    return await fetchData(`${apiUrl}favorites`, options);
+};
 const renderUserFavorites = (favesList) => {
     if (favesList.length > 0) {
         const favoritesContainer = document.querySelector("#user-favorites-container");
@@ -21,4 +36,4 @@ const renderUserFavorites = (favesList) => {
         }
     }
 };
-export { getAllUserFavorites, renderUserFavorites };
+export { getAllUserFavorites, postFavorite, renderUserFavorites };

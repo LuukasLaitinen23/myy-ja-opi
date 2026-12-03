@@ -6,4 +6,8 @@ type Favorite = {
     title?: string,
 }
 
-export {Favorite};
+interface SendFave {
+    product_id: number
+}
+
+export {Favorite, SendFave};
