@@ -1,5 +1,5 @@
 import { apiUrl } from "./variables";
-import { User, LoginUser, NewUser, UserForm } from "./types/user_types";
+import { User, LoginUser } from "./types/user_types";
 import { fetchData } from "./functions";
 
 const logUserIn = async (): Promise<LoginUser | void> => {
@@ -24,19 +24,6 @@ const logUserIn = async (): Promise<LoginUser | void> => {
         body: JSON.stringify(credentials),
     }
     return await fetchData(`${apiUrl}auth/login`, options)
-}
-
-const registerUser = async(userForm: UserForm): Promise<NewUser | void> => {
-
-    const options: RequestInit = {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(userForm),
-    }
-
-    return await fetchData(`${apiUrl}users`, options)
 }
 
 const checkToken = async (): Promise<User | void> => {
@@ -69,4 +56,4 @@ const getMe = async (token: string): Promise<User> => {
 
 }
 
-export {logUserIn, registerUser, checkToken}
+export {logUserIn, checkToken}

@@ -20,16 +20,6 @@ const logUserIn = async () => {
     };
     return await fetchData(`${apiUrl}auth/login`, options);
 };
-const registerUser = async (userForm) => {
-    const options = {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(userForm),
-    };
-    return await fetchData(`${apiUrl}users`, options);
-};
 const checkToken = async () => {
     const token = window.localStorage.getItem("token");
     if (!token) {
@@ -54,4 +44,4 @@ const getMe = async (token) => {
     };
     return await fetchData(`${apiUrl}auth/me`, options);
 };
-export { logUserIn, registerUser, checkToken };
+export { logUserIn, checkToken };

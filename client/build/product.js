@@ -7,13 +7,40 @@ const getAllProducts = async () => {
 const getProductById = async (product_id) => {
     return await fetchData(`${apiUrl}products/${product_id}`);
 };
+const uploadProduct = async (productForm) => {
+    const body = {
+        title: productForm.get("title"),
+        price: Number(productForm.get("price")),
+        description: productForm.get("description"),
+        condition: Number(productForm.get("condition")),
+        street_address: productForm.get("street-address"),
+        postal_code: productForm.get("postal-code"),
+        city: productForm.get("city"),
+        file: productForm.get("image"),
+    };
+    console.log(body);
+    const token = window.localStorage.getItem("token");
+    if (!token) {
+        console.log("Not logged in");
+        return;
+    }
+    const options = {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token,
+        },
+        body: JSON.stringify(body),
+    };
+    return await fetchData(`${apiUrl}products`, options);
+};
 // render on pages
 const renderFrontpageProducts = (productsList) => {
     const target = document.querySelector('#product-row');
     for (const product of productsList) {
         const { product_id, title, price, image, postal_code, city } = product;
         let cardHtml = `
-        <div class="flex flex-col justify-around bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-0 w-full max-w-full product-card group" id="product-${product_id}-card">
+        <div class="flex flex-col justify-around bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] product-card group" id="product-${product_id}-card">
           <button id="product-${product_id}-heart"
           class="absolute hidden
           rounded-full
@@ -117,4 +144,4 @@ const renderUsersProducts = (products, user_id) => {
         }
     }
 };
-export { getAllProducts, getProductById, renderFrontpageProducts, renderUsersProducts, renderProductPage, };
+export { getAllProducts, getProductById, uploadProduct, renderFrontpageProducts, renderUsersProducts, renderProductPage, };

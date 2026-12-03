@@ -1,9 +1,22 @@
 import { fetchData } from "./functions";
-import { User } from "./types/user_types";
+import { User, UserForm, NewUser } from "./types/user_types";
 import { apiUrl, imgUrl } from "./variables";
 
 const getUserById = async (id: number): Promise<User> => {
     return await fetchData(`${apiUrl}users/${id}`);
+}
+
+const registerUser = async(userForm: UserForm): Promise<NewUser | void> => {
+
+    const options: RequestInit = {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(userForm),
+    }
+
+    return await fetchData(`${apiUrl}users`, options)
 }
 
 const renderUserProfile = (userData: User) => {
@@ -30,4 +43,4 @@ const renderProductSeller = (userData: User) => {
     document.querySelector("#product-seller-avatar")!.src = `${imgUrl}${avatar}`;
 }
 
-export {getUserById, renderProductSeller, renderUserProfile }
+export {getUserById, registerUser, renderProductSeller, renderUserProfile }

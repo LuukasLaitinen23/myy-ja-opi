@@ -3,6 +3,16 @@ import { apiUrl, imgUrl } from "./variables";
 const getUserById = async (id) => {
     return await fetchData(`${apiUrl}users/${id}`);
 };
+const registerUser = async (userForm) => {
+    const options = {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(userForm),
+    };
+    return await fetchData(`${apiUrl}users`, options);
+};
 const renderUserProfile = (userData) => {
     // variables
     const { username, first_name, last_name, email, avatar } = userData;
@@ -22,4 +32,4 @@ const renderProductSeller = (userData) => {
     document.querySelector("#product-seller-name").href = `user.html?=${user_id}`;
     document.querySelector("#product-seller-avatar").src = `${imgUrl}${avatar}`;
 };
-export { getUserById, renderProductSeller, renderUserProfile };
+export { getUserById, registerUser, renderProductSeller, renderUserProfile };
