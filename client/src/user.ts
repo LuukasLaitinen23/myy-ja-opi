@@ -1,6 +1,6 @@
 import { fetchData } from "./functions";
 import { User } from "./types/user_types";
-import { apiUrl } from "./variables";
+import { apiUrl, imgUrl } from "./variables";
 
 const getUserById = async (id: number): Promise<User> => {
     return await fetchData(`${apiUrl}users/${id}`);
@@ -16,10 +16,9 @@ const renderUserProfile = (userData: User) => {
     document.querySelector("#user-last-name")!.textContent = last_name;
     document.querySelector("#user-email")!.textContent = email;
 
-    // avatar?
-    if (avatar) {
-    document.querySelector("#user-avatar")!.src = avatar;
-    }
+    // avatar
+    document.querySelector("#user-avatar")!.src = `${imgUrl}${avatar}`;
+
 }
 
 const renderProductSeller = (userData: User) => {
@@ -28,7 +27,7 @@ const renderProductSeller = (userData: User) => {
     // user card
     document.querySelector("#product-seller-name")!.textContent = `@${username}`;
     document.querySelector("#product-seller-name")!.href = `user.html?=${user_id}`;
-    document.querySelector("#product-seller-avatar")!.src = `${avatar}`;
+    document.querySelector("#product-seller-avatar")!.src = `${imgUrl}${avatar}`;
 }
 
 export {getUserById, renderProductSeller, renderUserProfile }
