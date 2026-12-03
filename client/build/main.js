@@ -34,8 +34,8 @@ if (pathname == "login.html") {
         const user = await logUserIn();
         if (user) {
             localStorage.setItem("token", user.token);
+            window.location.replace("index.html");
         }
-        window.location.replace("index.html");
     });
 }
 const dialog = document.getElementById("auth-dialog");

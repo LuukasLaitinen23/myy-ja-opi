@@ -15,4 +15,9 @@ interface LoginUser {
     data: User;
 }
 
-export {User, LoginUser};
+interface NewUser {
+    message: string
+    user_id: number,
+}
+
+export {User, LoginUser, NewUser};
