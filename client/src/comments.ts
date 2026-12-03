@@ -2,7 +2,7 @@ import { fetchData } from "./functions";
 import { Comment } from "./types/comments_types";
 import { apiUrl } from "./variables";
 
-const getAllProductComments = async (product_id: number) => {
+const getAllProductComments = async (product_id: number): Promise<Comment[]> => {
     return await fetchData(`${apiUrl}comments/product/${product_id}`);
 }
 

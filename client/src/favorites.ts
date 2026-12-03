@@ -2,7 +2,7 @@ import { fetchData } from "./functions";
 import { Favorite } from "./types/favorites_type";
 import { apiUrl, imgUrl } from "./variables";
 
-const getAllUserFavorites = async (user_id: number) => {
+const getAllUserFavorites = async (user_id: number): Promise<Favorite[]> => {
     return await fetchData(`${apiUrl}favorites/user/${user_id}`);
 }
 

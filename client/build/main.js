@@ -6,7 +6,7 @@ import { calculateUserReviewAverages, getUserReceivedReviews, renderUserPageRevi
 import { getUserById, renderUserProfile } from "./user";
 const url = new URL(window.location.href);
 const pathname = url.pathname.split("/").pop() || "index.html";
-const id = url.search.split("=")[1];
+const id = Number(url.search.split("=")[1]);
 const userData = await checkToken();
 if (pathname == "index.html") {
     renderFrontpageProducts(await getAllProducts());
@@ -27,7 +27,9 @@ if (pathname == "login.html") {
     form.addEventListener("submit", async function (evt) {
         evt.preventDefault();
         const user = await logUserIn();
-        localStorage.setItem("token", user.token);
+        if (user) {
+            localStorage.setItem("token", user.token);
+        }
     });
 }
 const dialog = document.getElementById("auth-dialog");

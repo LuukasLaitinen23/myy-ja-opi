@@ -2,10 +2,18 @@ import { apiUrl } from "./variables";
 import { User, LoginUser } from "./types/user_types";
 import { fetchData } from "./functions";
 
-const logUserIn = async (): Promise<LoginUser> => {
+const logUserIn = async (): Promise<LoginUser | void> => {
+    const usernameField: HTMLFormElement = document.querySelector("#username")!;
+    const passwordField: HTMLFormElement = document.querySelector("#password")!;
+
+    if (!usernameField || !passwordField) {
+        console.log("fields are missing from document")
+        return
+    }
+
     const credentials = {
-        username: document.querySelector("#username")!.value,
-        password: document.querySelector("#password")!.value,
+        username: usernameField.value,
+        password: passwordField.value,
     }
 
     const options: RequestInit = {

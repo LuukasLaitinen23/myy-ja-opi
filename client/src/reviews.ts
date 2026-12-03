@@ -1,7 +1,7 @@
 import { fetchData } from "./functions";
 import { apiUrl } from "./variables";
 
-const getUserReceivedReviews = async (user_id: number) => {
+const getUserReceivedReviews = async (user_id: number): Promise<Review[]> => {
     return await fetchData(`${apiUrl}reviews/seller/${user_id}`);
 }
 

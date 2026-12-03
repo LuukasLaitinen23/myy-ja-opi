@@ -4,11 +4,11 @@ import { apiUrl, imgUrl } from "./variables";
 
 // requests to API
 
-const getAllProducts = async () => {
+const getAllProducts = async (): Promise<Product[]> => {
     return await fetchData(`${apiUrl}products`)
 }
 
-const getProductById = async (product_id: number) => {
+const getProductById = async (product_id: number): Promise<Product> => {
     return await fetchData(`${apiUrl}products/${product_id}`);
 }
 
@@ -79,7 +79,7 @@ const renderProductPage = (productData: Product) => {
             conditionDisplay.textContent = "Uusi";
             break
         case 2:
-            conditionDisplay.textContent = "Erinnomainen";
+            conditionDisplay.textContent = "Erinomainen";
             break
         case 3:
             conditionDisplay.textContent = "Hyvä";

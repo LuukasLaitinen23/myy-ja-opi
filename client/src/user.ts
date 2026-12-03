@@ -2,7 +2,7 @@ import { fetchData } from "./functions";
 import { User } from "./types/user_types";
 import { apiUrl } from "./variables";
 
-const getUserById = async (id: number) => {
+const getUserById = async (id: number): Promise<User> => {
     return await fetchData(`${apiUrl}users/${id}`);
 }
 
@@ -31,8 +31,4 @@ const renderProductSeller = (userData: User) => {
     document.querySelector("#product-seller-avatar")!.src = `${avatar}`;
 }
 
-const renderNav = (userData: User) => {
-
-}
-
-export {getUserById, renderProductSeller, renderUserProfile, renderNav}
+export {getUserById, renderProductSeller, renderUserProfile }

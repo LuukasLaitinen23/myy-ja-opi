@@ -24,6 +24,4 @@ const renderProductSeller = (userData) => {
     document.querySelector("#product-seller-name").href = `user.html?=${user_id}`;
     document.querySelector("#product-seller-avatar").src = `${avatar}`;
 };
-const renderNav = (userData) => {
-};
-export { getUserById, renderProductSeller, renderUserProfile, renderNav };
+export { getUserById, renderProductSeller, renderUserProfile };

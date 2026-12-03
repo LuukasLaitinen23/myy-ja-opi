@@ -68,7 +68,7 @@ const renderProductPage = (productData) => {
             conditionDisplay.textContent = "Uusi";
             break;
         case 2:
-            conditionDisplay.textContent = "Erinnomainen";
+            conditionDisplay.textContent = "Erinomainen";
             break;
         case 3:
             conditionDisplay.textContent = "Hyvä";
