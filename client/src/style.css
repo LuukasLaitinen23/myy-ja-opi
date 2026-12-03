@@ -371,3 +371,26 @@ header {
         gap: 20px;
     }
 }
+
+#product-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+}
+
+#product-row .product-card {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+#product-row .product-card a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+    #product-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
