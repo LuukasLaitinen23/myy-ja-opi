@@ -7,7 +7,7 @@ import { getUserById, renderUserProfile } from "./user";
 const url = new URL(window.location.href);
 const pathname = url.pathname.split("/").pop() || "index.html";
 const id = url.search.split("=")[1];
-await checkToken();
+const userData = await checkToken();
 if (pathname == "index.html") {
     renderFrontpageProducts(await getAllProducts());
 }
@@ -36,10 +36,14 @@ const dialogText = document.getElementById("auth-dialog-text");
 const closeButton = document.getElementById("auth-dialog-close");
 const DEFAULT_TITLE = "Kirjaudu sisään";
 const DEFAULT_TEXT = "Haluatko kirjautua sisään vai luoda uuden tunnuksen?";
-// Vaihdan tähän myöhemmin oikea kirjautumistarkistus
-function isLoggedIn() {
-    return false;
-}
+const isLoggedIn = () => {
+    if (userData) {
+        return true;
+    }
+    else {
+        return false;
+    }
+};
 if (dialog) {
     document.querySelectorAll("[data-auth-trigger]").forEach((trigger) => {
         trigger.addEventListener("click", (e) => {

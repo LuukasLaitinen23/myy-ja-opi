@@ -9,7 +9,7 @@ const url = new URL(window.location.href);
 const pathname: string = url.pathname.split("/").pop() || "index.html";
 const id = url.search.split("=")[1];
 
-await checkToken();
+const userData = await checkToken();
 
 if (pathname == "index.html") {
     renderFrontpageProducts(await getAllProducts());
@@ -47,9 +47,12 @@ const closeButton = document.getElementById("auth-dialog-close");
 const DEFAULT_TITLE = "Kirjaudu sisään";
 const DEFAULT_TEXT = "Haluatko kirjautua sisään vai luoda uuden tunnuksen?";
 
-// Vaihdan tähän myöhemmin oikea kirjautumistarkistus
-function isLoggedIn(): boolean {
-    return false;
+const isLoggedIn = () => {
+    if (userData) {
+        return true
+    } else {
+        return false
+    }
 }
 
 if (dialog) {

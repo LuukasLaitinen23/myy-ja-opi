@@ -18,7 +18,8 @@ const logUserIn = async (): Promise<LoginUser> => {
     return await fetchData(`${apiUrl}auth/login`, options)
 }
 
-const checkToken = async (): Promise<void> => {const token = window.localStorage.getItem("token");
+const checkToken = async (): Promise<User | void> => {
+    const token = window.localStorage.getItem("token");
 
     if (!token) {
         console.log("Not logged in")
@@ -28,8 +29,10 @@ const checkToken = async (): Promise<void> => {const token = window.localStorage
     try {
         const userData = await getMe(token);
         console.log(userData);
+        return userData
     } catch (err) {
         console.log((err as Error).message)
+        return
     }
 
 }

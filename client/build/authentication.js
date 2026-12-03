@@ -23,9 +23,11 @@ const checkToken = async () => {
     try {
         const userData = await getMe(token);
         console.log(userData);
+        return userData;
     }
     catch (err) {
         console.log(err.message);
+        return;
     }
 };
 const getMe = async (token) => {

@@ -31,4 +31,8 @@ const renderProductSeller = (userData: User) => {
     document.querySelector("#product-seller-avatar")!.src = `${avatar}`;
 }
 
-export {getUserById, renderProductSeller, renderUserProfile}
+const renderNav = (userData: User) => {
+
+}
+
+export {getUserById, renderProductSeller, renderUserProfile, renderNav}
