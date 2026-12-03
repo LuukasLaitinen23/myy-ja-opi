@@ -37,6 +37,7 @@ if (pathname == "login.html") {
         if (user) {
             localStorage.setItem("token", user.token);
         }
+        window.location.replace("index.html");
     })
 
 }
