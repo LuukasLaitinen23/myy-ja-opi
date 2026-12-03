@@ -45,12 +45,12 @@ POST {{baseUrl}}/users
 Content-Type: application/json
 
 {
-  "username": "medina",
-  "first_name": "medina",
-  "last_name": "sadiku",
+  "username": "Banksy",
+  "first_name": "Robin",
+  "last_name": "Gunningham",
   "password": "salasana",
-  "email": "medina.sadiku@example.com",
-  "user_level": 1
+  "email": "banksy@notmail.com",
+  "user_level": 2
 }
 
 ### Muokkaa käyttäjän tietoja
@@ -105,8 +105,8 @@ POST {{baseUrl}}/auth/login
 content-type: application/json
 
 {
-  "username": "SeppoTaalasmaa",
-  "password": "uusisalasana456"
+  "username": "Banksy",
+  "password": "salasana"
 }
 
 ### POST login with ADMIN user
@@ -168,10 +168,10 @@ Content-Type: image/jpeg
 ------Boundary--
 
 ### Poista tuote ID:llä (vaatii oman käyttäjän tai adminin tokenin)
-DELETE {{baseUrl}}/products/5
+DELETE {{baseUrl}}/products/3
 Authorization: Bearer {{login.response.body.token}}
 
-### Lisää uusi tuote kuvalla (vaatii tokenin)
+### Lisää UUSI TUOTE kuvalla (vaatii tokenin)
 POST {{baseUrl}}/products
 Authorization: Bearer {{login.response.body.token}}
 Content-Type: multipart/form-data; boundary=----Boundary
@@ -179,23 +179,23 @@ Content-Type: multipart/form-data; boundary=----Boundary
 ------Boundary
 Content-Disposition: form-data; name="title"
 
-Fender Twin reverb -kitaravahvistin
+Insinöörin (AMK) Fysiikka Osa 2
 ------Boundary
 Content-Disposition: form-data; name="category_id"
 
-4
+1
 ------Boundary
 Content-Disposition: form-data; name="condition"
 
-2
+3
 ------Boundary
 Content-Disposition: form-data; name="description"
 
-Vähälle käytölle jäänyt hyväkuntoinen Fender Twin reverb -kitaravahvistin.
+Ihan ok kunnossa oleva insinöörin fysiikka kirja. Kaksi osaisen sarjan toinen osa. Sisältää teoriaa ja tehtäviä. Joitain merkintöjä kirjassa, mutta ei paljon. 
 ------Boundary
 Content-Disposition: form-data; name="price"
 
-55.00
+7.00
 ------Boundary
 Content-Disposition: form-data; name="quantity"
 
@@ -203,20 +203,20 @@ Content-Disposition: form-data; name="quantity"
 ------Boundary
 Content-Disposition: form-data; name="street_address"
 
-Otakaari 1
+Laajasalonkaari 24
 ------Boundary
 Content-Disposition: form-data; name="city"
 
-Espoo
+Helsinki
 ------Boundary
 Content-Disposition: form-data; name="postal_code"
 
-02150
+00840
 ------Boundary
-Content-Disposition: form-data; name="image"; filename="fender-twin.jpg"
-Content-Type: image/jpeg
+Content-Disposition: form-data; name="image"; filename="insinoorin_fysiikka_2.jpg"
+Content-Type: image/jpg
 
-< ../media/fender-twin.jpg
+< ../media/insinoorin_fysiikka_2.jpg
 ------Boundary--
 
 ### Hae tietyn tuotteen kommentit
@@ -228,8 +228,8 @@ Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 {
-  "product_id": 2,
-  "comment_text": "Tuleeko airfryerin mukana lisävarusteita?"
+  "product_id": 5,
+  "content": "Montako USB-porttia tässä on?"
 }
 
 ### Muokkaa omaa kommenttia
@@ -244,3 +244,52 @@ Content-Type: application/json
 ### Poista kommentti
 DELETE {{baseUrl}}/comments/1
 Authorization: Bearer {{login.response.body.token}}
+
+### Luo uusi tuote
+POST {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: multipart/form-data; boundary=----Boundary
+
+------Boundary
+Content-Disposition: form-data; name="title"
+
+Macbook Air M1 13'
+------Boundary
+Content-Disposition: form-data; name="category_id"
+
+4
+------Boundary
+Content-Disposition: form-data; name="condition"
+
+2
+------Boundary
+Content-Disposition: form-data; name="description"
+
+Vuoden 2020 Macbook Air M1 13" 8gb myydään. Mukana tulee laturi ja alkuperäinen laatikko. Kunto on hyvä, kannessa muutaman naarmun. Akun kunto on 90%.
+------Boundary
+Content-Disposition: form-data; name="price"
+
+500.00
+------Boundary
+Content-Disposition: form-data; name="quantity"
+
+1
+------Boundary
+Content-Disposition: form-data; name="street_address"
+
+Rahakamarinkatu 1
+------Boundary
+Content-Disposition: form-data; name="city"
+
+Helsinki
+------Boundary
+Content-Disposition: form-data; name="postal_code"
+
+00240
+------Boundary
+Content-Disposition: form-data; name="image"; filename="macbook_air_m1.webp"
+Content-Type: image/webp
+
+< ../media/macbook_air_m1.webp
+------Boundary--
+
