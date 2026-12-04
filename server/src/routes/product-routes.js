@@ -113,7 +113,7 @@ const productRouter = express.Router();
  *               postal_code:
  *                 type: string
  *                 example: 02150
- *               file:
+ *               image:
  *                 type: string
  *                 format: binary
  *     responses:
