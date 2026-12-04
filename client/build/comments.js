@@ -10,7 +10,7 @@ const renderProductComments = (comments) => {
         const { comment_id, content, username, user_id } = comment;
         const avatar = comment.avatar || "images/user-svgrepo-com.svg";
         const created_at = new Date(comment.created_at).toLocaleDateString();
-        const commentHtml = `<div id="comment-${comment_id}" class="flex flex-row bg-gray-200 gap-2 p-3 rounded-3xl">
+        const commentHtml = `<div id="comment-${comment_id}" class="flex flex-row bg-gray-100 gap-2 p-3 rounded-3xl">
             <img src="${avatar}" id="comment-${comment_id}-avatar" class="size-20 rounded-full bg-white">
             <div>
               <a id="comment-${comment_id}-username" href="user.html?=${user_id}">${username}</a>
