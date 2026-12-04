@@ -67,7 +67,7 @@ const modifyUser = async (id, user, currentUser) => {
     return {error: 'Missing required fields'};
   }
 
-  const sql = `UPDATE users SET last_name = ?, first_name = ? ,username = ?, password = ?, email = ?
+  let sql = `UPDATE users SET last_name = ?, first_name = ? ,username = ?, password = ?, email = ?
                WHERE user_id = ?`;
   const params = [
     user.last_name || null,

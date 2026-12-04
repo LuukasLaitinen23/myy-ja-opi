@@ -293,11 +293,31 @@ Content-Type: image/webp
 < ../media/macbook_air_m1.webp
 ------Boundary--
 
-### Päivitä vain käyttäjän AVATAR (vaatii tokenin)
+### Päivitä käyttäjän tiedot ja AVATAR (vaatii tokenin)
 PUT {{baseUrl}}/users/8
 Authorization: Bearer {{login.response.body.token}}
 Content-Type: multipart/form-data; boundary=----Boundary
 
+------Boundary
+Content-Disposition: form-data; name="username"
+
+Banksy
+------Boundary
+Content-Disposition: form-data; name="first_name"
+
+Robin
+------Boundary
+Content-Disposition: form-data; name="last_name"
+
+Cunningham
+------Boundary
+Content-Disposition: form-data; name="password"
+
+salasana
+------Boundary
+Content-Disposition: form-data; name="email"
+
+banksy.notmail@example.com
 ------Boundary
 Content-Disposition: form-data; name="avatar"; filename="banksy.webp"
 Content-Type: image/webp
