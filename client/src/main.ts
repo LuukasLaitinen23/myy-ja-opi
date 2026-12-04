@@ -1,84 +1,105 @@
-import { checkToken, logUserIn, registerUser } from "./authentication";
-import { getAllProductComments, renderProductComments } from "./comments";
-import { getAllUserFavorites, postFavorite, renderUserFavorites } from "./favorites";
-import { getAllProducts, getProductById, renderFrontpageProducts, renderProductPage, renderUsersProducts } from "./product";
-import { calculateUserReviewAverages, getUserReceivedReviews, renderUserPageReviews } from "./reviews";
-import { getUserById, renderUserProfile } from "./user";
+import {checkToken, logUserIn, registerUser} from './authentication';
+import {getAllProductComments, renderProductComments} from './comments';
+import {
+  getAllUserFavorites,
+  postFavorite,
+  renderUserFavorites,
+} from './favorites';
+import {
+  getAllProducts,
+  getProductById,
+  renderFrontpageProducts,
+  renderProductPage,
+  renderUsersProducts,
+} from './product';
+import {
+  calculateUserReviewAverages,
+  getUserReceivedReviews,
+  renderUserPageReviews,
+} from './reviews';
+import {getUserById, renderProductSeller, renderUserProfile} from './user';
 
 const url = new URL(window.location.href);
-const pathname: string = url.pathname.split("/").pop() || "index.html";
-const id: number = Number(url.search.split("=")[1]);
+const pathname: string = url.pathname.split('/').pop() || 'index.html';
+const id: number = Number(url.search.split('=')[1]);
 
 const userData = await checkToken();
 
-if (pathname == "index.html") {
-    renderFrontpageProducts(await getAllProducts());
+if (pathname == 'index.html') {
+  renderFrontpageProducts(await getAllProducts());
 }
 
-if (pathname == "product.html" && id) {
-    renderProductPage(await getProductById(id));
-    renderProductComments(await getAllProductComments(id));
+if (pathname == 'product.html' && id) {
+  const productData = await getProductById(id);
+  renderProductPage(productData);
+  renderProductSeller(await getUserById(productData.user_id));
+  renderProductComments(await getAllProductComments(id));
 
-    const faveBtn = document.querySelector("#like-btn");
-    faveBtn?.addEventListener("click", async function() {
-        const response = await postFavorite(id)
-        console.log(response);
-    })
+  const faveBtn = document.querySelector('#like-btn');
+  faveBtn?.addEventListener('click', async function () {
+    const response = await postFavorite(id);
+    console.log(response);
+  });
 }
 
-if (pathname == "user.html" && id) {
-    renderUserProfile(await getUserById(id));
-    renderUsersProducts(await getAllProducts(), id)
-    renderUserFavorites(await getAllUserFavorites(id));
-    renderUserPageReviews(await getUserReceivedReviews(id));
-    calculateUserReviewAverages();
+if (pathname == 'user.html' && id) {
+  renderUserProfile(await getUserById(id));
+  renderUsersProducts(await getAllProducts(), id);
+  renderUserFavorites(await getAllUserFavorites(id));
+  renderUserPageReviews(await getUserReceivedReviews(id));
+  calculateUserReviewAverages();
 }
 
-if (pathname == "login.html") {
-
-    const form: HTMLFormElement = document.querySelector("#login-form")!;
-    form.addEventListener("submit", async function (evt) {
-        evt.preventDefault();
-        const user = await logUserIn();
-        if (user) {
-            localStorage.setItem("token", user.token);
-            window.location.replace("index.html");
-        }
-    })
-
+if (pathname == 'login.html') {
+  const form: HTMLFormElement = document.querySelector('#login-form')!;
+  form.addEventListener('submit', async function (evt) {
+    evt.preventDefault();
+    const user = await logUserIn();
+    if (user) {
+      localStorage.setItem('token', user.token);
+      window.location.replace('index.html');
+    }
+  });
 }
 
-const dialog = document.getElementById("auth-dialog") as HTMLDialogElement | null;
-const dialogTitle = document.getElementById("auth-dialog-title");
-const dialogText = document.getElementById("auth-dialog-text");
-const closeButton = document.getElementById("auth-dialog-close");
+const dialog = document.getElementById(
+  'auth-dialog'
+) as HTMLDialogElement | null;
+const dialogTitle = document.getElementById('auth-dialog-title');
+const dialogText = document.getElementById('auth-dialog-text');
+const closeButton = document.getElementById('auth-dialog-close');
 
-const DEFAULT_TITLE = "Kirjaudu sisään";
-const DEFAULT_TEXT = "Haluatko kirjautua sisään vai luoda uuden tunnuksen?";
+const DEFAULT_TITLE = 'Kirjaudu sisään';
+const DEFAULT_TEXT = 'Haluatko kirjautua sisään vai luoda uuden tunnuksen?';
 
 const isLoggedIn = () => {
-    if (userData) {
-        return true
-    } else {
-        return false
-    }
-}
+  if (userData) {
+    return true;
+  } else {
+    return false;
+  }
+};
 
 if (dialog) {
-    document.querySelectorAll<HTMLElement>("[data-auth-trigger]").forEach((trigger) => {
-        trigger.addEventListener("click", (e) => {
-            if (isLoggedIn()) return;
-            e.preventDefault();
+  document
+    .querySelectorAll<HTMLElement>('[data-auth-trigger]')
+    .forEach((trigger) => {
+      trigger.addEventListener('click', (e) => {
+        if (isLoggedIn()) return;
+        e.preventDefault();
 
-            if (dialogTitle) dialogTitle.textContent = trigger.dataset.authTitle ?? DEFAULT_TITLE;
-            if (dialogText) dialogText.textContent = trigger.dataset.authText ?? DEFAULT_TEXT;
+        if (dialogTitle)
+          dialogTitle.textContent = trigger.dataset.authTitle ?? DEFAULT_TITLE;
+        if (dialogText)
+          dialogText.textContent = trigger.dataset.authText ?? DEFAULT_TEXT;
 
-            dialog.showModal();
-        });
+        dialog.showModal();
+      });
     });
 
-    closeButton?.addEventListener("click", () => dialog.close());
+  closeButton?.addEventListener('click', () => dialog.close());
 
-    dialog.addEventListener("click", (e) => {
-        if (e.target === dialog) dialog.close();
-    })};
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+}
