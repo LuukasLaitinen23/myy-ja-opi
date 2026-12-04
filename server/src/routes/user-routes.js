@@ -9,6 +9,7 @@ import {
 import {body, param} from 'express-validator';
 import {validationErrors} from '../middlewares/error-handler.js';
 import {authenticateToken} from '../middlewares/authentication.js';
+import {upload, createThumbnail} from '../middlewares/upload.js';
 
 const userRouter = express.Router();
 
@@ -79,6 +80,9 @@ const userRouter = express.Router();
  *                 type: string
  *               email:
  *                 type: string
+ *               avatar:
+ *                 type: string
+ *                 format: binary
  *     responses:
  *       201:
  *         description: Uusi käyttäjä luotu
@@ -133,6 +137,9 @@ const userRouter = express.Router();
  *                 type: string
  *               email:
  *                 type: string
+ *               avatar:
+ *                 type: string
+ *                 format: binary
  *     responses:
  *       200:
  *         description: Käyttäjän tiedot päivitetty
@@ -164,6 +171,8 @@ userRouter
   .route('/')
   .get(getUsers)
   .post(
+    upload.single('avatar'),
+    createThumbnail,
     body('username').trim().isLength({min: 3, max: 20}).isAlphanumeric('fi-FI'),
     body('password').trim().isLength({min: 8}),
     body('email').trim().isEmail().normalizeEmail(),
@@ -177,6 +186,8 @@ userRouter
   .put(
     authenticateToken,
     param('id').isInt(),
+    upload.single('avatar'),
+    createThumbnail,
     body('username')
       .optional()
       .trim()

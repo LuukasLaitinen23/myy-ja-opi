@@ -67,7 +67,7 @@ Authorization: Bearer {{login.response.body.token}}
 }
 
 ### Poista käyttäjä ID:llä
-DELETE {{baseUrl}}/users/4
+DELETE {{baseUrl}}/users/14
 
 
 ### LIKES ENDPOINTS (/api/likes)
@@ -317,3 +317,74 @@ Content-Type: application/json
 ### Poista arvostelu
 DELETE {{baseUrl}}/reviews/1
 Authorization: Bearer {{login.response.body.token}}
+
+### Päivitä vain käyttäjän AVATAR (vaatii tokenin)
+PUT {{baseUrl}}/users/8
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: multipart/form-data; boundary=----Boundary
+
+------Boundary
+Content-Disposition: form-data; name="avatar"; filename="banksy.webp"
+Content-Type: image/webp
+
+< ../media/banksy.webp
+------Boundary--
+
+
+### Post login with NORMAL user
+# @name login
+POST {{baseUrl}}/auth/login
+content-type: application/json
+
+{
+  "username": "Banksy",
+  "password": "salasana"
+}
+
+### Luo uusi käyttäjä
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "username": "Banksy",
+  "first_name": "Robin",
+  "last_name": "Gunningham",
+  "password": "salasana",
+  "email": "banksy@notmail.com",
+  "user_level": 2,
+}
+
+### Luo uusi käyttäjä kuvan kanssa
+POST {{baseUrl}}/users
+Content-Type: multipart/form-data; boundary=----Boundary
+
+------Boundary
+Content-Disposition: form-data; name="username"
+
+Banks
+------Boundary
+Content-Disposition: form-data; name="first_name"
+
+Robin
+------Boundary
+Content-Disposition: form-data; name="last_name"
+
+Gunningham
+------Boundary
+Content-Disposition: form-data; name="password"
+
+salasana
+------Boundary
+Content-Disposition: form-data; name="email"
+
+banks@notmail.com
+------Boundary
+Content-Disposition: form-data; name="user_level"
+
+2
+------Boundary
+Content-Disposition: form-data; name="avatar"; filename="banksy.webp"
+Content-Type: image/webp
+
+< ../media/banksy.webp
+------Boundary--
