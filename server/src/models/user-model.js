@@ -37,11 +37,12 @@ const findUserByUsername = async (username) => {
 };
 
 const addUser = async (user) => {
-  const {first_name, last_name, username, password, email, user_level} = user;
+  const {first_name, last_name, username, password, email, user_level, avatar} =
+    user;
   // Jos user_level jätetään antamatta, asetetaan oletukseksi peruskäyttäjä (2)
   const levelId = user_level || 2;
-  const sql = `INSERT INTO users (first_name, last_name, username, password, email, user_level)
-               VALUES (?, ?, ?, ?, ?, ?)`;
+  const sql = `INSERT INTO users (first_name, last_name, username, password, email, user_level, avatar)
+               VALUES (?, ?, ?, ?, ?, ?, ?)`;
   const params = [
     first_name || null,
     last_name || null,
@@ -49,6 +50,7 @@ const addUser = async (user) => {
     password,
     email,
     levelId,
+    avatar || null, // Lisää avatar-tiedosto, jos se on annettu
   ];
   try {
     const [result] = await promisePool.execute(sql, params);

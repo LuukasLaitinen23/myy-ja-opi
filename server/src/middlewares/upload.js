@@ -27,14 +27,22 @@ const upload = multer({
 });
 
 // Muuntaa kuvatiedostot PNG-muotoon
-const convertToPng = async (req, res, next) => {
+const convertToWebp = async (req, res, next) => {
   if (!req.file) {
     return next();
   }
 
   try {
     const pngFilename = `${req.file.filename}.png`;
-    await sharp(req.file.path).png().toFile(`uploads/${pngFilename}`);
+    await sharp(req.file.path)
+      .resize({
+        width: 800,
+        height: 800,
+        fit: 'inside',
+        withoutEnlargement: true,
+      })
+      .webp({quality: 80})
+      .toFile(`uploads/${pngFilename}`);
 
     await fs.unlink(req.file.path); // Poistaa alkuperäisen tiedoston
     req.file.filename = pngFilename;
@@ -49,12 +57,23 @@ const createThumbnail = async (req, res, next) => {
     return next();
   }
 
-  await sharp(req.file.path)
-    .resize(200, 200)
-    .toFile(`uploads/thumbnails/${req.file.filename}-thumbnail.png`);
+  try {
+    const thumbFilename = `${req.file.filename}_thumb.webp`;
+    await sharp(req.file.path)
+      .resize(200, 200, {
+        fit: 'cover',
+        position: 'center',
+      })
+      .webp({quality: 80})
+      .toFile(`uploads/${thumbFilename}`);
 
-  next();
+    await fs.unlink(req.file.path); // Poistaa alkuperäisen raakatiedoston
+    req.file.filename = thumbFilename;
+    next();
+  } catch (error) {
+    next(error);
+  }
 };
 
-export {upload, createThumbnail, convertToPng};
+export {upload, createThumbnail, convertToWebp};
 export default upload;

@@ -7,7 +7,7 @@ import {
   deleteProduct,
 } from '../controllers/product-controller.js';
 import {authenticateToken} from '../middlewares/authentication.js';
-import {upload, createThumbnail, convertToPng} from '../middlewares/upload.js';
+import {upload, createThumbnail, convertToWebp} from '../middlewares/upload.js';
 
 const productRouter = express.Router();
 
@@ -126,7 +126,7 @@ const productRouter = express.Router();
 productRouter
   .route('/')
   .get(getProducts)
-  .post(authenticateToken, upload.single('image'), convertToPng, postProduct);
+  .post(authenticateToken, upload.single('image'), convertToWebp, postProduct);
 
 /**
  * @swagger
@@ -223,7 +223,7 @@ productRouter
 productRouter
   .route('/:id')
   .get(getProductById)
-  .put(authenticateToken, upload.single('image'), convertToPng, putProduct)
+  .put(authenticateToken, upload.single('image'), convertToWebp, putProduct)
   .delete(authenticateToken, deleteProduct);
 
 export default productRouter;

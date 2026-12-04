@@ -36,3 +36,6 @@ npm-debug.log*
 
 # macOS
 .DS_Store
+
+# mediakansion sisältö
+server/media/*
