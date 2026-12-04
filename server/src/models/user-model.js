@@ -62,21 +62,28 @@ const addUser = async (user) => {
 };
 
 const modifyUser = async (id, user, currentUser) => {
-  const {username, password, email} = user;
+  const {username, password, email, avatar} = user;
   if (!username || !password || !email) {
     return {error: 'Missing required fields'};
   }
 
-  let sql = `UPDATE users SET last_name = ?, first_name = ? ,username = ?, password = ?, email = ?
-               WHERE user_id = ?`;
+  let sql = `UPDATE users SET last_name = ?, first_name = ? ,username = ?, password = ?, email = ?`;
   const params = [
     user.last_name || null,
     user.first_name || null,
     username,
     password,
     email,
-    id,
   ];
+
+  // Päivitetään avatar, jos uusi tiedosto ladattiin
+  if (avatar) {
+    sql += `, avatar = ?`;
+    params.push(avatar);
+  }
+
+  sql += ` WHERE user_id = ?`;
+  params.push(id);
 
   // Check if the current user is an admin (user_level_id = 1)
   if (currentUser.user_level !== 1) {
