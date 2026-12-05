@@ -37,11 +37,28 @@ if (pathname == 'product.html' && id) {
   renderProductComments(await getAllProductComments(id));
 
   // liking products
-  const faveBtn = document.querySelector('#like-btn');
-  faveBtn?.addEventListener('click', async function () {
+  const faveBtn = document.querySelector('#like-btn')!;
+
+  const forwardLike = async () => {
     const response = await postFavorite(id);
-    console.log(response);
-  });
+
+    if (response.error) {
+      alert(response.error.message);
+    } else {
+      faveBtn.classList.add("bg-red-600", "text-white");
+    }
+  }
+  faveBtn.addEventListener('click', forwardLike);
+
+  const allLikes = await getAllUserFavorites(userData.user_id);
+  const isLiked = allLikes.filter((product) => product.product_id == id);
+
+  if (isLiked.length > 0) {
+      faveBtn.classList.add("bg-red-600", "text-white");
+      // delete ability to like
+      faveBtn.removeEventListener("click", forwardLike);
+  }
+
 
   // commenting
   const commentForm: HTMLFormElement = document.querySelector('#product-comment-form')!;
