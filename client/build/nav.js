@@ -41,7 +41,7 @@ const loadNav = (userData) => {
         hover:bg-blue-500
         active:bg-blue-700
         ">
-        <img class="rounded-full size-10 p-2 bg-white" id="nav-user-avatar" alt="User avatar"
+        <img class="rounded-full size-10 p-1 bg-white" id="nav-user-avatar" alt="User avatar"
           src="${avatarUrl}">
         <span id="nav-user-name" class="nav-label">${username}</span>
       </button>

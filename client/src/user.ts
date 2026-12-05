@@ -10,10 +10,7 @@ const registerUser = async(userForm: UserForm): Promise<NewUser | void> => {
 
     const options: RequestInit = {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(userForm),
+        body: userForm
     }
 
     return await fetchData(`${apiUrl}users`, options)

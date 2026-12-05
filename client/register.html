@@ -86,6 +86,24 @@
         <p id="last-name-error" class="text-sm text-red-600" hidden></p>
       </div>
 
+      <!-- Kuva -->
+      <div class="flex flex-col gap-3 w-full">
+        <span class="text-xl font-bold">Kuva*</span>
+        <img src="images/placeholder.jpg" id="avatar-big-img"
+          class="w-full aspect-[4/3] object-cover rounded-2xl bg-gray-100" alt="Käyttäjän kuva" />
+
+        <div class="flex flex-wrap items-center gap-4">
+          <label for="avatar"
+            class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-lg font-semibold text-white hover:bg-blue-700 active:bg-blue-800">
+            <i class="fa-solid fa-image"></i>
+            Valitse kuva
+          </label>
+          <span id="image-name" class="text-gray-500">Ei valittua kuvaa</span>
+        </div>
+
+        <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" required class="sr-only" />
+      </div>
+
       <input type="submit" value="Rekisteröidy"
         class="w-full bg-blue-600 p-4 rounded-2xl text-white text-lg font-semibold cursor-pointer">
     </form>
@@ -93,5 +111,16 @@
 
   <script src="build/register.js" type="module"></script>
 </body>
+<script>
+  // Kuvan esikatselu
+  document.getElementById('avatar').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      document.getElementById('avatar-big-img').src =
+        URL.createObjectURL(file);
+      document.getElementById('image-name').textContent = file.name;
+    }
+  });
+</script>
 
 </html>

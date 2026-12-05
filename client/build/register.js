@@ -113,24 +113,19 @@ form.addEventListener('submit', async function (e) {
     return;
   }
 
-  const firstName = document.querySelector('#first-name');
-  const lastName = document.querySelector('#last-name');
+  // make a formdata object
+  const userForm = new FormData(form);
 
-  const userForm = {
-    username: username.value,
-    password: password.value,
-    email: email.value,
-    first_name: firstName.value,
-    last_name: lastName.value,
-  };
-
+  // post register
   const user = await registerUser(userForm);
 
+  // if successful, log user in
   if (user) {
     const login = await logUserIn();
 
     if (login) {
       localStorage.setItem('token', login.token);
+      // return to index
       window.location.replace('index.html');
     }
   }
