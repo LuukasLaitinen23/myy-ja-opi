@@ -1,7 +1,17 @@
-import { fetchData } from './functions';
-import { apiUrl, imgUrl } from './variables';
+import { fetchData } from "./functions";
+import { apiUrl, imgUrl } from "./variables";
 const getUserById = async (id) => {
     return await fetchData(`${apiUrl}users/${id}`);
+};
+const registerUser = async (userForm) => {
+    const options = {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(userForm),
+    };
+    return await fetchData(`${apiUrl}users`, options);
 };
 const renderUserProfile = (userData) => {
     // variables
@@ -30,4 +40,4 @@ const renderProductSeller = (userData) => {
         sellerAvatar.src = 'images/user-svgrepo-com.svg';
     }
 };
-export { getUserById, renderProductSeller, renderUserProfile };
+export { getUserById, registerUser, renderProductSeller, renderUserProfile };

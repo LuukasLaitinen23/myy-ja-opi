@@ -1,7 +1,7 @@
 import { checkToken, logUserIn } from './authentication';
 import { getAllProductComments, postComment, renderProductComments } from './comments';
 import { getAllUserFavorites, postFavorite, renderUserFavorites, } from './favorites';
-import { getAllProducts, getProductById, renderFrontpageProducts, renderProductPage, renderUsersProducts, } from './product';
+import { getAllProducts, getProductById, uploadProduct, renderFrontpageProducts, renderProductPage, renderUsersProducts, } from './product';
 import { calculateUserReviewAverages, getUserReceivedReviews, renderUserPageReviews, } from './reviews';
 import { getUserById, renderProductSeller, renderUserProfile } from './user';
 import { loadNav } from './nav';
@@ -40,14 +40,25 @@ if (pathname == 'user.html' && id) {
     renderUserPageReviews(await getUserReceivedReviews(id));
     calculateUserReviewAverages();
 }
-if (pathname == 'login.html') {
-    const form = document.querySelector('#login-form');
-    form.addEventListener('submit', async function (evt) {
+if (pathname == "login.html") {
+    const form = document.querySelector("#login-form");
+    form.addEventListener("submit", async function (evt) {
         evt.preventDefault();
         const user = await logUserIn();
         if (user) {
-            localStorage.setItem('token', user.token);
-            window.location.replace('index.html');
+            localStorage.setItem("token", user.token);
+            window.location.replace("index.html");
+        }
+    });
+}
+if (pathname == "upload.html") {
+    const form = document.querySelector("#product-form");
+    form.addEventListener("submit", async function (evt) {
+        evt.preventDefault();
+        const formData = new FormData(form);
+        const product = await uploadProduct(formData);
+        if (product) {
+            window.location.replace(`product.html?=${product.result.product_id}`);
         }
     });
 }

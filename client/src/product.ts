@@ -1,4 +1,4 @@
-import {Product} from './types/product_types';
+import {Product, CreatedProduct} from './types/product_types';
 import {fetchData} from './functions';
 import {apiUrl, imgUrl} from './variables';
 
@@ -10,6 +10,27 @@ const getAllProducts = async (): Promise<Product[]> => {
 
 const getProductById = async (product_id: number): Promise<Product> => {
   return await fetchData(`${apiUrl}products/${product_id}`);
+};
+
+const uploadProduct = async (
+  form: FormData
+): Promise<CreatedProduct | void> => {
+  const token = window.localStorage.getItem('token');
+
+  if (!token) {
+    console.log('Not logged in');
+    return;
+  }
+
+  const options: RequestInit = {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + token,
+    },
+    body: form,
+  };
+
+  return await fetchData(`${apiUrl}products`, options);
 };
 
 // render on pages
@@ -151,6 +172,7 @@ const renderUsersProducts = (products: Product[], user_id: number) => {
 export {
   getAllProducts,
   getProductById,
+  uploadProduct,
   renderFrontpageProducts,
   renderUsersProducts,
   renderProductPage,

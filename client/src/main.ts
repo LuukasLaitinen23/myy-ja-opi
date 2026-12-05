@@ -8,7 +8,7 @@ import {
 import {
   getAllProducts,
   getProductById,
-  renderFrontpageProducts,
+  uploadProduct, renderFrontpageProducts,
   renderProductPage,
   renderUsersProducts,
 } from './product';
@@ -63,16 +63,33 @@ if (pathname == 'user.html' && id) {
   calculateUserReviewAverages();
 }
 
-if (pathname == 'login.html') {
-  const form: HTMLFormElement = document.querySelector('#login-form')!;
-  form.addEventListener('submit', async function (evt) {
-    evt.preventDefault();
-    const user = await logUserIn();
-    if (user) {
-      localStorage.setItem('token', user.token);
-      window.location.replace('index.html');
-    }
-  });
+if (pathname == "login.html") {
+
+    const form: HTMLFormElement = document.querySelector("#login-form")!;
+    form.addEventListener("submit", async function (evt) {
+        evt.preventDefault();
+        const user = await logUserIn();
+        if (user) {
+            localStorage.setItem("token", user.token);
+            window.location.replace("index.html");
+        }
+    })
+}
+
+if (pathname == "upload.html") {
+
+    const form: HTMLFormElement = document.querySelector("#product-form")!;
+
+    form.addEventListener("submit", async function (evt) {
+        evt.preventDefault();
+        const formData = new FormData(form);
+        const product = await uploadProduct(formData);
+
+        if (product) {
+            window.location.replace(`product.html?=${product.result.product_id}`);
+        }
+    })
+
 }
 
 loadNav(userData);

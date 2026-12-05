@@ -1,4 +1,5 @@
-import {registerUser, logUserIn} from './authentication';
+import {logUserIn} from './authentication';
+import {registerUser} from './user';
 
 const form = document.getElementById('register-form');
 const username = document.getElementById('username');

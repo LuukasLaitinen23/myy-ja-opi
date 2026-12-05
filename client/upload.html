@@ -1,205 +1,225 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fi">
 
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Myy ja Opi</title>
 
-  <link rel="icon" href="images/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" href="images/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" type="text/css" href="src/style.css">
+  <link rel="stylesheet" type="text/css" href="src/style.css" />
   <script src="build/product.js" type="module"></script>
   <script src="build/nav.js" type="module"></script>
   <script src="build/main.js" type="module"></script>
 </head>
 
 <body class="w-full flex flex-col items-center">
-
-  <header class="
-    flex flex-wrap justify-between items-center gap-8
-    sticky top-0 z-10
-    w-full
-    p-3
-    text-white bg-blue-600 shadow-lg shadow-black-950/25
-    ">
-
+  <header
+    class="flex flex-wrap justify-between items-center gap-8 sticky top-0 z-10 w-full p-3 text-white bg-blue-600 shadow-lg shadow-black-950/25">
     <a class="flex items-center" id="website-title" href="index.html">
-      <img src="images/myy-ja-opi-logo.png" alt="Myy ja Opi" class="h-10 w-auto md:h-12">
+      <img src="images/myy-ja-opi-logo.png" alt="Myy ja Opi" class="h-10 w-auto md:h-12" />
     </a>
 
     <nav id="top-navi" class="relative flex flex-wrap items-center gap-2">
-
-      <button type="button" data-auth-trigger class="
-        flex items-center gap-2
-        rounded-full bg-transparent text-white p-2
-        border border-white/20
-        hover:bg-blue-500
-        active:bg-blue-700
-        ">
+      <button type="button" data-auth-trigger
+        class="flex items-center gap-2 rounded-full bg-transparent text-white p-2 border border-white/20 hover:bg-blue-500 active:bg-blue-700">
         <img class="rounded-full size-10 p-2 bg-white" id="nav-user-avatar" alt="User avatar"
-          src="../images/user-svgrepo-com.svg">
+          src="../images/user-svgrepo-com.svg" />
         <span id="nav-user-name" class="nav-label">Kirjaudu</span>
       </button>
-
     </nav>
-
   </header>
-  <main>
-    <form class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8" name="productform">
 
-      <div class="flex flex-col gap-2">
-        <h1 class="text-3xl font-bold">Myy tuote</h1>
-        <p class="text-gray-600">Tähdellä merkityt kentät ovat pakollisia.</p>
+  <form class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8" name="productform" id="product-form"
+    enctype="multipart/form-data" method="post">
+    <div class="flex flex-col gap-2">
+      <h1 class="text-3xl font-bold">Myy tuote</h1>
+      <p class="text-gray-600">Tähdellä merkityt kentät ovat pakollisia.</p>
+    </div>
+
+    <!-- Kuva -->
+    <div class="flex flex-col gap-3 w-full">
+      <span class="text-xl font-bold">Kuva*</span>
+      <img src="images/placeholder.jpg" id="product-big-img"
+        class="w-full aspect-[4/3] object-cover rounded-2xl bg-gray-100" alt="Tuotteen kuva" />
+
+      <div class="flex flex-wrap items-center gap-4">
+        <label for="image"
+          class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-lg font-semibold text-white hover:bg-blue-700 active:bg-blue-800">
+          <i class="fa-solid fa-image"></i>
+          Valitse kuva
+        </label>
+        <span id="image-name" class="text-gray-500">Ei valittua kuvaa</span>
       </div>
 
-      <!-- Kuva -->
-      <div class="flex flex-col gap-3 w-full">
-        <span class="text-xl font-bold">Kuva*</span>
-        <img src="images/placeholder.jpg" id="product-big-img"
-          class="w-full aspect-[4/3] object-cover rounded-2xl bg-gray-100" alt="Tuotteen kuva">
+      <input type="file" id="image" name="image" accept="image/png, image/jpeg" required class="sr-only" />
+    </div>
 
-        <div class="flex flex-wrap items-center gap-4">
-          <label for="image"
-            class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-lg font-semibold text-white hover:bg-blue-700 active:bg-blue-800">
-            <i class="fa-solid fa-image"></i>
-            Valitse kuva
-          </label>
-          <span id="image-name" class="text-gray-500">Ei valittua kuvaa</span>
-        </div>
+    <!-- Otsikko -->
+    <div class="flex flex-col gap-3 w-full">
+      <label for="title" class="text-xl font-bold">Otsikko*</label>
+      <input type="text" id="title" name="title" placeholder="Täytä otsikko" required
+        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none" />
+    </div>
 
-        <input type="file" id="image" name="image" accept="image/png, image/jpeg" required class="sr-only">
+    <!-- Hinta -->
+    <div class="flex flex-col gap-3 w-full">
+      <label for="price" class="text-xl font-bold">Hinta*</label>
+      <div class="relative w-44">
+        <input id="price" name="price" type="number" placeholder="0" step="0.01" min="0.01" required
+          class="w-full rounded-xl border-2 border-gray-300 p-3 pr-10 text-lg focus:border-blue-600 focus:outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" />
+        <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-lg text-gray-500">€</span>
       </div>
+    </div>
 
-      <!-- Otsikko -->
-      <div class="flex flex-col gap-3 w-full">
-        <label for="title" class="text-xl font-bold">Otsikko*</label>
-        <input type="text" id="title" name="title" placeholder="Täytä otsikko" required
-          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
-      </div>
+    <!-- Kuvaus -->
+    <div class="flex flex-col gap-3 w-full">
+      <label for="description" class="text-xl font-bold">Kuvaus</label>
+      <textarea id="description" name="description" rows="5" placeholder="Anna tuotteelle kuvaus..."
+        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none"></textarea>
+    </div>
 
-      <!-- Hinta -->
-      <div class="flex flex-col gap-3 w-full">
-        <label for="price" class="text-xl font-bold">Hinta*</label>
-        <div class="relative w-44">
-          <input id="price" name="price" type="number" placeholder="0" step="0.01" min="0.01" required
-            class="w-full rounded-xl border-2 border-gray-300 p-3 pr-10 text-lg focus:border-blue-600 focus:outline-none
-          [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
-          <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-lg text-gray-500">€</span>
-        </div>
-      </div>
+    <!-- Kunto -->
+    <div class="flex flex-col gap-3 w-full">
+      <h2 class="text-xl font-bold">Kunto*</h2>
+      <button type="button" id="condition-open"
+        class="w-full flex items-center justify-between rounded-xl border-2 border-gray-300 p-3 text-lg text-left hover:border-blue-600">
+        <span id="condition-label" class="text-gray-500">Lisää kunto</span>
+        <i class="fa-solid fa-chevron-right text-gray-400"></i>
+      </button>
 
-      <!-- Kuvaus -->
-      <div class="flex flex-col gap-3 w-full">
-        <label for="description" class="text-xl font-bold">Kuvaus</label>
-        <textarea id="description" name="description" rows="5" placeholder="Anna tuotteelle kuvaus..."
-          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none"></textarea>
-      </div>
-
-      <!-- Kunto -->
-      <div class="flex flex-col gap-3 w-full">
-        <h2 class="text-xl font-bold">Kunto*</h2>
-        <button type="button" id="condition-open"
-          class="w-full flex items-center justify-between rounded-xl border-2 border-gray-300 p-3 text-lg text-left hover:border-blue-600">
-          <span id="condition-label" class="text-gray-500">Lisää kunto</span>
-          <i class="fa-solid fa-chevron-right text-gray-400"></i>
-        </button>
-
-        <dialog id="condition-dialog" class="m-auto w-[92%] max-w-md rounded-3xl p-6 backdrop:bg-black/50">
-          <h3 class="text-2xl font-bold mb-4">Valitse kunto</h3>
-          <div class="flex flex-col gap-3">
-
-            <div>
-              <input class="peer sr-only" type="radio" id="cond-1" name="condition" value="1" data-label="Uusi">
-              <label for="cond-1"
-                class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Uusi</label>
-              <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Käyttämätön, ei kulumia. Mahdollisesti
-                alkuperäispakkauksessa.</p>
-            </div>
-
-            <div>
-              <input class="peer sr-only" type="radio" id="cond-2" name="condition" value="2" data-label="Erinomainen">
-              <label for="cond-2"
-                class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Erinomainen</label>
-              <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Käytetty vähän, ei näkyviä vikoja tai
-                kulumia.
-              </p>
-            </div>
-
-            <div>
-              <input class="peer sr-only" type="radio" id="cond-3" name="condition" value="3" data-label="Hyvä">
-              <label for="cond-3"
-                class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Hyvä</label>
-              <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Normaalia käyttöjälkeä, toimii täysin
-                moitteettomasti.</p>
-            </div>
-
-            <div>
-              <input class="peer sr-only" type="radio" id="cond-4" name="condition" value="4" data-label="Kohtalainen">
-              <label for="cond-4"
-                class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Kohtalainen</label>
-              <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Selvää kulumista tai pieniä vikoja, mutta
-                käyttökelpoinen.</p>
-            </div>
-
-            <div>
-              <input class="peer sr-only" type="radio" id="cond-5" name="condition" value="5" data-label="Huono">
-              <label for="cond-5"
-                class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Huono</label>
-              <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Paljon kulumista tai vikoja. Kerro tarkemmin
-                kuvauksessa.</p>
-            </div>
-
+      <dialog id="condition-dialog" class="m-auto w-[92%] max-w-md rounded-3xl p-6 backdrop:bg-black/50">
+        <h3 class="text-2xl font-bold mb-4">Valitse kunto</h3>
+        <div class="flex flex-col gap-3">
+          <div>
+            <input class="peer sr-only" type="radio" id="cond-1" name="condition" value="1" data-label="Uusi" />
+            <label for="cond-1"
+              class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Uusi</label>
+            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">
+              Käyttämätön, ei kulumia. Mahdollisesti alkuperäispakkauksessa.
+            </p>
           </div>
-          <button type="button" id="condition-done"
-            class="mt-6 w-full rounded-2xl bg-blue-600 p-3 text-white text-lg">Valmis</button>
-        </dialog>
-      </div>
 
-      <!-- Kategoria -->
-      <div class="flex flex-col gap-3 w-full">
-        <label for="category" class="text-xl font-bold">Kategoria*</label>
-        <select name="category" id="category"
-          class="w-full cursor-pointer rounded-xl border-2 border-gray-300 bg-white p-4 text-lg focus:border-blue-600 focus:outline-none">
-          <option value="1">Kurssikirjat &amp; opiskelutarvikkeet</option>
-          <option value="2">Tapahtumaliput &amp; bileet</option>
-          <option value="3">Haalarimerkit &amp; opiskelijakulttuuri</option>
-          <option value="4">Elektroniikka &amp; IT</option>
-          <option value="5">Koti &amp; soluasuminen</option>
-        </select>
-      </div>
+          <div>
+            <input class="peer sr-only" type="radio" id="cond-2" name="condition" value="2" data-label="Erinomainen" />
+            <label for="cond-2"
+              class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Erinomainen</label>
+            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">
+              Käytetty vähän, ei näkyviä vikoja tai kulumia.
+            </p>
+          </div>
 
-      <!-- Sijainti -->
-      <div class="flex flex-col gap-3 w-full">
-        <h2 class="text-xl font-bold">Sijainti</h2>
+          <div>
+            <input class="peer sr-only" type="radio" id="cond-3" name="condition" value="3" data-label="Hyvä" />
+            <label for="cond-3"
+              class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Hyvä</label>
+            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">
+              Normaalia käyttöjälkeä, toimii täysin moitteettomasti.
+            </p>
+          </div>
 
-        <label for="street-address" class="text-gray-700">Katuosoite</label>
-        <input type="text" name="street-address" id="street-address" placeholder="Anna osoite..."
-          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
+          <div>
+            <input class="peer sr-only" type="radio" id="cond-4" name="condition" value="4" data-label="Kohtalainen" />
+            <label for="cond-4"
+              class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Kohtalainen</label>
+            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">
+              Selvää kulumista tai pieniä vikoja, mutta käyttökelpoinen.
+            </p>
+          </div>
 
-        <label for="postal-code" class="text-gray-700">Postinumero</label>
-        <input type="text" name="postal-code" id="postal-code" placeholder="Anna postinumero..." maxlength="5"
-          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
+          <div>
+            <input class="peer sr-only" type="radio" id="cond-5" name="condition" value="5" data-label="Huono" />
+            <label for="cond-5"
+              class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Huono</label>
+            <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">
+              Paljon kulumista tai vikoja. Kerro tarkemmin kuvauksessa.
+            </p>
+          </div>
+        </div>
+        <button type="button" id="condition-done" class="mt-6 w-full rounded-2xl bg-blue-600 p-3 text-white text-lg">
+          Valmis
+        </button>
+      </dialog>
+    </div>
 
-        <label for="city" class="text-gray-700">Kaupunki</label>
-        <input type="text" name="city" id="city" placeholder="Anna kaupungin nimi..."
-          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
-      </div>
+    <!-- Kategoria -->
+    <div class="flex flex-col gap-3 w-full">
+      <label for="category_id" class="text-xl font-bold">Kategoria*</label>
+      <select name="category_id" id="category_id"
+        class="w-full cursor-pointer rounded-xl border-2 border-gray-300 bg-white p-4 text-lg focus:border-blue-600 focus:outline-none">
+        <option value="1">Kurssikirjat &amp; opiskelutarvikkeet</option>
+        <option value="2">Tapahtumaliput &amp; bileet</option>
+        <option value="3">Haalarimerkit &amp; opiskelijakulttuuri</option>
+        <option value="4">Elektroniikka &amp; IT</option>
+        <option value="5">Koti &amp; soluasuminen</option>
+      </select>
+    </div>
 
-      <input type="submit" value="Myy"
-        class="w-full bg-blue-600 p-4 rounded-2xl text-white text-lg font-semibold cursor-pointer">
-    </form>
-  </main>
+    <!-- Sijainti -->
+    <div class="flex flex-col gap-3 w-full">
+      <h2 class="text-xl font-bold">Sijainti</h2>
+
+      <label for="street_address" class="text-gray-700">Katuosoite</label>
+      <input type="text" name="street_address" id="street_address" placeholder="Anna osoite..."
+        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none" />
+
+      <label for="postal_code" class="text-gray-700">Postinumero</label>
+      <input type="text" name="postal_code" id="postal_code" placeholder="Anna postinumero..." maxlength="5"
+        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none" />
+
+      <label for="city" class="text-gray-700">Kaupunki</label>
+      <input type="text" name="city" id="city" placeholder="Anna kaupungin nimi..."
+        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none" />
+    </div>
+
+    <input type="submit" value="Myy"
+      class="w-full bg-blue-600 p-4 rounded-2xl text-white text-lg font-semibold cursor-pointer" />
+  </form>
+
+  <nav id="bottom-nav"
+    class="mobile-only fixed inset-x-4 bottom-4 z-20 rounded-full border border-white/50 bg-white/40 px-3 shadow-lg shadow-black/10 backdrop-blur-xl backdrop-saturate-150">
+    <ul class="flex h-16 items-center justify-around">
+      <li>
+        <a href="index.html" data-nav="home"
+          class="nav-item flex flex-col items-center gap-1 text-[11px] font-medium text-gray-500">
+          <i class="fa-solid fa-house text-xl"></i>
+          Etusivu
+        </a>
+      </li>
+
+      <li>
+        <a href="add.html" data-nav="add" data-auth-trigger data-auth-title="Kirjaudu myydäksesi"
+          data-auth-text="Jotta voit myydä tuotteita, sinun täytyy kirjautua sisään tai rekisteröityä."
+          class="nav-item flex flex-col items-center gap-1 text-[11px] font-medium text-gray-500">
+          <i class="fa-solid fa-plus text-xl"></i>
+          Lisää oma
+        </a>
+      </li>
+
+      <li>
+        <a href="user.html" data-nav="profile" data-auth-trigger
+          class="nav-item flex flex-col items-center gap-1 text-[11px] font-medium text-gray-500">
+          <i class="fa-solid fa-user text-xl"></i>
+          Oma käyttäjä
+        </a>
+      </li>
+    </ul>
+  </nav>
 
   <script>
     // Kunto-popup
     const conditionDialog = document.getElementById('condition-dialog');
     const conditionLabel = document.getElementById('condition-label');
 
-    document.getElementById('condition-open').addEventListener('click', () => conditionDialog.showModal());
-    document.getElementById('condition-done').addEventListener('click', () => conditionDialog.close());
+    document
+      .getElementById('condition-open')
+      .addEventListener('click', () => conditionDialog.showModal());
+    document
+      .getElementById('condition-done')
+      .addEventListener('click', () => conditionDialog.close());
 
     conditionDialog.addEventListener('change', (e) => {
       conditionLabel.textContent = e.target.dataset.label;
@@ -210,12 +230,12 @@
     document.getElementById('image').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (file) {
-        document.getElementById('product-big-img').src = URL.createObjectURL(file);
+        document.getElementById('product-big-img').src =
+          URL.createObjectURL(file);
         document.getElementById('image-name').textContent = file.name;
       }
     });
   </script>
-
 </body>
 
 </html>
