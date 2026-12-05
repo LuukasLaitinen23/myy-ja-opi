@@ -44,10 +44,9 @@ if (pathname == "upload.html") {
         evt.preventDefault();
         const formData = new FormData(form);
         const product = await uploadProduct(formData);
-        /*
         if (product) {
             window.location.replace(`product.html?=${product.result.product_id}`);
-        }*/
+        }
     });
 }
 const dialog = document.getElementById("auth-dialog");
