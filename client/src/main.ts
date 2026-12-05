@@ -1,5 +1,5 @@
 import {checkToken, logUserIn, registerUser} from './authentication';
-import {getAllProductComments, renderProductComments} from './comments';
+import {getAllProductComments, postComment, renderProductComments} from './comments';
 import {
   getAllUserFavorites,
   postFavorite,
@@ -35,10 +35,22 @@ if (pathname == 'product.html' && id) {
   renderProductSeller(await getUserById(productData.user_id));
   renderProductComments(await getAllProductComments(id));
 
+  // liking products
   const faveBtn = document.querySelector('#like-btn');
   faveBtn?.addEventListener('click', async function () {
     const response = await postFavorite(id);
     console.log(response);
+  });
+
+  // commenting
+  const commentForm: HTMLFormElement = document.querySelector('#product-comment-form')!;
+  commentForm.addEventListener('submit', async function (evt) {
+    evt.preventDefault();
+    const comment = await postComment();
+
+    if (comment) {
+      location.reload();
+    }
   });
 }
 

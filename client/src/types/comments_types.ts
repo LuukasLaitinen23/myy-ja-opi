@@ -8,4 +8,11 @@ type Comment = {
     avatar: string,
 }
 
-export {Comment}
+interface CreatedComment {
+    message: string,
+    result: {
+        comment_id: number
+    }
+}
+
+export {Comment, CreatedComment}

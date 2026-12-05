@@ -135,7 +135,14 @@
 
       <section class="flex flex-col gap-2">
         <h2 class="text-2xl font-bold">Kommentit</h2>
-        <div id="product-comment-section" class="flex flex-col gap-2"></div>
+        <form id="product-comment-form" class="flex flex-col gap-2">
+          <label for="comment-content" class="text-xl font-bold">Kirjoita kommentti</label>
+          <input type="text" id="comment-content" name="content" placeholder="Kirjoita...">
+          <input type="submit" id="comment-send" value="Lisää kommentti">
+        </form>
+        <div id="product-comment-section" class="flex flex-col gap-2">
+
+        </div>
       </section>
 
     </div>

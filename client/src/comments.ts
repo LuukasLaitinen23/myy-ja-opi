@@ -1,9 +1,39 @@
 import { fetchData } from "./functions";
-import { Comment } from "./types/comments_types";
+import { Comment, CreatedComment } from "./types/comments_types";
 import { apiUrl } from "./variables";
 
 const getAllProductComments = async (product_id: number): Promise<Comment[]> => {
     return await fetchData(`${apiUrl}comments/product/${product_id}`);
+}
+
+const postComment = async (): Promise<CreatedComment | void> => {
+
+    const token = window.localStorage.getItem("token");
+
+    if (!token) {
+        console.log("Not logged in")
+        return
+    }
+
+    const commentContent: HTMLFormElement = document.querySelector("#comment-content")!;
+    const url = new URL(window.location.href);
+    const id: number = Number(url.search.split('=')[1]);
+
+    const comment = {
+        content: commentContent.value,
+        product_id: id
+    }
+
+    const options: RequestInit = {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token,
+        },
+        body: JSON.stringify(comment),
+    }
+
+    return await fetchData(`${apiUrl}comments`, options)
 }
 
 const renderProductComments = (comments: Comment[]) => {
@@ -26,4 +56,4 @@ const renderProductComments = (comments: Comment[]) => {
     }
 }
 
-export{getAllProductComments, renderProductComments}
+export{getAllProductComments, postComment, renderProductComments}

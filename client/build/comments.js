@@ -3,6 +3,29 @@ import { apiUrl } from "./variables";
 const getAllProductComments = async (product_id) => {
     return await fetchData(`${apiUrl}comments/product/${product_id}`);
 };
+const postComment = async () => {
+    const token = window.localStorage.getItem("token");
+    if (!token) {
+        console.log("Not logged in");
+        return;
+    }
+    const commentContent = document.querySelector("#comment-content");
+    const url = new URL(window.location.href);
+    const id = Number(url.search.split('=')[1]);
+    const comment = {
+        content: commentContent.value,
+        product_id: id
+    };
+    const options = {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token,
+        },
+        body: JSON.stringify(comment),
+    };
+    return await fetchData(`${apiUrl}comments`, options);
+};
 const renderProductComments = (comments) => {
     const commentSection = document.querySelector("#product-comment-section");
     for (const comment of comments) {
@@ -21,4 +44,4 @@ const renderProductComments = (comments) => {
         commentSection.innerHTML += commentHtml;
     }
 };
-export { getAllProductComments, renderProductComments };
+export { getAllProductComments, postComment, renderProductComments };
