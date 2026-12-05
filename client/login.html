@@ -12,6 +12,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" type="text/css" href="src/style.css">
   <script src="build/main.js" type="module"></script>
+  <script src="build/nav.js" type="module"></script>
 </head>
 
 <body class="w-full flex flex-col items-center">
@@ -29,58 +30,31 @@
     </a>
 
   </header>
+  <main>
+    <form class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8" name="login-form" id="login-form">
 
-  <form class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8" name="login-form" id="login-form">
+      <div class="flex flex-col gap-2">
+        <h1 class="text-3xl font-bold">Kirjaudu sisään</h1>
+      </div>
 
-    <div class="flex flex-col gap-2">
-      <h1 class="text-3xl font-bold">Kirjaudu sisään</h1>
-    </div>
+      <!-- Käyttäjänimi -->
+      <div class="flex flex-col gap-3 w-full">
+        <label for="username" class="text-xl font-bold">Käyttäjänimi</label>
+        <input type="text" id="username" name="username" placeholder="Anna käyttäjänimi..." required
+          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
+      </div>
 
-    <!-- Käyttäjänimi -->
-    <div class="flex flex-col gap-3 w-full">
-      <label for="username" class="text-xl font-bold">Käyttäjänimi</label>
-      <input type="text" id="username" name="username" placeholder="Anna käyttäjänimi..." required
-        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
-    </div>
+      <!-- Salasana -->
+      <div class="flex flex-col gap-3 w-full">
+        <label for="password" class="text-xl font-bold">Salasana</label>
+        <input type="password" id="password" name="password" placeholder="Anna salasana..." required
+          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
+      </div>
 
-    <!-- Salasana -->
-    <div class="flex flex-col gap-3 w-full">
-      <label for="password" class="text-xl font-bold">Salasana</label>
-      <input type="password" id="password" name="password" placeholder="Anna salasana..." required
-        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
-    </div>
-
-    <input type="submit" value="Kirjaudu"
-      class="w-full bg-blue-600 p-4 rounded-2xl text-white text-lg font-semibold cursor-pointer">
-  </form>
-
-  <nav id="bottom-nav"
-    class="mobile-only fixed inset-x-4 bottom-4 z-20 rounded-full border border-white/50 bg-white/40 px-3 shadow-lg shadow-black/10 backdrop-blur-xl backdrop-saturate-150">
-    <ul class="flex h-16 items-center justify-around">
-      <li>
-        <a href="index.html" data-nav="home"
-          class="nav-item flex flex-col items-center gap-1 text-[11px] font-medium text-gray-500">
-          <i class="fa-solid fa-house text-xl"></i>
-          Etusivu
-        </a>
-      </li>
-      <li>
-        <a href="add.html" data-nav="add" data-auth-trigger data-auth-title="Kirjaudu myydäksesi"
-          data-auth-text="Jotta voit myydä tuotteita, sinun täytyy kirjautua sisään tai rekisteröityä."
-          class="nav-item flex flex-col items-center gap-1 text-[11px] font-medium text-gray-500">
-          <i class="fa-solid fa-plus text-xl"></i>
-          Lisää oma
-        </a>
-      </li>
-      <li>
-        <a href="user.html" data-nav="profile" data-auth-trigger
-          class="nav-item flex flex-col items-center gap-1 text-[11px] font-medium text-gray-500">
-          <i class="fa-solid fa-user text-xl"></i>
-          Oma käyttäjä
-        </a>
-      </li>
-    </ul>
-  </nav>
+      <input type="submit" value="Kirjaudu"
+        class="w-full bg-blue-600 p-4 rounded-2xl text-white text-lg font-semibold cursor-pointer">
+    </form>
+  </main>
 </body>
 
 </html>

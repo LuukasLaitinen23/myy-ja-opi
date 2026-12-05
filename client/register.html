@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" type="text/css" href="src/style.css">
+  <script src="build/main.js" type="module"></script>
+  <script src="build/nav.js" type="module"></script>
 </head>
 
 <body class="w-full flex flex-col items-center">
@@ -29,107 +31,79 @@
 
   </header>
 
-  <form id="register-form" novalidate class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8"
-    name="register-form">
+  <main>
+    <form id="register-form" novalidate class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8"
+      name="register-form">
 
-    <div class="flex flex-col gap-2">
-      <h1 class="text-3xl font-bold">Rekisteröidy</h1>
-      <p class="text-gray-600">Tähdellä merkityt kentät ovat pakollisia.</p>
-    </div>
-
-    <!-- Käyttäjänimi -->
-    <div class="flex flex-col gap-3 w-full">
-      <label for="username" class="text-xl font-bold">Käyttäjänimi*</label>
-      <input type="text" id="username" name="username" placeholder="Keksi käyttäjänimi..." required minlength="2"
-        maxlength="30" aria-describedby="username-error"
-        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
-      <ul id="username-rules" class="text-sm flex flex-col gap-1">
-        <li data-rule="length" style="color:#6b7280">* Vähintään 2 merkkiä (<span id="username-count">0</span> / 2)</li>
-      </ul>
-      <p id="username-error" class="text-sm text-red-600" hidden></p>
-    </div>
-
-    <!-- Salasana -->
-    <div class="flex flex-col gap-3 w-full">
-      <label for="password" class="text-xl font-bold">Salasana*</label>
-      <div class="relative w-full">
-        <input type="password" id="password" name="password" placeholder="Keksi salasana..." required minlength="8"
-          aria-describedby="password-error"
-          class="w-full rounded-xl border-2 border-gray-300 p-3 pr-14 text-lg focus:border-blue-600 focus:outline-none">
-        <button type="button" id="toggle-password" aria-label="Näytä salasana"
-          class="absolute inset-y-0 right-0 px-4 text-gray-500 hover:text-blue-600">
-          <i class="fa-solid fa-eye"></i>
-        </button>
+      <div class="flex flex-col gap-2">
+        <h1 class="text-3xl font-bold">Rekisteröidy</h1>
+        <p class="text-gray-600">Tähdellä merkityt kentät ovat pakollisia.</p>
       </div>
-      <ul id="password-rules" class="text-sm flex flex-col gap-1">
-        <li data-rule="length" style="color:#6b7280">* Vähintään 8 merkkiä (<span id="password-count">0</span> / 8)</li>
-        <li data-rule="upper" style="color:#6b7280">* Iso kirjain</li>
-        <li data-rule="number" style="color:#6b7280">* Numero</li>
-      </ul>
-      <p id="password-error" class="text-sm text-red-600" hidden></p>
-    </div>
 
-    <!-- Sähköposti -->
-    <div class="flex flex-col gap-3 w-full">
-      <label for="email" class="text-xl font-bold">Sähköposti*</label>
-      <input type="email" id="email" name="email" placeholder="esimerkki@hfjdk.com" required
-        aria-describedby="email-error"
-        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
-      <p id="email-error" class="text-sm text-red-600" hidden></p>
-    </div>
+      <!-- Käyttäjänimi -->
+      <div class="flex flex-col gap-3 w-full">
+        <label for="username" class="text-xl font-bold">Käyttäjänimi*</label>
+        <input type="text" id="username" name="username" placeholder="Keksi käyttäjänimi..." required minlength="2"
+          maxlength="30" aria-describedby="username-error"
+          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
+        <ul id="username-rules" class="text-sm flex flex-col gap-1">
+          <li data-rule="length" style="color:#6b7280">* Vähintään 2 merkkiä (<span id="username-count">0</span> / 2)
+          </li>
+        </ul>
+        <p id="username-error" class="text-sm text-red-600" hidden></p>
+      </div>
 
-    <!-- Henkilötiedot -->
-    <div class="flex flex-col gap-3 w-full">
-      <h2 class="text-xl font-bold">Henkilötiedot*</h2>
+      <!-- Salasana -->
+      <div class="flex flex-col gap-3 w-full">
+        <label for="password" class="text-xl font-bold">Salasana*</label>
+        <div class="relative w-full">
+          <input type="password" id="password" name="password" placeholder="Keksi salasana..." required minlength="8"
+            aria-describedby="password-error"
+            class="w-full rounded-xl border-2 border-gray-300 p-3 pr-14 text-lg focus:border-blue-600 focus:outline-none">
+          <button type="button" id="toggle-password" aria-label="Näytä salasana"
+            class="absolute inset-y-0 right-0 px-4 text-gray-500 hover:text-blue-600">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+        <ul id="password-rules" class="text-sm flex flex-col gap-1">
+          <li data-rule="length" style="color:#6b7280">* Vähintään 8 merkkiä (<span id="password-count">0</span> / 8)
+          </li>
+          <li data-rule="upper" style="color:#6b7280">* Iso kirjain</li>
+          <li data-rule="number" style="color:#6b7280">* Numero</li>
+        </ul>
+        <p id="password-error" class="text-sm text-red-600" hidden></p>
+      </div>
 
-      <label for="first-name" class="text-gray-700">Etunimi</label>
-      <input type="text" name="first-name" id="first-name" placeholder="Anna etunimi..." required
-        aria-describedby="first-name-error"
-        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
-      <p id="first-name-error" class="text-sm text-red-600" hidden></p>
+      <!-- Sähköposti -->
+      <div class="flex flex-col gap-3 w-full">
+        <label for="email" class="text-xl font-bold">Sähköposti*</label>
+        <input type="email" id="email" name="email" placeholder="esimerkki@hfjdk.com" required
+          aria-describedby="email-error"
+          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
+        <p id="email-error" class="text-sm text-red-600" hidden></p>
+      </div>
 
-      <label for="last-name" class="text-gray-700">Sukunimi</label>
-      <input type="text" name="last-name" id="last-name" placeholder="Anna sukunimi..." required
-        aria-describedby="last-name-error"
-        class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
-      <p id="last-name-error" class="text-sm text-red-600" hidden></p>
-    </div>
+      <!-- Henkilötiedot -->
+      <div class="flex flex-col gap-3 w-full">
+        <h2 class="text-xl font-bold">Henkilötiedot*</h2>
 
-    <input type="submit" value="Rekisteröidy"
-      class="w-full bg-blue-600 p-4 rounded-2xl text-white text-lg font-semibold cursor-pointer">
-  </form>
+        <label for="first-name" class="text-gray-700">Etunimi</label>
+        <input type="text" name="first-name" id="first-name" placeholder="Anna etunimi..." required
+          aria-describedby="first-name-error"
+          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
+        <p id="first-name-error" class="text-sm text-red-600" hidden></p>
 
-  <nav id="bottom-nav"
-    class="mobile-only fixed inset-x-4 bottom-4 z-20 rounded-full border border-white/50 bg-white/40 px-3 shadow-lg shadow-black/10 backdrop-blur-xl backdrop-saturate-150">
-    <ul class="flex h-16 items-center justify-around">
+        <label for="last-name" class="text-gray-700">Sukunimi</label>
+        <input type="text" name="last-name" id="last-name" placeholder="Anna sukunimi..." required
+          aria-describedby="last-name-error"
+          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
+        <p id="last-name-error" class="text-sm text-red-600" hidden></p>
+      </div>
 
-      <li>
-        <a href="index.html" data-nav="home"
-          class="nav-item flex flex-col items-center gap-1 text-[11px] font-medium text-gray-500">
-          <i class="fa-solid fa-house text-xl"></i>
-          Etusivu
-        </a>
-      </li>
-
-      <li>
-        <a href="add.html" data-nav="add" data-auth-trigger data-auth-title="Kirjaudu myydäksesi"
-          data-auth-text="Jotta voit myydä tuotteita, sinun täytyy kirjautua sisään tai rekisteröityä."
-          class="nav-item flex flex-col items-center gap-1 text-[11px] font-medium text-gray-500">
-          <i class="fa-solid fa-plus text-xl"></i>
-          Lisää oma
-        </a>
-      </li>
-
-      <li>
-        <a href="user.html" data-nav="profile" data-auth-trigger
-          class="nav-item flex flex-col items-center gap-1 text-[11px] font-medium text-gray-500">
-          <i class="fa-solid fa-user text-xl"></i>
-          Oma käyttäjä
-        </a>
-      </li>
-
-    </ul>
-  </nav>
+      <input type="submit" value="Rekisteröidy"
+        class="w-full bg-blue-600 p-4 rounded-2xl text-white text-lg font-semibold cursor-pointer">
+    </form>
+  </main>
 
   <script src="build/register.js" type="module"></script>
 </body>
