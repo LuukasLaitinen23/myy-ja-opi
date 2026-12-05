@@ -1,14 +1,51 @@
 const loadNav = (userData) => {
-    const pathname = window.location.pathname.split('/').pop() || 'index.html';
-    const main = document.querySelector('main');
-    let yourId;
-    if (userData) {
-        yourId = userData.user_id;
-    }
-    else {
-        yourId = 0;
-    }
-    let navHtml = `
+  const pathname = window.location.pathname.split('/').pop() || 'index.html';
+  const main = document.querySelector('main');
+  let yourId;
+  if (userData) {
+    yourId = userData.user_id;
+  } else {
+    yourId = 0;
+  }
+
+  let headerHtml = `
+  <header class="
+    flex flex-wrap justify-between items-center gap-8
+    sticky top-0 z-10
+    w-full
+    p-3
+    text-white bg-blue-600 shadow-lg shadow-black-950/25
+    ">
+
+    <a class="flex items-center" id="website-title" href="index.html">
+      <img src="images/myy-ja-opi-logo.png" alt="Myy ja Opi" class="h-10 w-auto md:h-12">
+    </a>
+
+    <nav id="top-navi" class="relative flex flex-wrap items-center gap-2">
+
+      <button type="button" data-auth-trigger data-auth-title="Kirjaudu myydäksesi"
+        data-auth-text="Jotta voit myydä tuotteita, sinun täytyy kirjautua sisään tai rekisteröityä." class="flex flex-row items-center gap-2
+        rounded-full bg-orange-400 text-white p-3
+        hover:bg-orange-300
+        active:bg-orange-500"><i class="fa-solid fa-plus"></i><span class="nav-label">Lisää tuote</span></button>
+
+      <button type="button" data-auth-trigger class="
+        flex items-center gap-2
+        rounded-full bg-transparent text-white p-2
+        border border-white/20
+        hover:bg-blue-500
+        active:bg-blue-700
+        ">
+        <img class="rounded-full size-10 p-2 bg-white" id="nav-user-avatar" alt="User avatar"
+          src="../images/user-svgrepo-com.svg">
+        <span id="nav-user-name" class="nav-label">Kirjaudu</span>
+      </button>
+
+    </nav>
+
+  </header>`;
+
+  let navHtml = `
 <nav id="bottom-nav"
     class="mobile-only fixed inset-x-4 bottom-4 z-20 rounded-full border border-white/50 bg-white/40 px-3 shadow-lg shadow-black/10 backdrop-blur-xl backdrop-saturate-150">
     <ul class="flex h-16 items-center justify-around">
@@ -26,7 +63,7 @@ const loadNav = (userData) => {
           data-auth-text="Jotta voit myydä tuotteita, sinun täytyy kirjautua sisään tai rekisteröityä."
           class="nav-item flex flex-col items-center gap-1 text-[11px] font-medium text-gray-500">
           <i class="fa-solid fa-plus text-xl"></i>
-          Lisää oma
+          Lisää tuote
         </a>
       </li>
 
@@ -41,18 +78,21 @@ const loadNav = (userData) => {
     </ul>
   </nav>
   `;
-    main.insertAdjacentHTML('afterend', navHtml);
-    const items = document.querySelectorAll('#bottom-nav .nav-item');
-    const pageToNav = {
-        'index.html': 'home',
-        'upload.html': 'add',
-        'user.html': 'profile',
-    };
-    const activeName = pageToNav[pathname] ?? null;
-    items.forEach((el) => {
-        const isActive = el.dataset.nav === activeName;
-        el.classList.toggle('text-blue-600', isActive);
-        el.classList.toggle('text-gray-500', !isActive);
-    });
+
+  main.insertAdjacentHTML('beforebegin', headerHtml);
+  main.insertAdjacentHTML('afterend', navHtml);
+
+  const items = document.querySelectorAll('#bottom-nav .nav-item');
+  const pageToNav = {
+    'index.html': 'home',
+    'upload.html': 'add',
+    'user.html': 'profile',
+  };
+  const activeName = pageToNav[pathname] ?? null;
+  items.forEach((el) => {
+    const isActive = el.dataset.nav === activeName;
+    el.classList.toggle('text-blue-600', isActive);
+    el.classList.toggle('text-gray-500', !isActive);
+  });
 };
-export { loadNav };
+export {loadNav};
