@@ -18,6 +18,7 @@ import {
   renderUserPageReviews,
 } from './reviews';
 import {getUserById, renderProductSeller, renderUserProfile} from './user';
+import { loadNav } from './nav';
 
 const url = new URL(window.location.href);
 const pathname: string = url.pathname.split('/').pop() || 'index.html';
@@ -73,6 +74,8 @@ if (pathname == 'login.html') {
     }
   });
 }
+
+loadNav(userData);
 
 const dialog = document.getElementById(
   'auth-dialog'

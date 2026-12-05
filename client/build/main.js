@@ -4,6 +4,7 @@ import { getAllUserFavorites, postFavorite, renderUserFavorites, } from './favor
 import { getAllProducts, getProductById, renderFrontpageProducts, renderProductPage, renderUsersProducts, } from './product';
 import { calculateUserReviewAverages, getUserReceivedReviews, renderUserPageReviews, } from './reviews';
 import { getUserById, renderProductSeller, renderUserProfile } from './user';
+import { loadNav } from './nav';
 const url = new URL(window.location.href);
 const pathname = url.pathname.split('/').pop() || 'index.html';
 const id = Number(url.search.split('=')[1]);
@@ -50,6 +51,7 @@ if (pathname == 'login.html') {
         }
     });
 }
+loadNav(userData);
 const dialog = document.getElementById('auth-dialog');
 const dialogTitle = document.getElementById('auth-dialog-title');
 const dialogText = document.getElementById('auth-dialog-text');

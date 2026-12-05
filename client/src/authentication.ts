@@ -69,4 +69,4 @@ const getMe = async (token: string): Promise<User> => {
 
 }
 
-export {logUserIn, registerUser, checkToken}
+export {logUserIn, registerUser, checkToken, getMe}

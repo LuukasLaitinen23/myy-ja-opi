@@ -54,4 +54,4 @@ const getMe = async (token) => {
     };
     return await fetchData(`${apiUrl}auth/me`, options);
 };
-export { logUserIn, registerUser, checkToken };
+export { logUserIn, registerUser, checkToken, getMe };
