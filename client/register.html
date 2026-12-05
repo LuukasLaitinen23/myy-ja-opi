@@ -43,11 +43,11 @@
       <!-- Käyttäjänimi -->
       <div class="flex flex-col gap-3 w-full">
         <label for="username" class="text-xl font-bold">Käyttäjänimi*</label>
-        <input type="text" id="username" name="username" placeholder="Keksi käyttäjänimi..." required minlength="2"
+        <input type="text" id="username" name="username" placeholder="Keksi käyttäjänimi..." required minlength="3"
           maxlength="30" aria-describedby="username-error"
           class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
         <ul id="username-rules" class="text-sm flex flex-col gap-1">
-          <li data-rule="length" style="color:#6b7280">* Vähintään 2 merkkiä (<span id="username-count">0</span> / 2)
+          <li data-rule="length" style="color:#6b7280">* Vähintään 3 merkkiä (<span id="username-count">0</span> / 3)
           </li>
         </ul>
         <p id="username-error" class="text-sm text-red-600" hidden></p>
