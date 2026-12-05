@@ -1,14 +1,19 @@
+import { imgUrl } from "./variables";
 const loadNav = (userData) => {
-  const pathname = window.location.pathname.split('/').pop() || 'index.html';
-  const main = document.querySelector('main');
-  let yourId;
-  if (userData) {
-    yourId = userData.user_id;
-  } else {
-    yourId = 0;
-  }
-
-  let headerHtml = `
+    const pathname = window.location.pathname.split('/').pop() || 'index.html';
+    const main = document.querySelector('main');
+    let yourId, username, avatarUrl;
+    if (userData) {
+        yourId = userData.user_id;
+        avatarUrl = `${imgUrl}/${userData.avatar}`;
+        username = userData.username;
+    }
+    else {
+        yourId = 0;
+        avatarUrl = '../images/user-svgrepo-com.svg';
+        username = "Kirjaudu";
+    }
+    let headerHtml = `
   <header class="
     flex flex-wrap justify-between items-center gap-8
     sticky top-0 z-10
@@ -37,15 +42,14 @@ const loadNav = (userData) => {
         active:bg-blue-700
         ">
         <img class="rounded-full size-10 p-2 bg-white" id="nav-user-avatar" alt="User avatar"
-          src="../images/user-svgrepo-com.svg">
-        <span id="nav-user-name" class="nav-label">Kirjaudu</span>
+          src="${avatarUrl}">
+        <span id="nav-user-name" class="nav-label">${username}</span>
       </button>
 
     </nav>
 
   </header>`;
-
-  let navHtml = `
+    let navHtml = `
 <nav id="bottom-nav"
     class="mobile-only fixed inset-x-4 bottom-4 z-20 rounded-full border border-white/50 bg-white/40 px-3 shadow-lg shadow-black/10 backdrop-blur-xl backdrop-saturate-150">
     <ul class="flex h-16 items-center justify-around">
@@ -63,7 +67,7 @@ const loadNav = (userData) => {
           data-auth-text="Jotta voit myydä tuotteita, sinun täytyy kirjautua sisään tai rekisteröityä."
           class="nav-item flex flex-col items-center gap-1 text-[11px] font-medium text-gray-500">
           <i class="fa-solid fa-plus text-xl"></i>
-          Lisää tuote
+          Lisää oma
         </a>
       </li>
 
@@ -78,21 +82,19 @@ const loadNav = (userData) => {
     </ul>
   </nav>
   `;
-
-  main.insertAdjacentHTML('beforebegin', headerHtml);
-  main.insertAdjacentHTML('afterend', navHtml);
-
-  const items = document.querySelectorAll('#bottom-nav .nav-item');
-  const pageToNav = {
-    'index.html': 'home',
-    'upload.html': 'add',
-    'user.html': 'profile',
-  };
-  const activeName = pageToNav[pathname] ?? null;
-  items.forEach((el) => {
-    const isActive = el.dataset.nav === activeName;
-    el.classList.toggle('text-blue-600', isActive);
-    el.classList.toggle('text-gray-500', !isActive);
-  });
+    main.insertAdjacentHTML('beforebegin', headerHtml);
+    main.insertAdjacentHTML('afterend', navHtml);
+    const items = document.querySelectorAll('#bottom-nav .nav-item');
+    const pageToNav = {
+        'index.html': 'home',
+        'upload.html': 'add',
+        'user.html': 'profile',
+    };
+    const activeName = pageToNav[pathname] ?? null;
+    items.forEach((el) => {
+        const isActive = el.dataset.nav === activeName;
+        el.classList.toggle('text-blue-600', isActive);
+        el.classList.toggle('text-gray-500', !isActive);
+    });
 };
-export {loadNav};
+export { loadNav };
