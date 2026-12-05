@@ -4,13 +4,14 @@ const loadNav = (userData) => {
   const pathname = window.location.pathname.split('/').pop() || 'index.html';
   const main = document.querySelector('main')!;
   let yourId, username, avatarUrl;
+
   if (userData) {
     yourId = userData.user_id;
-    avatarUrl = `${imgUrl}/${userData.avatar}`;
+    avatarUrl = `${imgUrl}${userData.avatar}`;
     username = userData.username;
   } else {
     yourId = 0;
-    avatarUrl = '../images/user-svgrepo-com.svg';
+    avatarUrl = 'images/user-svgrepo-com.svg';
     username = "Kirjaudu";
   }
 

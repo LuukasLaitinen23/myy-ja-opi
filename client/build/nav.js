@@ -5,12 +5,12 @@ const loadNav = (userData) => {
     let yourId, username, avatarUrl;
     if (userData) {
         yourId = userData.user_id;
-        avatarUrl = `${imgUrl}/${userData.avatar}`;
+        avatarUrl = `${imgUrl}${userData.avatar}`;
         username = userData.username;
     }
     else {
         yourId = 0;
-        avatarUrl = '../images/user-svgrepo-com.svg';
+        avatarUrl = 'images/user-svgrepo-com.svg';
         username = "Kirjaudu";
     }
     let headerHtml = `
