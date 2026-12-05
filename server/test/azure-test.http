@@ -294,22 +294,22 @@ Content-Type: image/webp
 ------Boundary--
 
 ### Päivitä käyttäjän tiedot ja AVATAR (vaatii tokenin)
-PUT {{baseUrl}}/users/8
+PUT {{baseUrl}}/users/2
 Authorization: Bearer {{login.response.body.token}}
 Content-Type: multipart/form-data; boundary=----Boundary
 
 ------Boundary
 Content-Disposition: form-data; name="username"
 
-Banksy
+laura
 ------Boundary
 Content-Disposition: form-data; name="first_name"
 
-Robin
+Laura
 ------Boundary
 Content-Disposition: form-data; name="last_name"
 
-Cunningham
+Palmer
 ------Boundary
 Content-Disposition: form-data; name="password"
 
@@ -317,10 +317,10 @@ salasana
 ------Boundary
 Content-Disposition: form-data; name="email"
 
-banksy.notmail@example.com
+laura.palmer@gmail.com
 ------Boundary
-Content-Disposition: form-data; name="avatar"; filename="banksy.webp"
-Content-Type: image/webp
+Content-Disposition: form-data; name="avatar"; filename="laura.jpg"
+Content-Type: image/jpg
 
-< ../media/banksy.webp
+< ../media/laura.jpg
 ------Boundary--
