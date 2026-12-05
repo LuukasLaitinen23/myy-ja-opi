@@ -12,28 +12,26 @@ const getProductById = async (product_id: number): Promise<Product> => {
   return await fetchData(`${apiUrl}products/${product_id}`);
 };
 
-const uploadProduct = async (form: FormData): Promise<CreatedProduct | void> => {
-
-  const token = window.localStorage.getItem("token");
+const uploadProduct = async (
+  form: FormData
+): Promise<CreatedProduct | void> => {
+  const token = window.localStorage.getItem('token');
 
   if (!token) {
-      console.log("Not logged in")
-      return
+    console.log('Not logged in');
+    return;
   }
-
-  form.append("quantity", null);
-  form.append("event_id", null)
 
   const options: RequestInit = {
-      method: "POST",
-      headers: {
-          "Authorization": "Bearer " + token
-      },
-      body: form,
-  }
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + token,
+    },
+    body: form,
+  };
 
-  return await fetchData(`${apiUrl}products`, options)
-}
+  return await fetchData(`${apiUrl}products`, options);
+};
 
 // render on pages
 

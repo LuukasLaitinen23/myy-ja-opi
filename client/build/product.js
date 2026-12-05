@@ -8,17 +8,15 @@ const getProductById = async (product_id) => {
     return await fetchData(`${apiUrl}products/${product_id}`);
 };
 const uploadProduct = async (form) => {
-    const token = window.localStorage.getItem("token");
+    const token = window.localStorage.getItem('token');
     if (!token) {
-        console.log("Not logged in");
+        console.log('Not logged in');
         return;
     }
-    form.append("quantity", null);
-    form.append("event_id", null);
     const options = {
-        method: "POST",
+        method: 'POST',
         headers: {
-            "Authorization": "Bearer " + token
+            Authorization: 'Bearer ' + token,
         },
         body: form,
     };

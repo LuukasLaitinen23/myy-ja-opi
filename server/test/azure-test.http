@@ -22,9 +22,6 @@ Content-Type: application/json
   "description": "Päivitetty kuvaus tietokantaan"
 }
 
-### Poista tuote ID:llä
-DELETE {{baseUrl}}/media/6
-
 
 ### Comments ENDPOINTS (/api/comments)
 
@@ -168,7 +165,7 @@ Content-Type: image/jpeg
 ------Boundary--
 
 ### Poista tuote ID:llä (vaatii oman käyttäjän tai adminin tokenin)
-DELETE {{baseUrl}}/products/3
+DELETE {{baseUrl}}/products/17
 Authorization: Bearer {{login.response.body.token}}
 
 ### Lisää UUSI TUOTE kuvalla (vaatii tokenin)
@@ -191,7 +188,7 @@ Content-Disposition: form-data; name="condition"
 ------Boundary
 Content-Disposition: form-data; name="description"
 
-Ihan ok kunnossa oleva insinöörin fysiikka kirja. Kaksi osaisen sarjan toinen osa. Sisältää teoriaa ja tehtäviä. Joitain merkintöjä kirjassa, mutta ei paljon. 
+Ihan ok kunnossa oleva insinöörin fysiikka kirja. Kaksi osaisen sarjan toinen osa. Sisältää teoriaa ja tehtäviä. Joitain merkintöjä kirjassa, mutta ei paljon.
 ------Boundary
 Content-Disposition: form-data; name="price"
 
