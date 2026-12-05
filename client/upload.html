@@ -48,7 +48,8 @@
 
   </header>
 
-  <form class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8" name="productform" id="product-form">
+  <form class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8" name="productform" id="product-form"
+    enctype="multipart/form-data" method="post">
 
     <div class="flex flex-col gap-2">
       <h1 class="text-3xl font-bold">Myy tuote</h1>
@@ -112,7 +113,7 @@
         <div class="flex flex-col gap-3">
 
           <div>
-            <input class="peer sr-only" type="radio" id="cond-1" name="condition" value="1" data-label="Uusi">
+            <input class="peer sr-only" type="radio" id="cond-1" name="condition_id" value="1" data-label="Uusi">
             <label for="cond-1"
               class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Uusi</label>
             <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Käyttämätön, ei kulumia. Mahdollisesti
@@ -120,7 +121,7 @@
           </div>
 
           <div>
-            <input class="peer sr-only" type="radio" id="cond-2" name="condition" value="2" data-label="Erinomainen">
+            <input class="peer sr-only" type="radio" id="cond-2" name="condition_id" value="2" data-label="Erinomainen">
             <label for="cond-2"
               class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Erinomainen</label>
             <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Käytetty vähän, ei näkyviä vikoja tai kulumia.
@@ -128,7 +129,7 @@
           </div>
 
           <div>
-            <input class="peer sr-only" type="radio" id="cond-3" name="condition" value="3" data-label="Hyvä">
+            <input class="peer sr-only" type="radio" id="cond-3" name="condition_id" value="3" data-label="Hyvä">
             <label for="cond-3"
               class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Hyvä</label>
             <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Normaalia käyttöjälkeä, toimii täysin
@@ -136,7 +137,7 @@
           </div>
 
           <div>
-            <input class="peer sr-only" type="radio" id="cond-4" name="condition" value="4" data-label="Kohtalainen">
+            <input class="peer sr-only" type="radio" id="cond-4" name="condition_id" value="4" data-label="Kohtalainen">
             <label for="cond-4"
               class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Kohtalainen</label>
             <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Selvää kulumista tai pieniä vikoja, mutta
@@ -144,7 +145,7 @@
           </div>
 
           <div>
-            <input class="peer sr-only" type="radio" id="cond-5" name="condition" value="5" data-label="Huono">
+            <input class="peer sr-only" type="radio" id="cond-5" name="condition_id" value="5" data-label="Huono">
             <label for="cond-5"
               class="block cursor-pointer rounded-xl border-2 border-gray-300 p-3 text-lg font-semibold peer-checked:border-blue-600 peer-checked:bg-blue-50">Huono</label>
             <p class="hidden peer-checked:block px-3 pt-2 text-gray-600">Paljon kulumista tai vikoja. Kerro tarkemmin
@@ -159,8 +160,8 @@
 
     <!-- Kategoria -->
     <div class="flex flex-col gap-3 w-full">
-      <label for="category" class="text-xl font-bold">Kategoria*</label>
-      <select name="category" id="category"
+      <label for="category_id" class="text-xl font-bold">Kategoria*</label>
+      <select name="category_id" id="category_id"
         class="w-full cursor-pointer rounded-xl border-2 border-gray-300 bg-white p-4 text-lg focus:border-blue-600 focus:outline-none">
         <option value="1">Kurssikirjat &amp; opiskelutarvikkeet</option>
         <option value="2">Tapahtumaliput &amp; bileet</option>
@@ -174,12 +175,12 @@
     <div class="flex flex-col gap-3 w-full">
       <h2 class="text-xl font-bold">Sijainti</h2>
 
-      <label for="street-address" class="text-gray-700">Katuosoite</label>
-      <input type="text" name="street-address" id="street-address" placeholder="Anna osoite..."
+      <label for="street_address" class="text-gray-700">Katuosoite</label>
+      <input type="text" name="street_address" id="street_address" placeholder="Anna osoite..."
         class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
 
-      <label for="postal-code" class="text-gray-700">Postinumero</label>
-      <input type="text" name="postal-code" id="postal-code" placeholder="Anna postinumero..." maxlength="5"
+      <label for="postal_code" class="text-gray-700">Postinumero</label>
+      <input type="text" name="postal_code" id="postal_code" placeholder="Anna postinumero..." maxlength="5"
         class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
 
       <label for="city" class="text-gray-700">Kaupunki</label>

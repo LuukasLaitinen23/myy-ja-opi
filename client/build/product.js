@@ -7,30 +7,20 @@ const getAllProducts = async () => {
 const getProductById = async (product_id) => {
     return await fetchData(`${apiUrl}products/${product_id}`);
 };
-const uploadProduct = async (productForm) => {
-    const body = {
-        title: productForm.get("title"),
-        price: Number(productForm.get("price")),
-        description: productForm.get("description"),
-        condition: Number(productForm.get("condition")),
-        street_address: productForm.get("street-address"),
-        postal_code: productForm.get("postal-code"),
-        city: productForm.get("city"),
-        file: productForm.get("image"),
-    };
-    console.log(body);
+const uploadProduct = async (form) => {
     const token = window.localStorage.getItem("token");
     if (!token) {
         console.log("Not logged in");
         return;
     }
+    form.append("quantity", null);
+    form.append("event_id", null);
     const options = {
         method: "POST",
         headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + token,
+            "Authorization": "Bearer " + token
         },
-        body: JSON.stringify(body),
+        body: form,
     };
     return await fetchData(`${apiUrl}products`, options);
 };

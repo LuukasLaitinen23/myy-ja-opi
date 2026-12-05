@@ -12,19 +12,7 @@ const getProductById = async (product_id: number): Promise<Product> => {
   return await fetchData(`${apiUrl}products/${product_id}`);
 };
 
-const uploadProduct = async (productForm: HTMLFormElement): Promise<CreatedProduct | void> => {
-  const body = {
-    title: productForm.get("title"),
-    price: Number(productForm.get("price")),
-    description: productForm.get("description"),
-    condition: Number(productForm.get("condition")),
-    street_address: productForm.get("street-address"),
-    postal_code: productForm.get("postal-code"),
-    city: productForm.get("city"),
-    file: productForm.get("image"),
-  }
-
-  console.log(body);
+const uploadProduct = async (form: FormData): Promise<CreatedProduct | void> => {
 
   const token = window.localStorage.getItem("token");
 
@@ -33,13 +21,15 @@ const uploadProduct = async (productForm: HTMLFormElement): Promise<CreatedProdu
       return
   }
 
+  form.append("quantity", null);
+  form.append("event_id", null)
+
   const options: RequestInit = {
       method: "POST",
       headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + token,
+          "Authorization": "Bearer " + token
       },
-      body: JSON.stringify(body),
+      body: form,
   }
 
   return await fetchData(`${apiUrl}products`, options)
