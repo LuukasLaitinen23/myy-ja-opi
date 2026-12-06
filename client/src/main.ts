@@ -1,5 +1,9 @@
 import {checkToken, logUserIn, registerUser} from './authentication';
-import {getAllProductComments, postComment, renderProductComments} from './comments';
+import {
+  getAllProductComments,
+  postComment,
+  renderProductComments,
+} from './comments';
 import {
   checkIfFaved,
   deleteFavorite,
@@ -11,7 +15,8 @@ import {
 import {
   getAllProducts,
   getProductById,
-  uploadProduct, renderFrontpageProducts,
+  uploadProduct,
+  renderFrontpageProducts,
   renderProductPage,
   renderUsersProducts,
 } from './product';
@@ -21,7 +26,7 @@ import {
   renderUserPageReviews,
 } from './reviews';
 import {getUserById, renderProductSeller, renderUserProfile} from './user';
-import { loadNav } from './nav';
+import {loadNav} from './nav';
 
 const url = new URL(window.location.href);
 const pathname: string = url.pathname.split('/').pop() || 'index.html';
@@ -62,9 +67,10 @@ if (pathname == 'product.html' && id) {
     renderIfFaved(isFaved);
   });
 
-
   // commenting
-  const commentForm: HTMLFormElement = document.querySelector('#product-comment-form')!;
+  const commentForm: HTMLFormElement = document.querySelector(
+    '#product-comment-form'
+  )!;
   commentForm.addEventListener('submit', async function (evt) {
     evt.preventDefault();
     const comment = await postComment();
@@ -83,33 +89,62 @@ if (pathname == 'user.html' && id) {
   calculateUserReviewAverages();
 }
 
-if (pathname == "login.html") {
-
-    const form: HTMLFormElement = document.querySelector("#login-form")!;
-    form.addEventListener("submit", async function (evt) {
-        evt.preventDefault();
-        const user = await logUserIn();
-        if (user) {
-            localStorage.setItem("token", user.token);
-            window.location.replace("index.html");
-        }
-    })
+if (pathname == 'login.html') {
+  const form: HTMLFormElement = document.querySelector('#login-form')!;
+  form.addEventListener('submit', async function (evt) {
+    evt.preventDefault();
+    const user = await logUserIn();
+    if (user) {
+      localStorage.setItem('token', user.token);
+      window.location.replace('index.html');
+    }
+  });
 }
 
-if (pathname == "upload.html") {
+// Tuotteen lisääminen
+if (pathname == 'upload.html') {
+  const form: HTMLFormElement = document.querySelector('#product-form')!;
+  const statusElement = document.querySelector(
+    '#upload-status'
+  ) as HTMLParagraphElement;
+  const submitButton = form.querySelector(
+    'input[type="submit"], button[type="submit"]'
+  ) as HTMLButtonElement | HTMLInputElement | null;
 
-    const form: HTMLFormElement = document.querySelector("#product-form")!;
+  form.addEventListener('submit', async function (evt) {
+    evt.preventDefault();
 
-    form.addEventListener("submit", async function (evt) {
-        evt.preventDefault();
-        const formData = new FormData(form);
-        const product = await uploadProduct(formData);
+    if (submitButton) submitButton.disabled = true;
 
-        if (product) {
-            window.location.replace(`product.html?=${product.result.product_id}`);
-        }
-    })
+    statusElement.className =
+      'rounded-xl p-4 text-center text-lg font-medium bg-blue-50 text-blue-700';
+    statusElement.textContent = 'Julkaistaan ilmoitusta...';
 
+    try {
+      const formData = new FormData(form);
+      const product = await uploadProduct(formData);
+
+      statusElement.className =
+        'rounded-xl p-4 text-center text-lg font-medium bg-green-100 text-green-800';
+      statusElement.textContent =
+        'Tuote julkaistu onnistuneesti! Siirrytään tuotesivulle...';
+
+      if (product?.result?.product_id) {
+        setTimeout(() => {
+          window.location.replace(`product.html?=${product.result.product_id}`);
+        }, 2000);
+      }
+    } catch (error) {
+      statusElement.className =
+        'rounded-xl p-4 text-center text-lg font-medium bg-red-100 text-red-800';
+      statusElement.textContent =
+        error instanceof Error
+          ? error.message
+          : 'Tuotteen julkaiseminen epäonnistui. Yritä uudelleen.';
+
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
 }
 
 loadNav(userData);

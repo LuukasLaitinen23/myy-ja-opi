@@ -1,5 +1,5 @@
 import { checkToken, logUserIn } from './authentication';
-import { getAllProductComments, postComment, renderProductComments } from './comments';
+import { getAllProductComments, postComment, renderProductComments, } from './comments';
 import { checkIfFaved, deleteFavorite, getAllUserFavorites, postFavorite, renderIfFaved, renderUserFavorites, } from './favorites';
 import { getAllProducts, getProductById, uploadProduct, renderFrontpageProducts, renderProductPage, renderUsersProducts, } from './product';
 import { calculateUserReviewAverages, getUserReceivedReviews, renderUserPageReviews, } from './reviews';
@@ -53,25 +53,51 @@ if (pathname == 'user.html' && id) {
     renderUserPageReviews(await getUserReceivedReviews(id));
     calculateUserReviewAverages();
 }
-if (pathname == "login.html") {
-    const form = document.querySelector("#login-form");
-    form.addEventListener("submit", async function (evt) {
+if (pathname == 'login.html') {
+    const form = document.querySelector('#login-form');
+    form.addEventListener('submit', async function (evt) {
         evt.preventDefault();
         const user = await logUserIn();
         if (user) {
-            localStorage.setItem("token", user.token);
-            window.location.replace("index.html");
+            localStorage.setItem('token', user.token);
+            window.location.replace('index.html');
         }
     });
 }
-if (pathname == "upload.html") {
-    const form = document.querySelector("#product-form");
-    form.addEventListener("submit", async function (evt) {
+// Tuotteen lisääminen
+if (pathname == 'upload.html') {
+    const form = document.querySelector('#product-form');
+    const statusElement = document.querySelector('#upload-status');
+    const submitButton = form.querySelector('input[type="submit"], button[type="submit"]');
+    form.addEventListener('submit', async function (evt) {
         evt.preventDefault();
-        const formData = new FormData(form);
-        const product = await uploadProduct(formData);
-        if (product) {
-            window.location.replace(`product.html?=${product.result.product_id}`);
+        if (submitButton)
+            submitButton.disabled = true;
+        statusElement.className =
+            'rounded-xl p-4 text-center text-lg font-medium bg-blue-50 text-blue-700';
+        statusElement.textContent = 'Julkaistaan ilmoitusta...';
+        try {
+            const formData = new FormData(form);
+            const product = await uploadProduct(formData);
+            statusElement.className =
+                'rounded-xl p-4 text-center text-lg font-medium bg-green-100 text-green-800';
+            statusElement.textContent =
+                'Tuote julkaistu onnistuneesti! Siirrytään tuotesivulle...';
+            if (product?.result?.product_id) {
+                setTimeout(() => {
+                    window.location.replace(`product.html?=${product.result.product_id}`);
+                }, 2000);
+            }
+        }
+        catch (error) {
+            statusElement.className =
+                'rounded-xl p-4 text-center text-lg font-medium bg-red-100 text-red-800';
+            statusElement.textContent =
+                error instanceof Error
+                    ? error.message
+                    : 'Tuotteen julkaiseminen epäonnistui. Yritä uudelleen.';
+            if (submitButton)
+                submitButton.disabled = false;
         }
     });
 }
