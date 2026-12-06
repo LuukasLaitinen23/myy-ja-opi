@@ -26,6 +26,7 @@ interface UserForm {
     username: string,
     password: string,
     email: string,
+    avatar: string,
 }
 
 export {User, LoginUser, NewUser, UserForm};

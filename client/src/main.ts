@@ -5,13 +5,17 @@ import {
   renderProductComments,
 } from './comments';
 import {
+  checkIfFaved,
+  deleteFavorite,
   getAllUserFavorites,
   postFavorite,
+  renderIfFaved,
   renderUserFavorites,
 } from './favorites';
 import {
   getAllProducts,
   getProductById,
+  uploadProduct,
   renderFrontpageProducts,
   renderProductPage,
   renderUsersProducts,
@@ -69,10 +73,26 @@ if (pathname == 'product.html' && id) {
   renderProductComments(await getAllProductComments(id));
 
   // liking products
-  const faveBtn = document.querySelector('#like-btn');
-  faveBtn?.addEventListener('click', async function () {
-    const response = await postFavorite(id);
-    console.log(response);
+  const faveBtn = document.querySelector('#like-btn')!;
+
+  // render if product is faved
+  const isFaved = await checkIfFaved(id, userData.user_id);
+  renderIfFaved(isFaved);
+
+  // add eventlistener
+  faveBtn.addEventListener('click', async function () {
+    let isFaved = await checkIfFaved(id, userData.user_id);
+
+    if (isFaved) {
+      // if is favorited, delete favorite
+      await deleteFavorite(id);
+    } else {
+      // if not favorited, add favorite
+      await postFavorite(id);
+    }
+
+    isFaved = await checkIfFaved(id, userData.user_id);
+    renderIfFaved(isFaved);
   });
 
   // commenting
@@ -105,6 +125,52 @@ if (pathname == 'login.html') {
     if (user) {
       localStorage.setItem('token', user.token);
       window.location.replace('index.html');
+    }
+  });
+}
+
+// Tuotteen lisääminen
+if (pathname == 'upload.html') {
+  const form: HTMLFormElement = document.querySelector('#product-form')!;
+  const statusElement = document.querySelector(
+    '#upload-status'
+  ) as HTMLParagraphElement;
+  const submitButton = form.querySelector(
+    'input[type="submit"], button[type="submit"]'
+  ) as HTMLButtonElement | HTMLInputElement | null;
+
+  form.addEventListener('submit', async function (evt) {
+    evt.preventDefault();
+
+    if (submitButton) submitButton.disabled = true;
+
+    statusElement.className =
+      'rounded-xl p-4 text-center text-lg font-medium bg-blue-50 text-blue-700';
+    statusElement.textContent = 'Julkaistaan ilmoitusta...';
+
+    try {
+      const formData = new FormData(form);
+      const product = await uploadProduct(formData);
+
+      statusElement.className =
+        'rounded-xl p-4 text-center text-lg font-medium bg-green-100 text-green-800';
+      statusElement.textContent =
+        'Tuote julkaistu onnistuneesti! Siirrytään tuotesivulle...';
+
+      if (product?.result?.product_id) {
+        setTimeout(() => {
+          window.location.replace(`product.html?=${product.result.product_id}`);
+        }, 2000);
+      }
+    } catch (error) {
+      statusElement.className =
+        'rounded-xl p-4 text-center text-lg font-medium bg-red-100 text-red-800';
+      statusElement.textContent =
+        error instanceof Error
+          ? error.message
+          : 'Tuotteen julkaiseminen epäonnistui. Yritä uudelleen.';
+
+      if (submitButton) submitButton.disabled = false;
     }
   });
 }

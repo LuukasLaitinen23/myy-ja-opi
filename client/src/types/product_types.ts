@@ -17,4 +17,21 @@ type Product = {
     created_at: Date,
 }
 
-export {Product};
+interface ProductForm {
+    title: string,
+    condition: number,
+    description: string,
+    image: string,
+    price: number,
+    "street-address": string,
+    city: string,
+    "postal_code": string,
+    category: number,
+}
+
+interface CreatedProduct {
+    message: string,
+    result: Product,
+}
+
+export {Product, ProductForm, CreatedProduct};

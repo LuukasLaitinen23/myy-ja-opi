@@ -1,4 +1,4 @@
-import { fetchData } from './functions';
+import { fetchData, getUploadError } from './functions';
 import { apiUrl, imgUrl } from './variables';
 // requests to API
 const getAllProducts = async () => {
@@ -6,6 +6,27 @@ const getAllProducts = async () => {
 };
 const getProductById = async (product_id) => {
     return await fetchData(`${apiUrl}products/${product_id}`);
+};
+const uploadProduct = async (form) => {
+    const token = window.localStorage.getItem('token');
+    if (!token) {
+        throw new Error('Kirjaudu sisään lisätäksesi tuotteen.');
+    }
+    const options = {
+        method: 'POST',
+        headers: {
+            Authorization: 'Bearer ' + token,
+        },
+        body: form,
+    };
+    const response = await fetch(`${apiUrl}products`, options);
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        const backendMessage = data.error?.message || data.message || '';
+        console.error('Upload failed:', response.status, backendMessage);
+        throw new Error(getUploadError(response.status, backendMessage));
+    }
+    return data;
 };
 // render on pages
 const renderFrontpageProducts = (productsList) => {
@@ -128,4 +149,4 @@ const renderUsersProducts = (products, user_id) => {
         }
     }
 };
-export { getAllProducts, getProductById, renderFrontpageProducts, renderUsersProducts, renderProductPage, searchProducts, };
+export { getAllProducts, getProductById, uploadProduct, renderFrontpageProducts, renderUsersProducts, renderProductPage, searchProducts, };

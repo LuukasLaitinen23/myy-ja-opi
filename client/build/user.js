@@ -1,7 +1,14 @@
-import { fetchData } from './functions';
-import { apiUrl, imgUrl } from './variables';
+import { fetchData } from "./functions";
+import { apiUrl, imgUrl } from "./variables";
 const getUserById = async (id) => {
     return await fetchData(`${apiUrl}users/${id}`);
+};
+const registerUser = async (userForm) => {
+    const options = {
+        method: "POST",
+        body: userForm
+    };
+    return await fetchData(`${apiUrl}users`, options);
 };
 const renderUserProfile = (userData) => {
     // variables
@@ -19,7 +26,7 @@ const renderProductSeller = (userData) => {
     // variables
     const { user_id, username, avatar } = userData;
     // user card
-    document.querySelector('#product-seller-name').textContent = `@${username}`;
+    document.querySelector('#product-seller-name').textContent = `${username}`;
     document.querySelector('#product-seller-name').href =
         `user.html?=${user_id}`;
     const sellerAvatar = document.querySelector('#product-seller-avatar');
@@ -30,4 +37,4 @@ const renderProductSeller = (userData) => {
         sellerAvatar.src = 'images/user-svgrepo-com.svg';
     }
 };
-export { getUserById, renderProductSeller, renderUserProfile };
+export { getUserById, registerUser, renderProductSeller, renderUserProfile };
