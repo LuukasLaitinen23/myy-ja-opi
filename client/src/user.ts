@@ -7,14 +7,34 @@ const getUserById = async (id: number): Promise<User> => {
     return await fetchData(`${apiUrl}users/${id}`);
 }
 
-const registerUser = async(userForm: UserForm): Promise<NewUser | void> => {
+const registerUser = async(form: UserForm): Promise<NewUser | void> => {
 
     const options: RequestInit = {
         method: "POST",
-        body: userForm
+        body: form
     }
 
     return await fetchData(`${apiUrl}users`, options)
+}
+
+const updateUser = async(form: FormData): Promise<User | void> => {
+  const token = window.localStorage.getItem('token');
+
+  if (!token) {
+    throw new Error('Sinulla ei ole oikeuksia muokata käyttäjäprofiilia.');
+  }
+
+  const id = form.user_id;
+
+  const options: RequestInit = {
+    method: "PUT",
+    headers: {
+      Authorization: 'Bearer ' + token,
+    },
+    body: form
+  }
+
+  return await fetchData(`${apiUrl}users/${id}`, options)
 }
 
 const renderUserProfile = (userData: User) => {
@@ -51,4 +71,4 @@ const renderProductSeller = async (userData: User) => {
   document.querySelector('#product-seller-rating')!.textContent = `${rating}`;
 };
 
-export {getUserById, registerUser, renderProductSeller, renderUserProfile }
+export {getUserById, registerUser, updateUser, renderProductSeller, renderUserProfile }

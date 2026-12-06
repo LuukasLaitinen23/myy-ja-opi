@@ -39,6 +39,26 @@ const uploadProduct = async (form: FormData): Promise<CreatedProduct> => {
   return data;
 };
 
+const updateProduct = async(form: FormData): Promise<Product | void> => {
+  const token = window.localStorage.getItem('token');
+
+  if (!token) {
+    throw new Error('Sinulla ei ole oikeuksia muokata tuotetta.');
+  }
+
+  const id = form.product_id;
+
+  const options: RequestInit = {
+    method: "PUT",
+    headers: {
+      Authorization: 'Bearer ' + token,
+    },
+    body: form
+  }
+
+  return await fetchData(`${apiUrl}products/${id}`, options)
+}
+
 // render on pages
 
 const renderFrontpageProducts = (productsList: Product[]) => {
@@ -195,6 +215,7 @@ export {
   getAllProducts,
   getProductById,
   uploadProduct,
+  updateProduct,
   renderFrontpageProducts,
   renderUsersProducts,
   renderProductPage,

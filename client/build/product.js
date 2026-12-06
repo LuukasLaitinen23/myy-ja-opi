@@ -28,6 +28,21 @@ const uploadProduct = async (form) => {
     }
     return data;
 };
+const updateProduct = async (form) => {
+    const token = window.localStorage.getItem('token');
+    if (!token) {
+        throw new Error('Sinulla ei ole oikeuksia muokata tuotetta.');
+    }
+    const id = form.product_id;
+    const options = {
+        method: "PUT",
+        headers: {
+            Authorization: 'Bearer ' + token,
+        },
+        body: form
+    };
+    return await fetchData(`${apiUrl}products/${id}`, options);
+};
 // render on pages
 const renderFrontpageProducts = (productsList) => {
     const target = document.querySelector('#product-row');
@@ -150,4 +165,4 @@ const renderUsersProducts = (products, user_id) => {
         }
     }
 };
-export { getAllProducts, getProductById, uploadProduct, renderFrontpageProducts, renderUsersProducts, renderProductPage, searchProducts, };
+export { getAllProducts, getProductById, uploadProduct, updateProduct, renderFrontpageProducts, renderUsersProducts, renderProductPage, searchProducts, };
