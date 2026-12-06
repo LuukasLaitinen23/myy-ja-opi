@@ -1,5 +1,9 @@
 import {checkToken, logUserIn, registerUser} from './authentication';
-import {getAllProductComments, postComment, renderProductComments} from './comments';
+import {
+  getAllProductComments,
+  postComment,
+  renderProductComments,
+} from './comments';
 import {
   getAllUserFavorites,
   postFavorite,
@@ -11,6 +15,7 @@ import {
   renderFrontpageProducts,
   renderProductPage,
   renderUsersProducts,
+  searchProducts,
 } from './product';
 import {
   calculateUserReviewAverages,
@@ -18,7 +23,7 @@ import {
   renderUserPageReviews,
 } from './reviews';
 import {getUserById, renderProductSeller, renderUserProfile} from './user';
-import { loadNav } from './nav';
+import {loadNav} from './nav';
 
 const url = new URL(window.location.href);
 const pathname: string = url.pathname.split('/').pop() || 'index.html';
@@ -26,8 +31,35 @@ const id: number = Number(url.search.split('=')[1]);
 
 const userData = await checkToken();
 
-if (pathname == 'index.html') {
+// Etusivun renderöinti ja hakutoiminto
+if (pathname == 'index.html' || pathname == '') {
   renderFrontpageProducts(await getAllProducts());
+
+  const searchForm = document.querySelector('#search-form') as HTMLFormElement;
+  const searchInput = document.querySelector(
+    '#item-search'
+  ) as HTMLInputElement;
+  let debounceTimer: ReturnType<typeof setTimeout>;
+
+  const runSearch = async () => {
+    const query = searchInput.value.trim();
+
+    const products = query
+      ? await searchProducts(query)
+      : await getAllProducts();
+    renderFrontpageProducts(products);
+  };
+
+  searchInput.addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(runSearch, 350);
+  });
+
+  searchForm.addEventListener('submit', (evt) => {
+    evt.preventDefault();
+    clearTimeout(debounceTimer);
+    runSearch();
+  });
 }
 
 if (pathname == 'product.html' && id) {
@@ -44,7 +76,9 @@ if (pathname == 'product.html' && id) {
   });
 
   // commenting
-  const commentForm: HTMLFormElement = document.querySelector('#product-comment-form')!;
+  const commentForm: HTMLFormElement = document.querySelector(
+    '#product-comment-form'
+  )!;
   commentForm.addEventListener('submit', async function (evt) {
     evt.preventDefault();
     const comment = await postComment();
