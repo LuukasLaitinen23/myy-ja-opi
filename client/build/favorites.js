@@ -48,12 +48,12 @@ const checkIfFaved = async (product_id, user_id) => {
 const renderIfFaved = (isFaved) => {
     const faveBtn = document.querySelector('#like-btn');
     if (isFaved) {
-        faveBtn.classList.remove("bg-red-100", "text-red-300");
+        faveBtn.classList.remove("bg-red-100", "text-red-400");
         faveBtn.classList.add("bg-red-600", "text-white");
     }
     else {
         faveBtn.classList.remove("bg-red-600", "text-white");
-        faveBtn.classList.add("bg-red-100", "text-red-300");
+        faveBtn.classList.add("bg-red-100", "text-red-400");
     }
 };
 const renderUserFavorites = (favesList) => {

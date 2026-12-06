@@ -63,11 +63,11 @@ const renderIfFaved = (isFaved: boolean) => {
     const faveBtn = document.querySelector('#like-btn')!;
 
     if (isFaved) {
-        faveBtn.classList.remove("bg-red-100", "text-red-300")
+        faveBtn.classList.remove("bg-red-100", "text-red-400")
         faveBtn.classList.add("bg-red-600", "text-white")
     } else {
         faveBtn.classList.remove("bg-red-600", "text-white")
-        faveBtn.classList.add("bg-red-100", "text-red-300")
+        faveBtn.classList.add("bg-red-100", "text-red-400")
     }
 }
 
