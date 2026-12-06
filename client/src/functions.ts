@@ -1,13 +1,13 @@
 const fetchData = async <T>(
-    url: string,
-    options: RequestInit = {}
+  url: string,
+  options: RequestInit = {}
 ): Promise<T> => {
-    const response = await fetch(url, options);
-    if (!response.ok) {
-        throw new Error(`Error ${response.status}`);
-    }
-    const json = response.json();
-    return json;
-}
+  const response = await fetch(url, options);
+  if (!response.ok) {
+    throw new Error(`Error ${response.status}`);
+  }
+  const json = response.json();
+  return json;
+};
 
-export {fetchData}
+export {fetchData};
