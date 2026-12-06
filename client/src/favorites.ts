@@ -79,7 +79,7 @@ const renderUserFavorites = (favesList: Favorite[]) => {
 
             const {title, image, price, product_id} = fave;
 
-            const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 w-[200px]">
+            const cardHtml = `<div id="card-${product_id}" class="flex flex-col justify-between basis-[200px] shrink-[0] grow-[0] bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 w-[200px]">
             <a id="card-${product_id}-title" class="font-bold text-lg text-black" href="product.html?=${product_id}">
             <img id="card-${product_id}-img" src="${imgUrl}${image}"  alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
             ${title}
