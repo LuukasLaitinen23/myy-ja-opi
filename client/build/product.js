@@ -1,4 +1,4 @@
-import { fetchData } from './functions';
+import { fetchData, getUploadError } from './functions';
 import { apiUrl, imgUrl } from './variables';
 // requests to API
 const getAllProducts = async () => {
@@ -10,8 +10,7 @@ const getProductById = async (product_id) => {
 const uploadProduct = async (form) => {
     const token = window.localStorage.getItem('token');
     if (!token) {
-        console.log('Not logged in');
-        return;
+        throw new Error('Kirjaudu sisään lisätäksesi tuotteen.');
     }
     const options = {
         method: 'POST',
@@ -20,7 +19,14 @@ const uploadProduct = async (form) => {
         },
         body: form,
     };
-    return await fetchData(`${apiUrl}products`, options);
+    const response = await fetch(`${apiUrl}products`, options);
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        const backendMessage = data.error?.message || data.message || '';
+        console.error('Upload failed:', response.status, backendMessage);
+        throw new Error(getUploadError(response.status, backendMessage));
+    }
+    return data;
 };
 // render on pages
 const renderFrontpageProducts = (productsList) => {
