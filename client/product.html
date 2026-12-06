@@ -101,19 +101,21 @@
 
         <section class="flex flex-col gap-2">
           <h2 class="text-2xl font-bold">Tietoa myyjästä</h2>
-          <div id="product-seller-info" class="flex flex-row items-center gap-3 bg-gray-200 p-3 rounded-full w-fit">
-            <img src="images/user-svgrepo-com.svg" id="product-seller-avatar" alt="Myyjän kuva"
-              class="bg-white size-12 rounded-full" />
-            <div>
-              <p>
-                <a class="font-bold" id="product-seller-name" href="#">Myyjänkäyttis</a>
-              </p>
-              <p><span id="product-seller-rating">0</span> tähteä</p>
-            </div>
+          <div class="flex flex-row gap-2 items-center">
+            <a href="#" id="product-seller-info"
+              class="flex flex-row items-center gap-3 bg-gray-200 p-3 rounded-full w-fit">
+              <img src="images/user-svgrepo-com.svg" id="product-seller-avatar" alt="Myyjän kuva"
+                class="bg-white size-12 rounded-full" />
+              <div>
+                <p class="font-bold" id="product-seller-name">Myyjänkäyttis</p>
+                <p><span id="product-seller-rating">0</span>/5.0 tähteä</p>
+              </div>
+            </a>
             <button id="rate-seller-btn" type="button"
               class="flex flex-row items-center gap-2 bg-blue-600 text-white rounded-full p-3 hover:bg-blue-500 active:bg-blue-700">
-              <i class="fa-solid fa-ranking-star"></i> Arvostele
+              <i class="fa-solid fa-star"></i> Arvostele
             </button>
+
           </div>
         </section>
 

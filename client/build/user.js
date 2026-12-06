@@ -1,4 +1,5 @@
 import { fetchData } from "./functions";
+import { getUserReceivedReviews, calculateAverage } from "./reviews";
 import { apiUrl, imgUrl } from "./variables";
 const getUserById = async (id) => {
     return await fetchData(`${apiUrl}users/${id}`);
@@ -21,13 +22,13 @@ const renderUserProfile = (userData) => {
     // avatar
     document.querySelector('#user-avatar').src = `${imgUrl}${avatar}`;
 };
-const renderProductSeller = (userData) => {
+const renderProductSeller = async (userData) => {
     console.log('renderProductSeller:', userData);
     // variables
     const { user_id, username, avatar } = userData;
     // user card
     document.querySelector('#product-seller-name').textContent = `${username}`;
-    document.querySelector('#product-seller-name').href =
+    document.querySelector('#product-seller-info').href =
         `user.html?=${user_id}`;
     const sellerAvatar = document.querySelector('#product-seller-avatar');
     if (avatar && avatar !== 'default_avatar.png') {
@@ -36,5 +37,8 @@ const renderProductSeller = (userData) => {
     else {
         sellerAvatar.src = 'images/user-svgrepo-com.svg';
     }
+    // user avg ratings
+    const rating = calculateAverage(await getUserReceivedReviews(user_id)) || 0;
+    document.querySelector('#product-seller-rating').textContent = `${rating}`;
 };
 export { getUserById, registerUser, renderProductSeller, renderUserProfile };

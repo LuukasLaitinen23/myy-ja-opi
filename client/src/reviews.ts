@@ -27,8 +27,18 @@ const renderUserPageReviews = (reviews: Review[]) => {
     }
 }
 
+const calculateAverage = (reviews: Review[]) => {
+    let sum = 0;
+    for (const review of reviews) {
+        sum += review.rating;
+    }
+    const avg = (sum / reviews.length).toFixed(1);
+    return avg
+}
+
 const calculateUserReviewAverages = () => {
-    // Arvostelujen keskiarvo ja tähdet
+    // Laskee profiilisivulla olevien arvosteluiden keskiarvon
+    // Sitten visualisoi ne tähtinä
     const reviews = document.querySelectorAll('.review-card');
     const total = [...reviews].reduce((sum, r) => sum + Number(r.dataset.stars || 0), 0);
     const average = reviews.length ? total / reviews.length : 0;
@@ -45,4 +55,4 @@ const calculateUserReviewAverages = () => {
     });
 }
 
-export{getUserReceivedReviews, renderUserPageReviews, calculateUserReviewAverages}
+export{getUserReceivedReviews, renderUserPageReviews, calculateAverage, calculateUserReviewAverages}
