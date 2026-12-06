@@ -14,10 +14,10 @@ const renderUserPageReviews = (reviews) => {
             const reviewHtml = `
             <div class="review-card flex flex-col gap-3 bg-white p-4 shadow-md rounded-3xl min-w-[260px]"
             data-stars="${rating}">
-                <div class="text-lg flex flex-row gap-2">
-                    <a class="font-semibold" href="user.html?=${reviewer_id}">@${reviewer_username}</a>
+                <a href="user.html?=${reviewer_id}" class="text-lg flex flex-row gap-2">
+                    <p class="font-semibold">${reviewer_username}</p>
                     <span id="review-${review_id}-timestamp" class="text-gray-500">${created_at}</span>
-                </div>
+                </a>
                 <p class="text-lg"><span class="review-stars">${rating}</span>/5 tähteä</p>
             </div>`;
             reviewsContainer.innerHTML += reviewHtml;

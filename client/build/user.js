@@ -23,7 +23,6 @@ const renderUserProfile = (userData) => {
     document.querySelector('#user-avatar').src = `${imgUrl}${avatar}`;
 };
 const renderProductSeller = async (userData) => {
-    console.log('renderProductSeller:', userData);
     // variables
     const { user_id, username, avatar } = userData;
     // user card
