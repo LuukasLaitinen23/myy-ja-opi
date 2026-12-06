@@ -6,10 +6,7 @@ const getUserById = async (id) => {
 const registerUser = async (userForm) => {
     const options = {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(userForm),
+        body: userForm
     };
     return await fetchData(`${apiUrl}users`, options);
 };
@@ -29,7 +26,7 @@ const renderProductSeller = (userData) => {
     // variables
     const { user_id, username, avatar } = userData;
     // user card
-    document.querySelector('#product-seller-name').textContent = `@${username}`;
+    document.querySelector('#product-seller-name').textContent = `${username}`;
     document.querySelector('#product-seller-name').href =
         `user.html?=${user_id}`;
     const sellerAvatar = document.querySelector('#product-seller-avatar');

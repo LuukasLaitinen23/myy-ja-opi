@@ -1,8 +1,11 @@
 import {checkToken, logUserIn, registerUser} from './authentication';
 import {getAllProductComments, postComment, renderProductComments} from './comments';
 import {
+  checkIfFaved,
+  deleteFavorite,
   getAllUserFavorites,
   postFavorite,
+  renderIfFaved,
   renderUserFavorites,
 } from './favorites';
 import {
@@ -37,11 +40,28 @@ if (pathname == 'product.html' && id) {
   renderProductComments(await getAllProductComments(id));
 
   // liking products
-  const faveBtn = document.querySelector('#like-btn');
-  faveBtn?.addEventListener('click', async function () {
-    const response = await postFavorite(id);
-    console.log(response);
+  const faveBtn = document.querySelector('#like-btn')!;
+
+  // render if product is faved
+  const isFaved = await checkIfFaved(id, userData.user_id);
+  renderIfFaved(isFaved);
+
+  // add eventlistener
+  faveBtn.addEventListener('click', async function () {
+    let isFaved = await checkIfFaved(id, userData.user_id);
+
+    if (isFaved) {
+      // if is favorited, delete favorite
+      await deleteFavorite(id);
+    } else {
+      // if not favorited, add favorite
+      await postFavorite(id);
+    }
+
+    isFaved = await checkIfFaved(id, userData.user_id);
+    renderIfFaved(isFaved);
   });
+
 
   // commenting
   const commentForm: HTMLFormElement = document.querySelector('#product-comment-form')!;

@@ -10,10 +10,7 @@ const registerUser = async(userForm: UserForm): Promise<NewUser | void> => {
 
     const options: RequestInit = {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(userForm),
+        body: userForm
     }
 
     return await fetchData(`${apiUrl}users`, options)
@@ -39,7 +36,7 @@ const renderProductSeller = (userData: User) => {
   // variables
   const {user_id, username, avatar} = userData;
   // user card
-  document.querySelector('#product-seller-name')!.textContent = `@${username}`;
+  document.querySelector('#product-seller-name')!.textContent = `${username}`;
   document.querySelector('#product-seller-name')!.href =
     `user.html?=${user_id}`;
   const sellerAvatar = document.querySelector('#product-seller-avatar')!;
