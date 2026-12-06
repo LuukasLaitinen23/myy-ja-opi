@@ -29,10 +29,13 @@ const renderUserPageReviews = (reviews: Review[]) => {
 
 const calculateAverage = (reviews: Review[]) => {
     let sum = 0;
-    for (const review of reviews) {
-        sum += review.rating;
+    let avg = 0;
+    if (reviews.length > 0){
+        for (const review of reviews) {
+            sum += review.rating;
+        }
+        avg = Math.round(sum / reviews.length);
     }
-    const avg = (sum / reviews.length).toFixed(1);
     return avg
 }
 

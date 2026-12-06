@@ -48,7 +48,7 @@ const renderProductSeller = async (userData: User) => {
     sellerAvatar.src = 'images/user-svgrepo-com.svg';
   }
   // user avg ratings
-  const rating = calculateAverage(await getUserReceivedReviews(user_id)) || 0;
+  const rating = calculateAverage(await getUserReceivedReviews(user_id));
   document.querySelector('#product-seller-rating')!.textContent = `${rating}`;
 };
 
