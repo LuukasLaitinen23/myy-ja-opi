@@ -1,7 +1,7 @@
 import { checkToken, logUserIn } from './authentication';
 import { getAllProductComments, postComment, renderProductComments, } from './comments';
 import { checkIfFaved, deleteFavorite, getAllUserFavorites, postFavorite, renderIfFaved, renderUserFavorites, } from './favorites';
-import { getAllProducts, getProductById, uploadProduct, renderFrontpageProducts, renderProductPage, renderUsersProducts, } from './product';
+import { getAllProducts, getProductById, uploadProduct, renderFrontpageProducts, renderProductPage, renderUsersProducts, searchProducts, } from './product';
 import { calculateUserReviewAverages, getUserReceivedReviews, renderUserPageReviews, } from './reviews';
 import { getUserById, renderProductSeller, renderUserProfile } from './user';
 import { loadNav } from './nav';
@@ -9,8 +9,28 @@ const url = new URL(window.location.href);
 const pathname = url.pathname.split('/').pop() || 'index.html';
 const id = Number(url.search.split('=')[1]);
 const userData = await checkToken();
-if (pathname == 'index.html') {
+// Etusivun renderöinti ja hakutoiminto
+if (pathname == 'index.html' || pathname == '') {
     renderFrontpageProducts(await getAllProducts());
+    const searchForm = document.querySelector('#search-form');
+    const searchInput = document.querySelector('#item-search');
+    let debounceTimer;
+    const runSearch = async () => {
+        const query = searchInput.value.trim();
+        const products = query
+            ? await searchProducts(query)
+            : await getAllProducts();
+        renderFrontpageProducts(products);
+    };
+    searchInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(runSearch, 350);
+    });
+    searchForm.addEventListener('submit', (evt) => {
+        evt.preventDefault();
+        clearTimeout(debounceTimer);
+        runSearch();
+    });
 }
 if (pathname == 'product.html' && id) {
     const productData = await getProductById(id);

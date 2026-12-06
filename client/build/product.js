@@ -31,6 +31,13 @@ const uploadProduct = async (form) => {
 // render on pages
 const renderFrontpageProducts = (productsList) => {
     const target = document.querySelector('#product-row');
+    target.innerHTML = '';
+    // Jos tuotteita ei löydy, näytetään viesti
+    if (!productsList || productsList.length === 0) {
+        target.innerHTML =
+            '<p class=" text-gray-500"> Haulla ei löytynyt myytäviä tuotteita</p>';
+        return;
+    }
     for (const product of productsList) {
         const { product_id, title, price, image, postal_code, city } = product;
         let cardHtml = `
@@ -62,6 +69,10 @@ const renderFrontpageProducts = (productsList) => {
         `;
         target.innerHTML += cardHtml;
     }
+};
+// search products by query (Etsi tuotteita input kenttä)
+const searchProducts = async (query) => {
+    return await fetchData(`${apiUrl}products?search=${encodeURIComponent(query)}`);
 };
 const renderProductPage = (productData) => {
     // define variables
@@ -138,4 +149,4 @@ const renderUsersProducts = (products, user_id) => {
         }
     }
 };
-export { getAllProducts, getProductById, uploadProduct, renderFrontpageProducts, renderUsersProducts, renderProductPage, };
+export { getAllProducts, getProductById, uploadProduct, renderFrontpageProducts, renderUsersProducts, renderProductPage, searchProducts, };

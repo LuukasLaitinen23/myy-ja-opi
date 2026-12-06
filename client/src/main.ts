@@ -19,6 +19,7 @@ import {
   renderFrontpageProducts,
   renderProductPage,
   renderUsersProducts,
+  searchProducts,
 } from './product';
 import {
   calculateUserReviewAverages,
@@ -34,8 +35,35 @@ const id: number = Number(url.search.split('=')[1]);
 
 const userData = await checkToken();
 
-if (pathname == 'index.html') {
+// Etusivun renderöinti ja hakutoiminto
+if (pathname == 'index.html' || pathname == '') {
   renderFrontpageProducts(await getAllProducts());
+
+  const searchForm = document.querySelector('#search-form') as HTMLFormElement;
+  const searchInput = document.querySelector(
+    '#item-search'
+  ) as HTMLInputElement;
+  let debounceTimer: ReturnType<typeof setTimeout>;
+
+  const runSearch = async () => {
+    const query = searchInput.value.trim();
+
+    const products = query
+      ? await searchProducts(query)
+      : await getAllProducts();
+    renderFrontpageProducts(products);
+  };
+
+  searchInput.addEventListener('input', () => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(runSearch, 350);
+  });
+
+  searchForm.addEventListener('submit', (evt) => {
+    evt.preventDefault();
+    clearTimeout(debounceTimer);
+    runSearch();
+  });
 }
 
 if (pathname == 'product.html' && id) {

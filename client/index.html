@@ -1,11 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fi">
-
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Myy ja Opi</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Myy ja Opi</title>
 
   <link rel="icon" href="images/favicon.ico" sizes="any">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -31,27 +33,19 @@
         <h2 class="text-xl font-bold">Etsi</h2>
       </label>
 
-      <div class="
-      flex gap-5
-      p-3
-      rounded-full
-      border border-solid border-grey-400
-      focus-within:border-blue-600
-      focus-within:shadow-xl/50">
-        <input type="search" class="
-        search-bar
-        p-3
-        border-none
-        active:border-none" id="item-search" name="item-search" placeholder="Etsi tuotteita...">
-        <input type="submit" class="
-        search-button
-        px-6 py-3
-        bg-blue-600 text-white
-        rounded-full border-none
-        hover:bg-blue-500
-        active:bg-blue-700
-        " value="Hae">
-      </div>
+<div
+  class="flex items-center gap-3 px-4 py-2 rounded-full border border-solid border-gray-300 bg-gray-50 focus-within:border-blue-600 focus-within:bg-white focus-within:shadow-xl/50"
+>
+  <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+  <input
+    type="search"
+    class="search-bar w-full bg-transparent py-2 border-none focus:outline-none"
+    id="item-search"
+    name="item-search"
+    placeholder="Etsi tuotteita..."
+  />
+</div>
+
 
       <label for="search-filters">
         <h3 class="text-xl font-bold">Kategoriat</h3>
@@ -92,16 +86,132 @@
       <a href="login.html" class="rounded-full bg-blue-600 px-6 py-3 text-white hover:bg-blue-500 active:bg-blue-700">
         Kirjaudu
       </a>
-      <a href="register.html"
-        class="rounded-full bg-sky-200 px-6 py-3 text-blue-900 hover:bg-sky-300 active:bg-sky-400">
-        Rekisteröidy
-      </a>
-      <button type="button" id="auth-dialog-close" class="text-sm text-gray-500 hover:text-gray-700">
-        Peruuta
-      </button>
-    </div>
-  </dialog>
 
-</body>
+      <nav id="top-navi" class="relative flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          data-auth-trigger
+          data-auth-title="Kirjaudu myydäksesi"
+          data-auth-text="Jotta voit myydä tuotteita, sinun täytyy kirjautua sisään tai rekisteröityä."
+          class="flex flex-row items-center gap-2 rounded-full bg-orange-400 text-white p-3 hover:bg-orange-300 active:bg-orange-500"
+        >
+          <i class="fa-solid fa-sack-dollar"></i
+          ><span class="nav-label">Myy</span>
+        </button>
 
+        <button
+          type="button"
+          data-auth-trigger
+          class="flex items-center gap-2 rounded-full bg-transparent text-white p-2 border border-white/20 hover:bg-blue-500 active:bg-blue-700"
+        >
+          <img
+            class="rounded-full size-10 p-2 bg-white"
+            id="nav-user-avatar"
+            alt="User avatar"
+            src="../images/user-svgrepo-com.svg"
+          />
+          <span id="nav-user-name" class="nav-label">Kirjaudu</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="w-[92%] max-w-6xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8">
+      <form
+        id="search-form"
+        class="flex flex-col gap-4 p-7 rounded-3xl shadow-md shadow-black/30"
+      >
+        <label for="item-search">
+          <h2 class="text-xl font-bold">Etsi</h2>
+        </label>
+
+        <div
+          class="flex items-center gap-3 px-4 py-2 rounded-full border border-solid border-gray-300 bg-gray-50 focus-within:border-blue-600 focus-within:bg-white focus-within:shadow-xl/50"
+        >
+          <i class="fa-solid fa-magnifying-glass text-gray-400"></i>
+          <input
+            type="search"
+            class="search-bar w-full bg-transparent py-2 border-none focus:outline-none"
+            id="item-search"
+            name="item-search"
+            placeholder="Etsi tuotteita..."
+          />
+        </div>
+
+        <label for="search-filters">
+          <h3 class="text-xl font-bold">Kategoriat</h3>
+        </label>
+
+        <div class="checkbox-group relative flex flex-wrap gap-2">
+          <input
+            type="checkbox"
+            id="Opiskelu"
+            name="search-filters"
+            value="kirjat"
+          /><label for="books">Opiskelu</label>
+          <input
+            type="checkbox"
+            id="koti"
+            name="search-filters"
+            value="koti"
+          /><label for="clothes">Koti</label>
+          <input
+            type="checkbox"
+            id="haalarit"
+            name="search-filters"
+            value="haalarit"
+          /><label for="electronics">Haalarit</label>
+          <input
+            type="checkbox"
+            id="elektroniikka"
+            name="search-filters"
+            value="elektroniikka"
+          /><label for="badges">Elektroniikka</label>
+        </div>
+      </form>
+
+      <section class="flex flex-col gap-4">
+        <h2 class="text-2xl font-bold">Myytävänä</h2>
+
+        <div
+          class="grid grid-cols-2 grid-rows-[1fr] gap-3 md:grid-cols-3"
+          id="product-row"
+        ></div>
+      </section>
+    </main>
+
+    <!-- Kirjautumis- / rekisteröitymispopup -->
+    <dialog
+      id="auth-dialog"
+      class="m-auto w-[90%] max-w-sm rounded-3xl p-7 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm"
+    >
+      <div class="flex flex-col gap-4 text-center">
+        <h2 id="auth-dialog-title" class="text-xl font-bold">
+          Kirjaudu sisään
+        </h2>
+        <p id="auth-dialog-text" class="text-gray-600">
+          Haluatko kirjautua sisään vai luoda uuden tunnuksen?
+        </p>
+
+        <a
+          href="login.html"
+          class="rounded-full bg-blue-600 px-6 py-3 text-white hover:bg-blue-500 active:bg-blue-700"
+        >
+          Kirjaudu
+        </a>
+        <a
+          href="register.html"
+          class="rounded-full bg-sky-200 px-6 py-3 text-blue-900 hover:bg-sky-300 active:bg-sky-400"
+        >
+          Rekisteröidy
+        </a>
+        <button
+          type="button"
+          id="auth-dialog-close"
+          class="text-sm text-gray-500 hover:text-gray-700"
+        >
+          Peruuta
+        </button>
+      </div>
+    </dialog>
+  </body>
 </html>

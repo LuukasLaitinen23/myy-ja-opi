@@ -43,6 +43,14 @@ const uploadProduct = async (form: FormData): Promise<CreatedProduct> => {
 
 const renderFrontpageProducts = (productsList: Product[]) => {
   const target = document.querySelector('#product-row')!;
+  target.innerHTML = '';
+  // Jos tuotteita ei löydy, näytetään viesti
+  if (!productsList || productsList.length === 0) {
+    target.innerHTML =
+      '<p class=" text-gray-500"> Haulla ei löytynyt myytäviä tuotteita</p>';
+    return;
+  }
+
   for (const product of productsList) {
     const {product_id, title, price, image, postal_code, city} = product;
     let cardHtml = `
@@ -74,6 +82,13 @@ const renderFrontpageProducts = (productsList: Product[]) => {
         `;
     target.innerHTML += cardHtml;
   }
+};
+
+// search products by query (Etsi tuotteita input kenttä)
+const searchProducts = async (query: string): Promise<Product[]> => {
+  return await fetchData(
+    `${apiUrl}products?search=${encodeURIComponent(query)}`
+  );
 };
 
 const renderProductPage = (productData: Product) => {
@@ -182,4 +197,5 @@ export {
   renderFrontpageProducts,
   renderUsersProducts,
   renderProductPage,
+  searchProducts,
 };
