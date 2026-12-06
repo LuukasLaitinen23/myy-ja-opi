@@ -18,6 +18,44 @@ const postFavorite = async (product_id) => {
     };
     return await fetchData(`${apiUrl}favorites`, options);
 };
+const deleteFavorite = async (product_id) => {
+    const token = window.localStorage.getItem("token");
+    const favoriteObject = {
+        product_id: product_id
+    };
+    const options = {
+        method: "DELETE",
+        headers: {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(favoriteObject),
+    };
+    return await fetchData(`${apiUrl}favorites/${product_id}`, options);
+};
+const checkIfFaved = async (product_id, user_id) => {
+    // check if already faved
+    const allFaves = await getAllUserFavorites(user_id);
+    const isFaved = allFaves.filter((product) => product.product_id == product_id);
+    // return true if faved, return false if not
+    if (isFaved.length > 0) {
+        return true;
+    }
+    else {
+        return false;
+    }
+};
+const renderIfFaved = (isFaved) => {
+    const faveBtn = document.querySelector('#like-btn');
+    if (isFaved) {
+        faveBtn.classList.remove("bg-red-100", "text-red-300");
+        faveBtn.classList.add("bg-red-600", "text-white");
+    }
+    else {
+        faveBtn.classList.remove("bg-red-600", "text-white");
+        faveBtn.classList.add("bg-red-100", "text-red-300");
+    }
+};
 const renderUserFavorites = (favesList) => {
     if (favesList.length > 0) {
         const favoritesContainer = document.querySelector("#user-favorites-container");
@@ -35,4 +73,4 @@ const renderUserFavorites = (favesList) => {
         }
     }
 };
-export { getAllUserFavorites, postFavorite, renderUserFavorites };
+export { getAllUserFavorites, postFavorite, deleteFavorite, checkIfFaved, renderIfFaved, renderUserFavorites };

@@ -1,8 +1,11 @@
 import {checkToken, logUserIn, registerUser} from './authentication';
 import {getAllProductComments, postComment, renderProductComments} from './comments';
 import {
+  checkIfFaved,
+  deleteFavorite,
   getAllUserFavorites,
   postFavorite,
+  renderIfFaved,
   renderUserFavorites,
 } from './favorites';
 import {
@@ -39,25 +42,25 @@ if (pathname == 'product.html' && id) {
   // liking products
   const faveBtn = document.querySelector('#like-btn')!;
 
-  const forwardLike = async () => {
-    const response = await postFavorite(id);
+  // render if product is faved
+  const isFaved = await checkIfFaved(id, userData.user_id);
+  renderIfFaved(isFaved);
 
-    if (response.error) {
-      alert(response.error.message);
+  // add eventlistener
+  faveBtn.addEventListener('click', async function () {
+    let isFaved = await checkIfFaved(id, userData.user_id);
+
+    if (isFaved) {
+      // if is favorited, delete favorite
+      await deleteFavorite(id);
     } else {
-      faveBtn.classList.add("bg-red-600", "text-white");
+      // if not favorited, add favorite
+      await postFavorite(id);
     }
-  }
-  faveBtn.addEventListener('click', forwardLike);
 
-  const allLikes = await getAllUserFavorites(userData.user_id);
-  const isLiked = allLikes.filter((product) => product.product_id == id);
-
-  if (isLiked.length > 0) {
-      faveBtn.classList.add("bg-red-600", "text-white");
-      // delete ability to like
-      faveBtn.removeEventListener("click", forwardLike);
-  }
+    isFaved = await checkIfFaved(id, userData.user_id);
+    renderIfFaved(isFaved);
+  });
 
 
   // commenting
