@@ -13,11 +13,22 @@
   <link rel="stylesheet" type="text/css" href="src/style.css">
   <script src="build/nav.js" type="module"></script>
   <script src="build/main.js" type="module"></script>
+  <script src="build/back.js" type="module"></script>
 </head>
 
 <body class="w-full flex flex-col items-center">
 
   <main class="w-[92%] max-w-6xl mx-auto mb-32 px-2 py-6 flex flex-col gap-10">
+
+    <div>
+      <button id="back-btn" type="button"
+        class="group flex flex-row items-center gap-2 rounded-xl bg-gray-200 p-3 text-black
+               transition duration-200 ease-out
+               hover:-translate-y-1 hover:bg-gray-300 hover:shadow-lg
+               active:translate-y-0 active:scale-95 active:bg-gray-400">
+        <i class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i><span>Takaisin</span>
+      </button>
+    </div>
 
     <!-- Käyttäjän tiedot -->
     <section class="flex flex-col items-start gap-4">
