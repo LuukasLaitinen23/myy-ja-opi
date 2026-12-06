@@ -52,9 +52,10 @@ const renderFrontpageProducts = (productsList: Product[]) => {
   }
 
   for (const product of productsList) {
-    const {product_id, title, price, image, postal_code, city} = product;
+    const {product_id, title, price, image, postal_code, city, category_id} =
+      product;
     let cardHtml = `
-        <div class="flex flex-col justify-around bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] product-card group" id="product-${product_id}-card">
+        <div class="flex flex-col justify-around bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] product-card group" id="product-${product_id}-card" data-product-category="${category_id}">
           <button id="product-${product_id}-heart"
           class="absolute hidden
           rounded-full
