@@ -58,7 +58,8 @@ const renderFrontpageProducts = (productsList) => {
           active:text-red-600">
           <i class="fa-solid fa-heart"></i>
           </button>
-          <a class="text-xl font-bold text-black" href="product.html?=${product_id}"><img src="${imgUrl}${image}" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
+          <a class="text-xl font-bold text-black" href="product.html?=${product_id}">
+          <img src="${imgUrl}${image}" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
           ${title}</a>
           <div>
             <p class="text-sm text-gray-600">${city}</p>
@@ -140,7 +141,7 @@ const renderUsersProducts = (products, user_id) => {
             const { product_id, image, title, price } = product;
             const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white text-black shadow-md shadow-black-950 rounded-3xl p-3 gap-3 w-[200px]">
             <a id="card-${product_id}-title" class="font-bold text-lg text-black" href="product.html?=${product_id}">
-            <img id="card-${product_id}-img" src="${imgUrl}${image}" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
+            <img id="card-${product_id}-img" src="${imgUrl}${image}"  alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
             ${title}
             </a>
             <p class="text-lg text-blue-600">${price}€</p>

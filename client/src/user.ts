@@ -32,7 +32,6 @@ const renderUserProfile = (userData: User) => {
 };
 
 const renderProductSeller = async (userData: User) => {
-  console.log('renderProductSeller:', userData);
 
   // variables
   const {user_id, username, avatar} = userData;

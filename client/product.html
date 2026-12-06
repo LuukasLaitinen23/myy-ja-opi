@@ -35,7 +35,7 @@
     <div class="flex flex-col gap-8 lg:flex-row lg:items-start">
       <!-- kuva -->
       <div class="w-full max-w-md self-center lg:self-start lg:w-[45%] lg:max-w-none lg:sticky lg:top-24">
-        <img src="images/placeholder.jpg" id="product-img" alt="Tuotteen kuva"
+        <img src="images/placeholder.jpg" id="product-img" alt="Tuotteen kuva" fetchpriority="high"
           class="w-full h-auto aspect-square object-contain" />
       </div>
 
@@ -54,7 +54,7 @@
 
         <section class="flex flex-row flex-wrap gap-2">
           <!-- näkyy vain käyttäjälle itselle -->
-          <button id="user-edit-btn" type="button"
+          <button id="user-edit-btn" type="button" aria-label="Muokkaa"
             class="flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700">
             <i class="fa-solid fa-pen-to-square"></i><span class="hidden md:block">Muokkaa</span>
           </button>
@@ -65,12 +65,12 @@
             <i class="fa-solid fa-cart-shopping"></i><span class="hidden md:block">Lisää ostoskoriin</span>
           </button>-->
 
-          <button id="like-btn" type="button"
+          <button id="like-btn" type="button" aria-label="Tykkää"
             class="flex flex-row items-center gap-2 rounded-xl bg-red-100 p-3 text-red-400 active:text-red-600">
             <i class="fa-solid fa-heart"></i><span class="hidden md:block">Tykkää</span>
           </button>
 
-          <button id="product-map-btn" type="button"
+          <button id="product-map-btn" type="button" aria-label="Kartta"
             class="flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700">
             <i class="fa-solid fa-location-dot"></i><span class="hidden md:block">Kartta</span>
           </button>
