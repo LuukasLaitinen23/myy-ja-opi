@@ -7,6 +7,21 @@ const getAllProducts = async () => {
 const getProductById = async (product_id) => {
     return await fetchData(`${apiUrl}products/${product_id}`);
 };
+const uploadProduct = async (form) => {
+    const token = window.localStorage.getItem('token');
+    if (!token) {
+        console.log('Not logged in');
+        return;
+    }
+    const options = {
+        method: 'POST',
+        headers: {
+            Authorization: 'Bearer ' + token,
+        },
+        body: form,
+    };
+    return await fetchData(`${apiUrl}products`, options);
+};
 // render on pages
 const renderFrontpageProducts = (productsList) => {
     const target = document.querySelector('#product-row');
@@ -117,4 +132,4 @@ const renderUsersProducts = (products, user_id) => {
         }
     }
 };
-export { getAllProducts, getProductById, renderFrontpageProducts, renderUsersProducts, renderProductPage, };
+export { getAllProducts, getProductById, uploadProduct, renderFrontpageProducts, renderUsersProducts, renderProductPage, };

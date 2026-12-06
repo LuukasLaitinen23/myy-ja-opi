@@ -1,14 +1,17 @@
 import {checkToken, logUserIn, registerUser} from './authentication';
 import {getAllProductComments, postComment, renderProductComments} from './comments';
 import {
+  checkIfFaved,
+  deleteFavorite,
   getAllUserFavorites,
   postFavorite,
+  renderIfFaved,
   renderUserFavorites,
 } from './favorites';
 import {
   getAllProducts,
   getProductById,
-  renderFrontpageProducts,
+  uploadProduct, renderFrontpageProducts,
   renderProductPage,
   renderUsersProducts,
 } from './product';
@@ -37,11 +40,28 @@ if (pathname == 'product.html' && id) {
   renderProductComments(await getAllProductComments(id));
 
   // liking products
-  const faveBtn = document.querySelector('#like-btn');
-  faveBtn?.addEventListener('click', async function () {
-    const response = await postFavorite(id);
-    console.log(response);
+  const faveBtn = document.querySelector('#like-btn')!;
+
+  // render if product is faved
+  const isFaved = await checkIfFaved(id, userData.user_id);
+  renderIfFaved(isFaved);
+
+  // add eventlistener
+  faveBtn.addEventListener('click', async function () {
+    let isFaved = await checkIfFaved(id, userData.user_id);
+
+    if (isFaved) {
+      // if is favorited, delete favorite
+      await deleteFavorite(id);
+    } else {
+      // if not favorited, add favorite
+      await postFavorite(id);
+    }
+
+    isFaved = await checkIfFaved(id, userData.user_id);
+    renderIfFaved(isFaved);
   });
+
 
   // commenting
   const commentForm: HTMLFormElement = document.querySelector('#product-comment-form')!;
@@ -63,16 +83,33 @@ if (pathname == 'user.html' && id) {
   calculateUserReviewAverages();
 }
 
-if (pathname == 'login.html') {
-  const form: HTMLFormElement = document.querySelector('#login-form')!;
-  form.addEventListener('submit', async function (evt) {
-    evt.preventDefault();
-    const user = await logUserIn();
-    if (user) {
-      localStorage.setItem('token', user.token);
-      window.location.replace('index.html');
-    }
-  });
+if (pathname == "login.html") {
+
+    const form: HTMLFormElement = document.querySelector("#login-form")!;
+    form.addEventListener("submit", async function (evt) {
+        evt.preventDefault();
+        const user = await logUserIn();
+        if (user) {
+            localStorage.setItem("token", user.token);
+            window.location.replace("index.html");
+        }
+    })
+}
+
+if (pathname == "upload.html") {
+
+    const form: HTMLFormElement = document.querySelector("#product-form")!;
+
+    form.addEventListener("submit", async function (evt) {
+        evt.preventDefault();
+        const formData = new FormData(form);
+        const product = await uploadProduct(formData);
+
+        if (product) {
+            window.location.replace(`product.html?=${product.result.product_id}`);
+        }
+    })
+
 }
 
 loadNav(userData);

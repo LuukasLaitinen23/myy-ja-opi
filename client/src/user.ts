@@ -1,10 +1,20 @@
-import {fetchData} from './functions';
-import {User} from './types/user_types';
-import {apiUrl, imgUrl} from './variables';
+import { fetchData } from "./functions";
+import { User, UserForm, NewUser } from "./types/user_types";
+import { apiUrl, imgUrl } from "./variables";
 
 const getUserById = async (id: number): Promise<User> => {
-  return await fetchData(`${apiUrl}users/${id}`);
-};
+    return await fetchData(`${apiUrl}users/${id}`);
+}
+
+const registerUser = async(userForm: UserForm): Promise<NewUser | void> => {
+
+    const options: RequestInit = {
+        method: "POST",
+        body: userForm
+    }
+
+    return await fetchData(`${apiUrl}users`, options)
+}
 
 const renderUserProfile = (userData: User) => {
   // variables
@@ -26,7 +36,7 @@ const renderProductSeller = (userData: User) => {
   // variables
   const {user_id, username, avatar} = userData;
   // user card
-  document.querySelector('#product-seller-name')!.textContent = `@${username}`;
+  document.querySelector('#product-seller-name')!.textContent = `${username}`;
   document.querySelector('#product-seller-name')!.href =
     `user.html?=${user_id}`;
   const sellerAvatar = document.querySelector('#product-seller-avatar')!;
@@ -38,4 +48,4 @@ const renderProductSeller = (userData: User) => {
   }
 };
 
-export {getUserById, renderProductSeller, renderUserProfile};
+export {getUserById, registerUser, renderProductSeller, renderUserProfile }

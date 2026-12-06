@@ -17,20 +17,6 @@
 
 <body class="w-full flex flex-col items-center">
 
-  <header class="
-    flex flex-wrap justify-between items-center gap-8
-    sticky top-0 z-10
-    w-full
-    p-3
-    text-white bg-blue-600 shadow-lg shadow-black-950/25
-    ">
-
-    <a class="flex items-center" id="website-title" href="index.html">
-      <img src="images/myy-ja-opi-logo.png" alt="Myy ja Opi" class="h-10 w-auto md:h-12">
-    </a>
-
-  </header>
-
   <main>
     <form id="register-form" novalidate class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8"
       name="register-form">
@@ -43,11 +29,11 @@
       <!-- Käyttäjänimi -->
       <div class="flex flex-col gap-3 w-full">
         <label for="username" class="text-xl font-bold">Käyttäjänimi*</label>
-        <input type="text" id="username" name="username" placeholder="Keksi käyttäjänimi..." required minlength="2"
+        <input type="text" id="username" name="username" placeholder="Keksi käyttäjänimi..." required minlength="3"
           maxlength="30" aria-describedby="username-error"
           class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
         <ul id="username-rules" class="text-sm flex flex-col gap-1">
-          <li data-rule="length" style="color:#6b7280">* Vähintään 2 merkkiä (<span id="username-count">0</span> / 2)
+          <li data-rule="length" style="color:#6b7280">* Vähintään 3 merkkiä (<span id="username-count">0</span> / 3)
           </li>
         </ul>
         <p id="username-error" class="text-sm text-red-600" hidden></p>
@@ -100,6 +86,24 @@
         <p id="last-name-error" class="text-sm text-red-600" hidden></p>
       </div>
 
+      <!-- Kuva -->
+      <div class="flex flex-col gap-3 w-full">
+        <span class="text-xl font-bold">Kuva*</span>
+        <img src="images/placeholder.jpg" id="avatar-big-img"
+          class="w-full aspect-[4/3] object-cover rounded-2xl bg-gray-100" alt="Käyttäjän kuva" />
+
+        <div class="flex flex-wrap items-center gap-4">
+          <label for="avatar"
+            class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-lg font-semibold text-white hover:bg-blue-700 active:bg-blue-800">
+            <i class="fa-solid fa-image"></i>
+            Valitse kuva
+          </label>
+          <span id="image-name" class="text-gray-500">Ei valittua kuvaa</span>
+        </div>
+
+        <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" required class="sr-only" />
+      </div>
+
       <input type="submit" value="Rekisteröidy"
         class="w-full bg-blue-600 p-4 rounded-2xl text-white text-lg font-semibold cursor-pointer">
     </form>
@@ -107,5 +111,16 @@
 
   <script src="build/register.js" type="module"></script>
 </body>
+<script>
+  // Kuvan esikatselu
+  document.getElementById('avatar').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      document.getElementById('avatar-big-img').src =
+        URL.createObjectURL(file);
+      document.getElementById('image-name').textContent = file.name;
+    }
+  });
+</script>
 
 </html>
