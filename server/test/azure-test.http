@@ -120,14 +120,14 @@ content-type: application/json
 }
 
 ### Muokkaa tuotetta - päivitä kuvaus ja lisää kuva
-PUT {{baseUrl}}/products/12
+PUT {{baseUrl}}/products/1
 Authorization: Bearer {{login.response.body.token}}
 Content-Type: multipart/form-data; boundary=----Boundary
 
 ------Boundary
 Content-Disposition: form-data; name="title"
 
-Tekniikan Matematiikka kirja
+Philips Airfryer
 ------Boundary
 Content-Disposition: form-data; name="category_id"
 
@@ -135,15 +135,15 @@ Content-Disposition: form-data; name="category_id"
 ------Boundary
 Content-Disposition: form-data; name="condition"
 
-2
+3
 ------Boundary
 Content-Disposition: form-data; name="description"
 
-Hyväkuntoinen tekniikan matematiikka kirja. Kaikki matematiikka jota insinöörin AMK opinnoissa tarvitaan.
+Käytetty Philips Airfryer myydään. Mukana tulee myös pakkauksessa tulleet lisävarusteet.
 ------Boundary
 Content-Disposition: form-data; name="price"
 
-15.00
+44.00
 ------Boundary
 Content-Disposition: form-data; name="quantity"
 
@@ -151,24 +151,24 @@ Content-Disposition: form-data; name="quantity"
 ------Boundary
 Content-Disposition: form-data; name="street_address"
 
-Karaportti 2
+Väinämöisenkatu 29
 ------Boundary
 Content-Disposition: form-data; name="city"
 
-Espoo
+Helsinki
 ------Boundary
 Content-Disposition: form-data; name="postal_code"
 
-02610
+00100
 ------Boundary
-Content-Disposition: form-data; name="image"; filename="insinoorin_matematiikka.webp"
+Content-Disposition: form-data; name="image"; filename="philips_airfryer.webp"
 Content-Type: image/jpeg
 
-< ../media/insinoorin_matematiikka.webp
+< ../media/philips_airfryer.webp
 ------Boundary--
 
 ### Poista tuote ID:llä (vaatii oman käyttäjän tai adminin tokenin)
-DELETE {{baseUrl}}/products/3
+DELETE {{baseUrl}}/products/21
 Authorization: Bearer {{login.response.body.token}}
 
 ### Lisää UUSI TUOTE kuvalla (vaatii tokenin)
