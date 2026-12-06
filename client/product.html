@@ -14,118 +14,122 @@
   <script src="build/nav.js" type="module"></script>
   <script src="build/main.js" type="module"></script>
   <script src="build/map.js" type="module"></script>
-<script src="build/back.js" type="module"></script>
+  <script src="build/back.js" type="module"></script>
 </head>
 
 <body class="w-full flex flex-col items-center">
 
-  <div class="w-[92%] max-w-6xl mx-auto px-2 pt-8 pb-2">
-    <button id="back-btn" type="button"
-      class="group flex flex-row items-center gap-2 rounded-xl bg-gray-200 p-3 text-black
-             transition duration-200 ease-out
-             hover:-translate-y-1 hover:bg-gray-300 hover:shadow-lg
-             active:translate-y-0 active:scale-95 active:bg-gray-400">
-      <i class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i><span>Takaisin</span>
-    </button>
-  </div>
+  <main class="w-[92%] max-w-6xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8">
 
-  <main class="w-[92%] max-w-6xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8 lg:flex-row lg:items-start">
-    <!-- kuva -->
-    <div class="w-full max-w-md self-center lg:self-start lg:w-[45%] lg:max-w-none lg:sticky lg:top-24">
-      <img src="images/placeholder.jpg" id="product-img" alt="Tuotteen kuva"
-        class="w-full h-auto aspect-square object-contain" />
+    <!-- takaisin-nappi -->
+    <div>
+      <button id="back-btn" type="button"
+        class="group flex flex-row items-center gap-2 rounded-xl bg-gray-200 p-3 text-black
+               transition duration-200 ease-out
+               hover:-translate-y-1 hover:bg-gray-300 hover:shadow-lg
+               active:translate-y-0 active:scale-95 active:bg-gray-400">
+        <i class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i><span>Takaisin</span>
+      </button>
     </div>
 
-    <!-- tiedot -->
-    <div class="flex flex-col gap-8 w-full lg:flex-1">
-      <div class="flex flex-col gap-3">
-        <h1 id="product-title" class="text-3xl font-bold"></h1>
-        <div class="flex flex-col gap-1">
-          <!-- teksti muutetaan "myyty" jos on saatu myydyksi -->
-          <p id="product-sold-status" class="text-base">Myydään</p>
-          <p class="text-3xl font-bold text-green-700">
-            <span id="product-price">0</span>€
-          </p>
-        </div>
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-start">
+      <!-- kuva -->
+      <div class="w-full max-w-md self-center lg:self-start lg:w-[45%] lg:max-w-none lg:sticky lg:top-24">
+        <img src="images/placeholder.jpg" id="product-img" alt="Tuotteen kuva"
+          class="w-full h-auto aspect-square object-contain" />
       </div>
 
-      <section class="flex flex-row flex-wrap gap-2">
-        <!-- näkyy vain käyttäjälle itselle -->
-        <button id="user-edit-btn" type="button"
-          class="flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700">
-          <i class="fa-solid fa-pen-to-square"></i><span class="hidden md:block">Muokkaa</span>
-        </button>
-
-        <!--
-        <button id="purchase-btn" type="button"
-          class="flex flex-row items-center gap-2 bg-blue-600 text-white rounded-xl p-3 active:bg-blue-700">
-          <i class="fa-solid fa-cart-shopping"></i><span class="hidden md:block">Lisää ostoskoriin</span>
-        </button>-->
-
-        <button id="like-btn" type="button"
-          class="flex flex-row items-center gap-2 rounded-xl bg-red-100 p-3 text-red-300 active:text-red-600">
-          <i class="fa-solid fa-heart"></i><span class="text-black hidden md:block">Tykkää</span>
-        </button>
-
-        <button id="product-map-btn" type="button"
-          class="flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700">
-          <i class="fa-solid fa-location-dot"></i><span class="hidden md:block">Kartta</span>
-        </button>
-      </section>
-
-      <section class="flex flex-col gap-2">
-        <h2 class="text-2xl font-bold">Kuvaus</h2>
-        <p id="product-description"></p>
-      </section>
-
-      <section class="flex flex-col gap-2">
-        <h2 class="text-2xl font-bold">Lisätietoa</h2>
-        <div class="flex flex-col gap-1">
-          <p><b>Kunto: </b><span id="product-condition">Kunto</span></p>
-          <p>
-            <b>Kategoria: </b><a id="product-category" href="#">Kategoria</a>
-          </p>
-          <p>
-            <b>Sijainti: </b><span id="product-street-address">Osoite</span>
-            <span id="product-postal-code">00000</span>
-            <span id="product-city">Espoo</span>
-          </p>
-          <p>
-            <b>Lisätty: </b><span id="product-creation-date">1.1.2026</span>
-          </p>
-        </div>
-      </section>
-
-      <section class="flex flex-col gap-2">
-        <h2 class="text-2xl font-bold">Tietoa myyjästä</h2>
-        <div id="product-seller-info" class="flex flex-row items-center gap-3 bg-gray-200 p-3 rounded-full w-fit">
-          <img src="images/user-svgrepo-com.svg" id="product-seller-avatar" alt="Myyjän kuva"
-            class="bg-white size-12 rounded-full" />
-          <div>
-            <p>
-              <a class="font-bold" id="product-seller-name" href="#">Myyjänkäyttis</a>
+      <!-- tiedot -->
+      <div class="flex flex-col gap-8 w-full lg:flex-1">
+        <div class="flex flex-col gap-3">
+          <h1 id="product-title" class="text-3xl font-bold"></h1>
+          <div class="flex flex-col gap-1">
+            <!-- teksti muutetaan "myyty" jos on saatu myydyksi -->
+            <p id="product-sold-status" class="text-base">Myydään</p>
+            <p class="text-3xl font-bold text-green-700">
+              <span id="product-price">0</span>€
             </p>
-            <p><span id="product-seller-rating">0</span> tähteä</p>
           </div>
-          <button id="rate-seller-btn" type="button"
-            class="flex flex-row items-center gap-2 bg-blue-600 text-white rounded-full p-3 hover:bg-blue-500 active:bg-blue-700">
-            <i class="fa-solid fa-ranking-star"></i> Arvostele
+        </div>
+
+        <section class="flex flex-row flex-wrap gap-2">
+          <!-- näkyy vain käyttäjälle itselle -->
+          <button id="user-edit-btn" type="button"
+            class="flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700">
+            <i class="fa-solid fa-pen-to-square"></i><span class="hidden md:block">Muokkaa</span>
           </button>
-        </div>
-      </section>
 
-      <section class="flex flex-col gap-2">
-        <h2 class="text-2xl font-bold">Kommentit</h2>
-        <form id="product-comment-form" class="flex flex-col gap-2">
-          <label for="comment-content" class="text-xl font-bold">Kirjoita kommentti</label>
-          <input type="text" id="comment-content" name="content" placeholder="Kirjoita...">
-          <input type="submit" id="comment-send" value="Lisää kommentti">
-        </form>
-        <div id="product-comment-section" class="flex flex-col gap-2">
+          <!--
+          <button id="purchase-btn" type="button"
+            class="flex flex-row items-center gap-2 bg-blue-600 text-white rounded-xl p-3 active:bg-blue-700">
+            <i class="fa-solid fa-cart-shopping"></i><span class="hidden md:block">Lisää ostoskoriin</span>
+          </button>-->
 
-        </div>
-      </section>
+          <button id="like-btn" type="button"
+            class="flex flex-row items-center gap-2 rounded-xl bg-red-100 p-3 text-red-300 active:text-red-600">
+            <i class="fa-solid fa-heart"></i><span class="text-black hidden md:block">Tykkää</span>
+          </button>
 
+          <button id="product-map-btn" type="button"
+            class="flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700">
+            <i class="fa-solid fa-location-dot"></i><span class="hidden md:block">Kartta</span>
+          </button>
+        </section>
+
+        <section class="flex flex-col gap-2">
+          <h2 class="text-2xl font-bold">Kuvaus</h2>
+          <p id="product-description"></p>
+        </section>
+
+        <section class="flex flex-col gap-2">
+          <h2 class="text-2xl font-bold">Lisätietoa</h2>
+          <div class="flex flex-col gap-1">
+            <p><b>Kunto: </b><span id="product-condition">Kunto</span></p>
+            <p>
+              <b>Kategoria: </b><a id="product-category" href="#">Kategoria</a>
+            </p>
+            <p>
+              <b>Sijainti: </b><span id="product-street-address">Osoite</span>
+              <span id="product-postal-code">00000</span>
+              <span id="product-city">Espoo</span>
+            </p>
+            <p>
+              <b>Lisätty: </b><span id="product-creation-date">1.1.2026</span>
+            </p>
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-2">
+          <h2 class="text-2xl font-bold">Tietoa myyjästä</h2>
+          <div id="product-seller-info" class="flex flex-row items-center gap-3 bg-gray-200 p-3 rounded-full w-fit">
+            <img src="images/user-svgrepo-com.svg" id="product-seller-avatar" alt="Myyjän kuva"
+              class="bg-white size-12 rounded-full" />
+            <div>
+              <p>
+                <a class="font-bold" id="product-seller-name" href="#">Myyjänkäyttis</a>
+              </p>
+              <p><span id="product-seller-rating">0</span> tähteä</p>
+            </div>
+            <button id="rate-seller-btn" type="button"
+              class="flex flex-row items-center gap-2 bg-blue-600 text-white rounded-full p-3 hover:bg-blue-500 active:bg-blue-700">
+              <i class="fa-solid fa-ranking-star"></i> Arvostele
+            </button>
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-2">
+          <h2 class="text-2xl font-bold">Kommentit</h2>
+          <form id="product-comment-form" class="flex flex-col gap-2">
+            <label for="comment-content" class="text-xl font-bold">Kirjoita kommentti</label>
+            <input type="text" id="comment-content" name="content" placeholder="Kirjoita...">
+            <input type="submit" id="comment-send" value="Lisää kommentti">
+          </form>
+          <div id="product-comment-section" class="flex flex-col gap-2">
+
+          </div>
+        </section>
+
+      </div>
     </div>
   </main>
 
