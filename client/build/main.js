@@ -54,13 +54,31 @@ if (pathname == 'user.html' && id) {
     calculateUserReviewAverages();
 }
 if (pathname == 'login.html') {
+    // elements
     const form = document.querySelector('#login-form');
+    const submitButton = form.querySelector('input[type="submit"], button[type="submit"]');
+    const statusElement = document.querySelector('#status');
+    // event listener
     form.addEventListener('submit', async function (evt) {
         evt.preventDefault();
-        const user = await logUserIn();
-        if (user) {
-            localStorage.setItem('token', user.token);
-            window.location.replace('index.html');
+        if (submitButton)
+            submitButton.disabled = true;
+        statusElement.className =
+            'rounded-xl p-4 text-center text-lg font-medium bg-blue-50 text-blue-700';
+        statusElement.textContent = 'Kirjaudutaan sisään...';
+        try {
+            const user = await logUserIn();
+            if (user) {
+                localStorage.setItem('token', user.token);
+                window.location.replace('index.html');
+            }
+        }
+        catch (error) {
+            statusElement.className =
+                'rounded-xl p-4 text-center text-lg font-medium bg-red-100 text-red-800';
+            statusElement.textContent = 'Väärä käyttäjänimi tai salasana.';
+            if (submitButton)
+                submitButton.disabled = false;
         }
     });
 }

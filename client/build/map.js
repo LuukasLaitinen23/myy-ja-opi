@@ -1,22 +1,20 @@
-const mapBtn = document.getElementById("product-map-btn");
-const mapPopup = document.getElementById("map-popup");
-const mapCloseBtn = document.getElementById("map-close-btn");
-const mapContainer = document.getElementById("map-container");
-
-// Lukee osoitteen sivulta, jonne tuotteen tiedot on jo kirjoitettu
+"use strict";
+const mapBtn = document.querySelector('#product-map-btn');
+const popup = document.querySelector('#map-popup');
+const closeBtn = document.querySelector('#map-close-btn');
+const container = document.querySelector('#map-container');
+// Lukee osoitteen sivulta, jonne product.ts on sen jo kirjoittanut
 const getAddress = () => {
-  const street =
-    document.getElementById("product-street-address")?.textContent.trim() ?? "";
-  const postalCode =
-    document.getElementById("product-postal-code")?.textContent.trim() ?? "";
-  const city =
-    document.getElementById("product-city")?.textContent.trim() ?? "";
-  return `${street}, ${postalCode} ${city}, Finland`;
+    const street = document.querySelector('#product-street-address')?.textContent?.trim() ?? '';
+    const postalCode = document.querySelector('#product-postal-code')?.textContent?.trim() ?? '';
+    const city = document.querySelector('#product-city')?.textContent?.trim() ?? '';
+    return `${street}, ${postalCode} ${city}, Finland`;
 };
-
 const openMap = () => {
-  const address = encodeURIComponent(getAddress());
-  mapContainer.innerHTML = `
+    if (!popup || !container)
+        return;
+    const address = encodeURIComponent(getAddress());
+    container.innerHTML = `
     <iframe
       title="Tuotteen sijainti kartalla"
       class="w-full h-full border-0"
@@ -24,28 +22,25 @@ const openMap = () => {
       referrerpolicy="no-referrer-when-downgrade"
       src="https://www.google.com/maps?q=${address}&z=15&output=embed">
     </iframe>`;
-  mapPopup.classList.remove("hidden");
-  mapPopup.classList.add("flex");
+    popup.classList.remove('hidden');
+    popup.classList.add('flex');
 };
-
 const closeMap = () => {
-  mapPopup.classList.add("hidden");
-  mapPopup.classList.remove("flex");
-  mapContainer.innerHTML = "";
+    if (!popup || !container)
+        return;
+    popup.classList.add('hidden');
+    popup.classList.remove('flex');
+    container.innerHTML = '';
 };
-
-// varmistetaan, että elementit löytyvät (muilla sivuilla ei kaadu)
-if (mapBtn && mapPopup && mapCloseBtn && mapContainer) {
-  mapBtn.addEventListener("click", openMap);
-  mapCloseBtn.addEventListener("click", closeMap);
-
-  // sulkeutuu, kun klikataan tummaa taustaa
-  mapPopup.addEventListener("click", (e) => {
-    if (e.target === mapPopup) closeMap();
-  });
-
-  // sulkeutuu Esc-näppäimellä
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeMap();
-  });
-}
+mapBtn?.addEventListener('click', openMap);
+closeBtn?.addEventListener('click', closeMap);
+// sulje myös taustaa klikkaamalla
+popup?.addEventListener('click', (event) => {
+    if (event.target === popup)
+        closeMap();
+});
+// sulje Esc-näppäimellä
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape')
+        closeMap();
+});
