@@ -4,12 +4,27 @@ import { apiUrl, imgUrl } from "./variables";
 const getUserById = async (id) => {
     return await fetchData(`${apiUrl}users/${id}`);
 };
-const registerUser = async (userForm) => {
+const registerUser = async (form) => {
     const options = {
         method: "POST",
-        body: userForm
+        body: form
     };
     return await fetchData(`${apiUrl}users`, options);
+};
+const updateUser = async (form) => {
+    const token = window.localStorage.getItem('token');
+    if (!token) {
+        throw new Error('Sinulla ei ole oikeuksia muokata käyttäjäprofiilia.');
+    }
+    const id = form.user_id;
+    const options = {
+        method: "PUT",
+        headers: {
+            Authorization: 'Bearer ' + token,
+        },
+        body: form
+    };
+    return await fetchData(`${apiUrl}users/${id}`, options);
 };
 const renderUserProfile = (userData) => {
     // variables
@@ -40,4 +55,4 @@ const renderProductSeller = async (userData) => {
     const rating = calculateAverage(await getUserReceivedReviews(user_id));
     document.querySelector('#product-seller-rating').textContent = `${rating}`;
 };
-export { getUserById, registerUser, renderProductSeller, renderUserProfile };
+export { getUserById, registerUser, updateUser, renderProductSeller, renderUserProfile };

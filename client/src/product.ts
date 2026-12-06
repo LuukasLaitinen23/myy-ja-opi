@@ -39,6 +39,26 @@ const uploadProduct = async (form: FormData): Promise<CreatedProduct> => {
   return data;
 };
 
+const updateProduct = async(form: FormData): Promise<Product | void> => {
+  const token = window.localStorage.getItem('token');
+
+  if (!token) {
+    throw new Error('Sinulla ei ole oikeuksia muokata tuotetta.');
+  }
+
+  const id = form.product_id;
+
+  const options: RequestInit = {
+    method: "PUT",
+    headers: {
+      Authorization: 'Bearer ' + token,
+    },
+    body: form
+  }
+
+  return await fetchData(`${apiUrl}products/${id}`, options)
+}
+
 // render on pages
 
 const renderFrontpageProducts = (productsList: Product[]) => {
@@ -180,9 +200,9 @@ const renderUsersProducts = (products: Product[], user_id: number) => {
     );
     for (const product of usersProducts) {
       const {product_id, image, title, price} = product;
-      const cardHtml = `<div id="card-${product_id}" class="flex flex-col bg-white text-black shadow-md shadow-black-950 rounded-3xl p-3 gap-3 w-[200px]">
+      const cardHtml = `<div id="card-${product_id}" class="flex flex-col justify-between basis-[200px] shrink-[0] grow-[0] bg-white text-black shadow-md shadow-black-950 rounded-3xl p-3 gap-3">
             <a id="card-${product_id}-title" class="font-bold text-lg text-black" href="product.html?=${product_id}">
-            <img id="card-${product_id}-img" src="${imgUrl}${image}"  alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
+            <img id="card-${product_id}-img" src="${imgUrl}${image}" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
             ${title}
             </a>
             <p class="text-lg text-blue-600">${price}€</p>
@@ -196,6 +216,7 @@ export {
   getAllProducts,
   getProductById,
   uploadProduct,
+  updateProduct,
   renderFrontpageProducts,
   renderUsersProducts,
   renderProductPage,
