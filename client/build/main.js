@@ -65,6 +65,20 @@ if (pathname == 'product.html' && id) {
             location.reload();
         }
     });
+    //editing proudct
+    const editBtn = document.querySelector("#product-edit-btn");
+    if (userData.user_id !== productData.user_id) {
+        editBtn.classList.add("hidden");
+    }
+    editBtn.addEventListener("click", function (evt) {
+        if (userData.user_id == productData.user_id) {
+            // TODO: implement edit product page
+            //window.location.replace(`edit_product.html?=${id}`);
+        }
+        else {
+            console.log("et voi muokata tätä tuotetta");
+        }
+    });
 }
 if (pathname == 'user.html' && id) {
     renderUserProfile(await getUserById(id));

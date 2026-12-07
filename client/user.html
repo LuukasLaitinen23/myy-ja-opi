@@ -23,12 +23,12 @@
   <main class="w-[92%] max-w-6xl mx-auto mb-32 px-2 py-6 flex flex-col gap-10">
 
     <div>
-      <button id="back-btn" type="button"
-        class="group flex flex-row items-center gap-2 rounded-xl bg-gray-200 p-3 text-black
+      <button id="back-btn" type="button" class="group flex flex-row items-center gap-2 rounded-xl bg-gray-200 p-3 text-black
                transition duration-200 ease-out
                hover:-translate-y-1 hover:bg-gray-300 hover:shadow-lg
                active:translate-y-0 active:scale-95 active:bg-gray-400">
-        <i class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i><span>Takaisin</span>
+        <i
+          class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i><span>Takaisin</span>
       </button>
     </div>
 
@@ -44,15 +44,14 @@
           <p><i class="fa-solid fa-star text-yellow-400"></i> <span id="user-rating">0.0</span> tähteä</p>
         </div>
       </div>
-
+      <!-- painikkeet näkyvät vain käyttäjän omalla sivulla! -->
       <div class="flex flex-row flex-wrap gap-2">
         <button type="button" id="user-edit-btn"
           class="flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700">
           <i class="fa-solid fa-pen-to-square"></i>Muokkaa tietoja
         </button>
 
-        <button type="button" id="logout-btn" style="display:none"
-          class="flex flex-row items-center gap-2 rounded-xl bg-red-600 p-3 text-white
+        <button type="button" id="logout-btn" class="flex flex-row items-center gap-2 rounded-xl bg-red-600 p-3 text-white
                  transition duration-200 hover:-translate-y-0.5 hover:bg-red-500 hover:shadow-lg
                  active:translate-y-0 active:scale-95 active:bg-red-700">
           <i class="fa-solid fa-right-from-bracket"></i>Kirjaudu ulos

@@ -1,6 +1,6 @@
 import { fetchData } from "./functions";
 import { Comment, CreatedComment } from "./types/comments_types";
-import { apiUrl } from "./variables";
+import { apiUrl, imgUrl } from "./variables";
 
 const getAllProductComments = async (product_id: number): Promise<Comment[]> => {
     return await fetchData(`${apiUrl}comments/product/${product_id}`);
@@ -44,14 +44,14 @@ const renderProductComments = (comments: Comment[]) => {
         const avatar = comment.avatar || "images/user-svgrepo-com.svg";
         const created_at = new Date(comment.created_at).toLocaleDateString()
 
-        const commentHtml = `<div id="comment-${comment_id}" class="flex flex-row bg-gray-100 gap-2 p-3 rounded-3xl">
-            <img src="${avatar}" id="comment-${comment_id}-avatar" class="size-20 rounded-full bg-white" alt="Käyttäjän profiilikuva">
+        const commentHtml = `<a href="user.html?=${user_id}" id="comment-${comment_id}" class="flex flex-row bg-gray-100 gap-2 p-3 rounded-3xl">
+            <img src="${imgUrl}${avatar}" id="comment-${comment_id}-avatar" class="size-20 rounded-full bg-white" alt="Käyttäjän profiilikuva">
             <div>
-              <a id="comment-${comment_id}-username" href="user.html?=${user_id}">${username}</a>
+              <p id="comment-${comment_id}-username" class="text-blue-600 font-bold">${username}</p>
               <span id="comment-${comment_id}-timestamp" class="text-gray-500">${created_at}</span>
               <p id="comment-${comment_id}-body">${content}</p>
             </div>
-          </div>`
+          </a>`
         commentSection.innerHTML += commentHtml;
     }
 }
