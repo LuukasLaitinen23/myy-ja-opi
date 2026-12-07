@@ -20,14 +20,46 @@ const openReviewDialog = () => {
 
     const form = document.querySelector("#review-form")!;
 
-    form.addEventListener("submit", function (evt) {
+    form.addEventListener("submit", async function (evt) {
         evt.preventDefault();
+
+        try {
+            const review = new FormData(form);
+            const response = await postReview(review)
+            if (response.review_id) {
+                window.location.reload();
+            }
+        } catch (error) {
+            console.log(error.message);
+        }
     })
 
 }
 
-const postReview = async (rating: number): Promise<Review | void> => {
-    // TODO: implement sending a rating to user
+const postReview = async (form: FormData): Promise<Review | void> => {
+
+    const token = window.localStorage.getItem("token");
+
+    if (!token) {
+        console.log("Not logged in")
+        return
+    }
+
+    const review = {
+        seller_id: form.get("seller_id"),
+        rating: form.get("rating")
+    }
+
+    const options: RequestInit = {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token,
+        },
+        body: JSON.stringify(review),
+    }
+
+    return await fetchData(`${apiUrl}reviews`, options)
 }
 
 const renderUserPageReviews = (reviews: Review[]) => {

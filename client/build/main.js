@@ -64,7 +64,7 @@ if (pathname == 'product.html' && id) {
     const rateBtn = document.querySelector("#rate-seller-btn");
     // add eventlistener
     rateBtn.addEventListener('click', async function () {
-        // open modal to rate user 0-5 stars, then send rating
+        // opens review dialog which sends rating if submitted
         openReviewDialog();
     });
     // commenting

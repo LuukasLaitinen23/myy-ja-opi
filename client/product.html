@@ -196,6 +196,8 @@
       </p>
       <form id="review-form" class="flex flex-col gap-2">
         <input id="rating" name="rating" type="range" min="0" max="5" step="0.5" required>
+        <!-- hidden form field to send seller_id with review -->
+        <input type="number" id="seller_id" name="seller_id" class="hidden">
         <input type="submit" value="Arvostele"
           class="rounded-full bg-blue-600 px-6 py-3 text-white hover:bg-blue-500 active:bg-blue-700">
       </form>

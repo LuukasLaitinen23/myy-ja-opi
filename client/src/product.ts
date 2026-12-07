@@ -189,6 +189,7 @@ const renderProductPage = (productData: Product) => {
   document.querySelector('#product-seller-name')!.textContent = `@${seller}`;
   document.querySelector('#product-seller-name')!.href =
     `user.html?=${user_id}`;
+  document.querySelector('#seller_id')!.value = user_id;
 };
 
 const renderUsersProducts = (products: Product[], user_id: number) => {

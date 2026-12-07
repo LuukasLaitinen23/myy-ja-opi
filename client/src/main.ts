@@ -111,7 +111,7 @@ if (pathname == 'product.html' && id) {
 
   // add eventlistener
   rateBtn.addEventListener('click', async function () {
-    // open modal to rate user 0-5 stars, then send rating
+    // opens review dialog which sends rating if submitted
     openReviewDialog();
   });
 
