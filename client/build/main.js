@@ -1,7 +1,7 @@
 import { checkToken, logUserIn } from './authentication';
 import { getAllProductComments, postComment, renderProductComments, } from './comments';
 import { checkIfFaved, deleteFavorite, getAllUserFavorites, postFavorite, renderIfFaved, renderUserFavorites, } from './favorites';
-import { getAllProducts, getProductById, uploadProduct, renderFrontpageProducts, renderProductPage, renderUsersProducts, searchProducts, } from './product';
+import { getAllProducts, getProductById, uploadProduct, updateProduct, renderFrontpageProducts, renderProductPage, renderUsersProducts, searchProducts, } from './product';
 import { calculateUserReviewAverages, getUserReceivedReviews, renderUserPageReviews, } from './reviews';
 import { getUserById, renderProductSeller, renderUserProfile } from './user';
 import { loadNav } from './nav';
@@ -9,6 +9,7 @@ const url = new URL(window.location.href);
 const pathname = url.pathname.split('/').pop() || 'index.html';
 const id = Number(url.search.split('=')[1]);
 const userData = await checkToken();
+const user_id = userData?.user_id || null;
 // Etusivun renderöinti ja hakutoiminto
 if (pathname == 'index.html' || pathname == '') {
     renderFrontpageProducts(await getAllProducts());
@@ -32,6 +33,7 @@ if (pathname == 'index.html' || pathname == '') {
         runSearch();
     });
 }
+// PRODUCT PAGE
 if (pathname == 'product.html' && id) {
     const productData = await getProductById(id);
     renderProductPage(productData);
@@ -40,11 +42,11 @@ if (pathname == 'product.html' && id) {
     // liking products
     const faveBtn = document.querySelector('#like-btn');
     // render if product is faved
-    const isFaved = await checkIfFaved(id, userData.user_id);
+    const isFaved = await checkIfFaved(id, user_id);
     renderIfFaved(isFaved);
     // add eventlistener
     faveBtn.addEventListener('click', async function () {
-        let isFaved = await checkIfFaved(id, userData.user_id);
+        let isFaved = await checkIfFaved(id, user_id);
         if (isFaved) {
             // if is favorited, delete favorite
             await deleteFavorite(id);
@@ -53,7 +55,7 @@ if (pathname == 'product.html' && id) {
             // if not favorited, add favorite
             await postFavorite(id);
         }
-        isFaved = await checkIfFaved(id, userData.user_id);
+        isFaved = await checkIfFaved(id, user_id);
         renderIfFaved(isFaved);
     });
     // commenting
@@ -65,75 +67,21 @@ if (pathname == 'product.html' && id) {
             location.reload();
         }
     });
-    //editing proudct
+    //button to editing product
     const editBtn = document.querySelector("#product-edit-btn");
-    if (userData.user_id !== productData.user_id) {
+    if (user_id !== productData.user_id) {
         editBtn.classList.add("hidden");
     }
     editBtn.addEventListener("click", function (evt) {
-        if (userData.user_id == productData.user_id) {
-            // TODO: implement edit product page
-            //window.location.replace(`edit_product.html?=${id}`);
+        if (user_id == productData.user_id) {
+            window.location.replace(`edit_product.html?=${id}`);
         }
         else {
             console.log("et voi muokata tätä tuotetta");
         }
     });
 }
-if (pathname == 'edit_product.html' && id) {
-    const form = document.querySelector("#product-form");
-    const productData = await getProductById(id);
-    // prevent unauthorized access
-    if (userData.user_id !== productData.user_id) {
-        form.innerHTML = `<h1 class="text-2xl font-bold">Virhe</h1><p>Sinulla ei ole oikeuksia muokata tätä tuotetta.</p>`;
-    }
-    else {
-        // add the ability to edit product here
-        const statusElement = document.querySelector('#upload-status');
-        const submitButton = form.querySelector('input[type="submit"], button[type="submit"]');
-    }
-    // event listener
-    form.addEventListener('submit', async function (evt) {
-        evt.preventDefault();
-    });
-}
-if (pathname == 'user.html' && id) {
-    renderUserProfile(await getUserById(id));
-    renderUsersProducts(await getAllProducts(), id);
-    renderUserFavorites(await getAllUserFavorites(id));
-    renderUserPageReviews(await getUserReceivedReviews(id));
-    calculateUserReviewAverages();
-}
-if (pathname == 'login.html') {
-    // elements
-    const form = document.querySelector('#login-form');
-    const submitButton = form.querySelector('input[type="submit"], button[type="submit"]');
-    const statusElement = document.querySelector('#status');
-    // event listener
-    form.addEventListener('submit', async function (evt) {
-        evt.preventDefault();
-        if (submitButton)
-            submitButton.disabled = true;
-        statusElement.className =
-            'rounded-xl p-4 text-center text-lg font-medium bg-blue-50 text-blue-700';
-        statusElement.textContent = 'Kirjaudutaan sisään...';
-        try {
-            const user = await logUserIn();
-            if (user) {
-                localStorage.setItem('token', user.token);
-                window.location.replace('index.html');
-            }
-        }
-        catch (error) {
-            statusElement.className =
-                'rounded-xl p-4 text-center text-lg font-medium bg-red-100 text-red-800';
-            statusElement.textContent = 'Väärä käyttäjänimi tai salasana.';
-            if (submitButton)
-                submitButton.disabled = false;
-        }
-    });
-}
-// Tuotteen lisääminen
+// UPLOAD NEW PRODUCT
 if (pathname == 'upload.html') {
     const form = document.querySelector('#product-form');
     const statusElement = document.querySelector('#upload-status');
@@ -165,6 +113,92 @@ if (pathname == 'upload.html') {
                 error instanceof Error
                     ? error.message
                     : 'Tuotteen julkaiseminen epäonnistui. Yritä uudelleen.';
+            if (submitButton)
+                submitButton.disabled = false;
+        }
+    });
+}
+// EDIT PRODUCT
+if (pathname == 'edit_product.html' && id) {
+    const form = document.querySelector("#product-form");
+    const productData = await getProductById(id);
+    // prevent unauthorized access
+    if (user_id !== productData.user_id) {
+        form.innerHTML = `<h1 class="text-2xl font-bold">Virhe</h1><p>Sinulla ei ole oikeuksia muokata tätä tuotetta.</p>`;
+    }
+    else {
+        // add the ability to edit product here
+        const statusElement = document.querySelector('#upload-status');
+        const submitButton = form.querySelector('input[type="submit"], button[type="submit"]');
+        // event listener
+        form.addEventListener('submit', async function (evt) {
+            evt.preventDefault();
+            if (submitButton)
+                submitButton.disabled = true;
+            statusElement.className =
+                'rounded-xl p-4 text-center text-lg font-medium bg-blue-50 text-blue-700';
+            statusElement.textContent = 'Muokataan tuotetta...';
+            try {
+                const formData = new FormData(form);
+                formData.append("product_id", `${id}`);
+                const product = await updateProduct(formData);
+                statusElement.className =
+                    'rounded-xl p-4 text-center text-lg font-medium bg-green-100 text-green-800';
+                statusElement.textContent =
+                    'Tuote päivitetty! Siirrytään tuotesivulle...';
+                if (product?.result?.product_id) {
+                    setTimeout(() => {
+                        window.location.replace(`product.html?=${product.result.product_id}`);
+                    }, 2000);
+                }
+            }
+            catch (error) {
+                console.log(error);
+                statusElement.className =
+                    'rounded-xl p-4 text-center text-lg font-medium bg-red-100 text-red-800';
+                statusElement.textContent =
+                    error instanceof Error
+                        ? error.message
+                        : 'Tuotteen päivittäminen epäonnistui. Yritä uudelleen.';
+                if (submitButton)
+                    submitButton.disabled = false;
+            }
+        });
+    }
+}
+//USER
+if (pathname == 'user.html' && id) {
+    renderUserProfile(await getUserById(id));
+    renderUsersProducts(await getAllProducts(), id);
+    renderUserFavorites(await getAllUserFavorites(id));
+    renderUserPageReviews(await getUserReceivedReviews(id));
+    calculateUserReviewAverages();
+}
+// LOGIN
+if (pathname == 'login.html') {
+    // elements
+    const form = document.querySelector('#login-form');
+    const submitButton = form.querySelector('input[type="submit"], button[type="submit"]');
+    const statusElement = document.querySelector('#status');
+    // event listener
+    form.addEventListener('submit', async function (evt) {
+        evt.preventDefault();
+        if (submitButton)
+            submitButton.disabled = true;
+        statusElement.className =
+            'rounded-xl p-4 text-center text-lg font-medium bg-blue-50 text-blue-700';
+        statusElement.textContent = 'Kirjaudutaan sisään...';
+        try {
+            const user = await logUserIn();
+            if (user) {
+                localStorage.setItem('token', user.token);
+                window.location.replace('index.html');
+            }
+        }
+        catch (error) {
+            statusElement.className =
+                'rounded-xl p-4 text-center text-lg font-medium bg-red-100 text-red-800';
+            statusElement.textContent = 'Väärä käyttäjänimi tai salasana.';
             if (submitButton)
                 submitButton.disabled = false;
         }
