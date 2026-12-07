@@ -31,7 +31,8 @@
       </button>
     </div>
 
-    <form id="register-form" novalidate class="w-full flex flex-col gap-8" name="register-form">
+    <form id="register-form" novalidate class="w-full flex flex-col gap-8" name="register-form"
+      enctype="multipart/form-data" method="post">
 
       <div class="flex flex-col gap-2">
         <h1 class="text-3xl font-bold">Muokkaa käyttäjätietoja</h1>
@@ -83,14 +84,14 @@
       <div class="flex flex-col gap-3 w-full">
         <h2 class="text-xl font-bold">Henkilötiedot</h2>
 
-        <label for="first-name" class="text-gray-700">Etunimi</label>
-        <input type="text" name="first-name" id="first-name" placeholder="Anna etunimi..."
+        <label for="first_name" class="text-gray-700">Etunimi</label>
+        <input type="text" name="first_name" id="first_name" placeholder="Anna etunimi..."
           aria-describedby="first-name-error"
           class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
         <p id="first-name-error" class="text-sm text-red-600" hidden></p>
 
-        <label for="last-name" class="text-gray-700">Sukunimi</label>
-        <input type="text" name="last-name" id="last-name" placeholder="Anna sukunimi..."
+        <label for="last_name" class="text-gray-700">Sukunimi</label>
+        <input type="text" name="last_name" id="last_name" placeholder="Anna sukunimi..."
           aria-describedby="last-name-error"
           class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none">
         <p id="last-name-error" class="text-sm text-red-600" hidden></p>

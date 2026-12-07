@@ -17,6 +17,7 @@ const updateUser = async (form) => {
         throw new Error('Sinulla ei ole oikeuksia muokata käyttäjäprofiilia.');
     }
     const id = form.get("user_id");
+    form.delete("user_id");
     const options = {
         method: "PUT",
         headers: {

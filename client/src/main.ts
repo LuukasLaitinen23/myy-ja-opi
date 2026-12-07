@@ -229,20 +229,18 @@ if (pathname == 'edit_product.html' && id) {
       try {
         const formData = new FormData(form);
         formData.append("product_id", `${id}`)
-        const user = await updateUser(formData);
+        const product = await updateProduct(formData);
 
         statusElement.className =
           'rounded-xl p-4 text-center text-lg font-medium bg-green-100 text-green-800';
         statusElement.textContent =
           'Tuote päivitetty! Siirrytään tuotesivulle...';
-        console.log(user)
-        if (user?.user_id) {
+        if (product?.product_id) {
           setTimeout(() => {
-            window.location.replace(`user.html?=${user.user_id}`);
+            window.location.replace(`product.html?=${product.product_id}`);
           }, 2000);
         }
       } catch (error) {
-        console.log(error);
         statusElement.className =
           'rounded-xl p-4 text-center text-lg font-medium bg-red-100 text-red-800';
         statusElement.textContent =
@@ -278,7 +276,7 @@ if (pathname == 'user.html' && id) {
     if (user_id == id) {
       window.location.replace(`edit_user.html?=${id}`);
     } else {
-      console.log("et voi muokata tätä tuotetta")
+      console.log("et voi muokata tätä käyttäjää")
     }
   })
 
@@ -318,17 +316,17 @@ if (pathname == 'edit_user.html' && id) {
 
         try {
           const formData = new FormData(form);
-          formData.append("product_id", `${id}`)
-          const product = await updateProduct(formData);
+          formData.append("user_id", `${id}`)
+          const user = await updateUser(formData);
 
           statusElement.className =
             'rounded-xl p-4 text-center text-lg font-medium bg-green-100 text-green-800';
           statusElement.textContent =
             'Käyttäjätiedot päivitetty! Siirrytään käyttäjäsivulle...';
-          console.log(product)
-          if (product?.product_id) {
+          console.log(user)
+          if (user?.user_id) {
             setTimeout(() => {
-              window.location.replace(`product.html?=${product.product_id}`);
+              window.location.replace(`user.html?=${user.user_id}`);
             }, 2000);
           }
         } catch (error) {

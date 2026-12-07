@@ -34,6 +34,7 @@ const updateProduct = async (form) => {
         throw new Error('Sinulla ei ole oikeuksia muokata tuotetta.');
     }
     const id = form.get("product_id");
+    form.delete("product_id");
     const options = {
         method: "PUT",
         headers: {

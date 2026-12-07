@@ -47,6 +47,7 @@ const updateProduct = async(form: FormData): Promise<Product | void> => {
   }
 
   const id = form.get("product_id");
+  form.delete("product_id")
 
   const options: RequestInit = {
     method: "PUT",

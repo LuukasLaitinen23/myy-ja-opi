@@ -25,6 +25,7 @@ const updateUser = async(form: FormData): Promise<User | void> => {
   }
 
   const id = form.get("user_id");
+  form.delete("user_id");
 
   const options: RequestInit = {
     method: "PUT",
