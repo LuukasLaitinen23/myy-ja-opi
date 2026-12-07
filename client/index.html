@@ -36,12 +36,12 @@
         <h3 class="text-xl font-bold">Kategoriat</h3>
       </label>
 
-    <div class="flex flex-wrap gap-2 sm:gap-3">
+    <div class="flex flex-wrap gap-2.5 sm:gap-3">
       <button type="button" data-category-id="1"
-        class="group flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-white py-1.5 pl-1.5 pr-3 sm:py-2 sm:pl-2 sm:pr-4
+        class="group flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-white py-1.5 pl-1.5 pr-4 text-base sm:py-2 sm:pl-2
                shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md active:scale-95">
-        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600 sm:size-9
-                     transition group-hover:bg-blue-600 group-hover:text-white">
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm text-blue-600 sm:size-9 sm:text-base
+                 transition group-hover:bg-blue-600 group-hover:text-white">
           <i class="fa-solid fa-book"></i>
         </span>
         <span class="font-medium">
@@ -51,9 +51,9 @@
       </button>
 
       <button type="button" data-category-id="2"
-        class="group flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-white py-1.5 pl-1.5 pr-3 sm:py-2 sm:pl-2 sm:pr-4
+        class="group flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-white py-1.5 pl-1.5 pr-4 text-base sm:py-2 sm:pl-2
                shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-md active:scale-95">
-        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-orange-100 text-orange-500 sm:size-9
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-orange-100 text-sm text-orange-500 sm:size-9 sm:text-base
                      transition group-hover:bg-orange-500 group-hover:text-white">
           <i class="fa-solid fa-ticket"></i>
         </span>
@@ -64,9 +64,9 @@
       </button>
 
       <button type="button" data-category-id="3"
-        class="group flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-white py-1.5 pl-1.5 pr-3 sm:py-2 sm:pl-2 sm:pr-4
+        class="group flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-white py-1.5 pl-1.5 pr-4 text-base sm:py-2 sm:pl-2
                shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-pink-300 hover:shadow-md active:scale-95">
-        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-pink-100 text-pink-500 sm:size-9
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-pink-100 text-sm text-pink-500 sm:size-9 sm:text-base
                      transition group-hover:bg-pink-500 group-hover:text-white">
           <i class="fa-solid fa-award"></i>
         </span>
@@ -76,10 +76,23 @@
         </span>
       </button>
 
+      <button type="button" data-category-id="5"
+        class="group flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-white py-1.5 pl-1.5 pr-4 text-base sm:py-2 sm:pl-2
+               shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-green-300 hover:shadow-md active:scale-95">
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-green-100 text-sm text-green-600 sm:size-9 sm:text-base
+                     transition group-hover:bg-green-600 group-hover:text-white">
+          <i class="fa-solid fa-couch"></i>
+        </span>
+        <span class="font-medium">
+          <span class="sm:hidden">Koti</span>
+          <span class="hidden sm:inline">Koti &amp; soluasuminen</span>
+        </span>
+      </button>
+
       <button type="button" data-category-id="4"
-        class="group flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-white py-1.5 pl-1.5 pr-3 sm:py-2 sm:pl-2 sm:pr-4
+        class="group flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-white py-1.5 pl-1.5 pr-4 text-base sm:py-2 sm:pl-2
                shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-sky-300 hover:shadow-md active:scale-95">
-        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sky-600 sm:size-9
+        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sm text-sky-600 sm:size-9 sm:text-base
                      transition group-hover:bg-sky-600 group-hover:text-white">
           <i class="fa-solid fa-laptop"></i>
         </span>
@@ -89,18 +102,6 @@
         </span>
       </button>
 
-      <button type="button" data-category-id="5"
-        class="group flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-white py-1.5 pl-1.5 pr-3 sm:py-2 sm:pl-2 sm:pr-4
-               shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-green-300 hover:shadow-md active:scale-95">
-        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-600 sm:size-9
-                     transition group-hover:bg-green-600 group-hover:text-white">
-          <i class="fa-solid fa-couch"></i>
-        </span>
-        <span class="font-medium">
-          <span class="sm:hidden">Koti</span>
-          <span class="hidden sm:inline">Koti &amp; soluasuminen</span>
-      </span>
-      </button>
     </div>
     </form>
 
