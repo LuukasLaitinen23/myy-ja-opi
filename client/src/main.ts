@@ -212,10 +212,10 @@ if (pathname == 'edit_product.html' && id) {
           'rounded-xl p-4 text-center text-lg font-medium bg-green-100 text-green-800';
         statusElement.textContent =
           'Tuote päivitetty! Siirrytään tuotesivulle...';
-
-        if (product?.result?.product_id) {
+        console.log(product)
+        if (product?.product_id) {
           setTimeout(() => {
-            window.location.replace(`product.html?=${product.result.product_id}`);
+            window.location.replace(`product.html?=${product.product_id}`);
           }, 2000);
         }
       } catch (error) {
