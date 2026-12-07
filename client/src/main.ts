@@ -123,6 +123,29 @@ if (pathname == 'product.html' && id) {
   })
 }
 
+if (pathname == 'edit_product.html' && id) {
+  const form: HTMLFormElement = document.querySelector("#product-form")!;
+  const productData = await getProductById(id);
+
+  // prevent unauthorized access
+  if (userData.user_id !== productData.user_id) {
+    form.innerHTML = `<h1 class="text-2xl font-bold">Virhe</h1><p>Sinulla ei ole oikeuksia muokata tätä tuotetta.</p>`;
+  } else {
+    // add the ability to edit product here
+    const statusElement = document.querySelector(
+      '#upload-status'
+    ) as HTMLParagraphElement;
+    const submitButton = form.querySelector(
+      'input[type="submit"], button[type="submit"]'
+    ) as HTMLButtonElement | HTMLInputElement | null;
+  }
+  // event listener
+  form.addEventListener('submit', async function (evt) {
+    evt.preventDefault();
+  });
+
+}
+
 if (pathname == 'user.html' && id) {
   renderUserProfile(await getUserById(id));
   renderUsersProducts(await getAllProducts(), id);
