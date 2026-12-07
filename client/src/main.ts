@@ -132,8 +132,6 @@ if (pathname == 'product.html' && id) {
   //button to editing product
   const editBtn = document.querySelector("#product-edit-btn")!;
 
-  if (user_id == productData.user_id) { editBtn.classList.remove("hidden");}
-
   editBtn.addEventListener("click", function (evt) {
     if (user_id == productData.user_id) {
       window.location.replace(`edit_product.html?=${id}`);
@@ -145,8 +143,13 @@ if (pathname == 'product.html' && id) {
   // make available for logged in users
   if (token) {
     commentForm.classList.remove("hidden")
-    faveBtn.classList.remove("hidden")
-    rateBtn.classList.remove("hidden")
+    faveBtn.classList.remove("hidden");
+    rateBtn.classList.remove("hidden");
+  }
+  // which buttons are visible to user themselves
+  if (user_id == productData.user_id) {
+    editBtn.classList.remove("hidden");
+    rateBtn.classList.add("hidden");
   }
 }
 
