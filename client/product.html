@@ -23,13 +23,13 @@
   <main class="w-[92%] max-w-6xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8">
 
     <!-- takaisin-nappi -->
-    <div>
-      <button id="back-btn" type="button" class="group flex flex-row items-center gap-2 rounded-xl bg-gray-200 p-3 text-black
+    <div class="hidden md:block sticky top-24 z-20 w-fit">
+      <button id="back-btn" type="button"
+        class="group flex flex-row items-center gap-2 rounded-xl border border-white/60 bg-white/40 p-3 text-black shadow-md backdrop-blur-md
                transition duration-200 ease-out
-               hover:-translate-y-1 hover:bg-gray-300 hover:shadow-lg
-               active:translate-y-0 active:scale-95 active:bg-gray-400">
-        <i
-          class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i><span>Takaisin</span>
+               hover:-translate-y-1 hover:bg-white/60 hover:shadow-lg
+               active:translate-y-0 active:scale-95">
+        <i class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i><span>Takaisin</span>
       </button>
     </div>
 
