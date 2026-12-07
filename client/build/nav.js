@@ -13,7 +13,7 @@ const loadNav = (userData) => {
         avatarUrl = 'images/user-svgrepo-com.svg';
         username = "Kirjaudu";
     }
-    let headerHtml = `
+     let headerHtml = `
   <header class="
     flex flex-wrap justify-between items-center gap-8
     sticky top-0 z-10
@@ -28,13 +28,13 @@ const loadNav = (userData) => {
 
     <nav id="top-navi" class="relative flex flex-wrap items-center gap-2">
 
-      <button type="button" data-auth-trigger data-auth-title="Kirjaudu myydäksesi"
+      <a href="upload.html" data-auth-trigger data-auth-title="Kirjaudu myydäksesi"
         data-auth-text="Jotta voit myydä tuotteita, sinun täytyy kirjautua sisään tai rekisteröityä." class="flex flex-row items-center gap-2
         rounded-full bg-orange-400 text-white p-3
         hover:bg-orange-300
-        active:bg-orange-500"><i class="fa-solid fa-plus"></i><span class="nav-label">Lisää tuote</span></button>
+        active:bg-orange-500"><i class="fa-solid fa-plus"></i><span class="nav-label">Lisää tuote</span></a>
 
-      <button type="button" data-auth-trigger class="
+      <a href="user.html?=${yourId}" data-auth-trigger class="
         flex items-center gap-2
         rounded-full bg-transparent text-white p-2
         border border-white/20
@@ -44,7 +44,7 @@ const loadNav = (userData) => {
         <img class="rounded-full size-10 p-1 bg-white" id="nav-user-avatar" alt="User avatar"
           src="${avatarUrl}">
         <span id="nav-user-name" class="nav-label">${username}</span>
-      </button>
+      </a>
 
     </nav>
 
