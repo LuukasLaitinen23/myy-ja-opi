@@ -3,7 +3,7 @@ import { getAllProductComments, postComment, renderProductComments, } from './co
 import { checkIfFaved, deleteFavorite, getAllUserFavorites, postFavorite, renderIfFaved, renderUserFavorites, } from './favorites';
 import { getAllProducts, getProductById, uploadProduct, updateProduct, renderFrontpageProducts, renderProductPage, renderUsersProducts, searchProducts, } from './product';
 import { calculateUserReviewAverages, getUserReceivedReviews, renderUserPageReviews, } from './reviews';
-import { getUserById, renderProductSeller, renderUserProfile } from './user';
+import { getUserById, renderProductSeller, renderUserProfile, updateUser } from './user';
 import { loadNav } from './nav';
 import { userFormValidation, watchRegistrationFields } from './register';
 const url = new URL(window.location.href);
@@ -145,19 +145,19 @@ if (pathname == 'edit_product.html' && id) {
                 submitButton.disabled = true;
             statusElement.className =
                 'rounded-xl p-4 text-center text-lg font-medium bg-blue-50 text-blue-700';
-            statusElement.textContent = 'Muokataan tuotetta...';
+            statusElement.textContent = 'Päivitetään tuotetta...';
             try {
                 const formData = new FormData(form);
                 formData.append("product_id", `${id}`);
-                const product = await updateProduct(formData);
+                const user = await updateUser(formData);
                 statusElement.className =
                     'rounded-xl p-4 text-center text-lg font-medium bg-green-100 text-green-800';
                 statusElement.textContent =
                     'Tuote päivitetty! Siirrytään tuotesivulle...';
-                console.log(product);
-                if (product?.product_id) {
+                console.log(user);
+                if (user?.user_id) {
                     setTimeout(() => {
-                        window.location.replace(`product.html?=${product.product_id}`);
+                        window.location.replace(`user.html?=${user.user_id}`);
                     }, 2000);
                 }
             }
@@ -199,7 +199,7 @@ if (pathname == 'user.html' && id) {
 }
 // EDIT USER
 if (pathname == 'edit_user.html' && id) {
-    const form = document.querySelector("#edit-user-form");
+    const form = document.querySelector("#register-form");
     // prevent unauthorized access
     if (user_id !== id) {
         form.innerHTML = `<h1 class="text-2xl font-bold">Virhe</h1><p>Sinulla ei ole oikeuksia muokata tämän käyttäjän tietoja.</p>`;
@@ -207,41 +207,45 @@ if (pathname == 'edit_user.html' && id) {
     }
     else {
         form.classList.remove("hidden");
+        watchRegistrationFields();
         const statusElement = document.querySelector('#upload-status');
         const submitButton = form.querySelector('input[type="submit"], button[type="submit"]');
         // event listener
         form.addEventListener('submit', async function (evt) {
             evt.preventDefault();
-            if (submitButton)
-                submitButton.disabled = true;
-            statusElement.className =
-                'rounded-xl p-4 text-center text-lg font-medium bg-blue-50 text-blue-700';
-            statusElement.textContent = 'Muokataan tuotetta...';
-            try {
-                const formData = new FormData(form);
-                formData.append("product_id", `${id}`);
-                const product = await updateProduct(formData);
-                statusElement.className =
-                    'rounded-xl p-4 text-center text-lg font-medium bg-green-100 text-green-800';
-                statusElement.textContent =
-                    'Tuote päivitetty! Siirrytään tuotesivulle...';
-                console.log(product);
-                if (product?.product_id) {
-                    setTimeout(() => {
-                        window.location.replace(`product.html?=${product.product_id}`);
-                    }, 2000);
-                }
-            }
-            catch (error) {
-                console.log(error);
-                statusElement.className =
-                    'rounded-xl p-4 text-center text-lg font-medium bg-red-100 text-red-800';
-                statusElement.textContent =
-                    error instanceof Error
-                        ? error.message
-                        : 'Tuotteen päivittäminen epäonnistui. Yritä uudelleen.';
+            const isValid = userFormValidation();
+            if (isValid) {
                 if (submitButton)
-                    submitButton.disabled = false;
+                    submitButton.disabled = true;
+                statusElement.className =
+                    'rounded-xl p-4 text-center text-lg font-medium bg-blue-50 text-blue-700';
+                statusElement.textContent = 'Päivitetään käyttäjätietoja...';
+                try {
+                    const formData = new FormData(form);
+                    formData.append("product_id", `${id}`);
+                    const product = await updateProduct(formData);
+                    statusElement.className =
+                        'rounded-xl p-4 text-center text-lg font-medium bg-green-100 text-green-800';
+                    statusElement.textContent =
+                        'Käyttäjätiedot päivitetty! Siirrytään käyttäjäsivulle...';
+                    console.log(product);
+                    if (product?.product_id) {
+                        setTimeout(() => {
+                            window.location.replace(`product.html?=${product.product_id}`);
+                        }, 2000);
+                    }
+                }
+                catch (error) {
+                    console.log(error);
+                    statusElement.className =
+                        'rounded-xl p-4 text-center text-lg font-medium bg-red-100 text-red-800';
+                    statusElement.textContent =
+                        error instanceof Error
+                            ? error.message
+                            : 'Käyttäjätietojen päivittäminen epäonnistui. Yritä uudelleen.';
+                    if (submitButton)
+                        submitButton.disabled = false;
+                }
             }
         });
     }
