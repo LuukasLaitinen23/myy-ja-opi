@@ -38,6 +38,7 @@ const id: number = Number(url.search.split('=')[1]);
 
 const userData: User | void = await checkToken();
 const user_id = userData?.user_id || null;
+const token = window.localStorage.getItem("token");
 
 // Etusivun renderöinti ja hakutoiminto
 
@@ -87,6 +88,7 @@ if (pathname == 'product.html' && id) {
   renderIfFaved(isFaved);
 
   // add eventlistener
+
   faveBtn.addEventListener('click', async function () {
     let isFaved = await checkIfFaved(id, user_id);
 
@@ -106,6 +108,7 @@ if (pathname == 'product.html' && id) {
   const commentForm: HTMLFormElement = document.querySelector(
     '#product-comment-form'
   )!;
+
   commentForm.addEventListener('submit', async function (evt) {
     evt.preventDefault();
     const comment = await postComment();
@@ -118,7 +121,7 @@ if (pathname == 'product.html' && id) {
   //button to editing product
   const editBtn = document.querySelector("#product-edit-btn")!;
 
-  if (user_id !== productData.user_id) { editBtn.classList.add("hidden");}
+  if (user_id == productData.user_id) { editBtn.classList.remove("hidden");}
 
   editBtn.addEventListener("click", function (evt) {
     if (user_id == productData.user_id) {
@@ -127,6 +130,12 @@ if (pathname == 'product.html' && id) {
       console.log("et voi muokata tätä tuotetta")
     }
   })
+
+  // make available for logged in users
+  if (token) {
+    commentForm.classList.remove("hidden")
+    faveBtn.classList.remove("hidden")
+  }
 }
 
 // UPLOAD NEW PRODUCT
@@ -185,7 +194,9 @@ if (pathname == 'edit_product.html' && id) {
   // prevent unauthorized access
   if (user_id !== productData.user_id) {
     form.innerHTML = `<h1 class="text-2xl font-bold">Virhe</h1><p>Sinulla ei ole oikeuksia muokata tätä tuotetta.</p>`;
+    form.classList.remove("hidden");
   } else {
+    form.classList.remove("hidden");
     // add the ability to edit product here
     const statusElement = document.querySelector(
       '#upload-status'
@@ -242,6 +253,11 @@ if (pathname == 'user.html' && id) {
   renderUserFavorites(await getAllUserFavorites(id));
   renderUserPageReviews(await getUserReceivedReviews(id));
   calculateUserReviewAverages();
+
+  if (user_id == id) {
+    const buttons = document.querySelector("#user-action-btns");
+    buttons?.classList.remove("hidden");
+  }
 }
 
 // LOGIN
@@ -278,8 +294,12 @@ if (pathname == 'login.html') {
 
       if (submitButton) submitButton.disabled = false;
     }
-
   });
+
+  if (token) {
+    form.innerHTML = `<h1 class="text-2xl font-bold">Virhe</h1><p>Olet jo kirjautunut sisään!</p>`
+  }
+  form.classList.remove("hidden")
 }
 
 loadNav(userData);

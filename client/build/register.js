@@ -18,6 +18,8 @@ const GREEN = '#16a34a';
 const GREY = '#6b7280';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.(com|fi)$/i;
 
+const token = window.localStorage.getItem('token');
+
 // Rivi muuttuu vihreäksi kun ehto täyttyy, muuten harmaa
 function setRule(list, rule, ok) {
   const li = list.querySelector('[data-rule="' + rule + '"]');
@@ -130,5 +132,10 @@ form.addEventListener('submit', async function (e) {
     }
   }
 });
+
+if (token) {
+  form.innerHTML = `<h1 class="text-2xl font-bold">Virhe</h1><p>Olet jo kirjautunut sisään!</p>`;
+}
+form.classList.remove('hidden');
 
 console.log('register.js ladattu');
