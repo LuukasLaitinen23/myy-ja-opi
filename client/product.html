@@ -113,7 +113,7 @@
               </div>
             </a>
             <button id="rate-seller-btn" type="button"
-              class="flex flex-row items-center gap-2 bg-blue-600 text-white rounded-full p-3 hover:bg-blue-500 active:bg-blue-700">
+              class="hidden flex flex-row items-center gap-2 bg-blue-600 text-white rounded-full p-3 hover:bg-blue-500 active:bg-blue-700">
               <i class="fa-solid fa-star"></i> Arvostele
             </button>
 
@@ -179,6 +179,27 @@
         Rekisteröidy
       </a>
       <button type="button" id="auth-dialog-close" class="text-sm text-gray-500 hover:text-gray-700">
+        Peruuta
+      </button>
+    </div>
+  </dialog>
+
+  <!-- REVIEW DIALOG -->
+  <dialog id="review-dialog"
+    class="m-auto w-[90%] max-w-sm rounded-3xl p-7 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
+    <div class="flex flex-col gap-4 text-center">
+      <h2 id="review-dialog-title" class="text-xl font-bold">
+        Arvostele käyttäjä
+      </h2>
+      <p id="review-dialog-text" class="text-gray-600">
+        Kuinka arvostelisit <span id="review-dialog-user"></span>n?
+      </p>
+      <form id="review-form" class="flex flex-col gap-2">
+        <input id="rating" name="rating" type="range" min="0" max="5" step="0.5" required>
+        <input type="submit" value="Arvostele"
+          class="rounded-full bg-blue-600 px-6 py-3 text-white hover:bg-blue-500 active:bg-blue-700">
+      </form>
+      <button type="button" id="review-dialog-close" class="text-sm text-gray-500 hover:text-gray-700">
         Peruuta
       </button>
     </div>

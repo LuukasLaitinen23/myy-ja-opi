@@ -25,6 +25,7 @@ import {
 import {
   calculateUserReviewAverages,
   getUserReceivedReviews,
+  openReviewDialog,
   renderUserPageReviews,
 } from './reviews';
 import {getUserById, renderProductSeller, renderUserProfile, updateUser} from './user';
@@ -82,7 +83,7 @@ if (pathname == 'product.html' && id) {
   renderProductComments(await getAllProductComments(id));
 
   // liking products
-  const faveBtn = document.querySelector('#like-btn')!;
+  const faveBtn: HTMLButtonElement = document.querySelector('#like-btn')!;
 
   // render if product is faved
   const isFaved = await checkIfFaved(id, user_id);
@@ -103,6 +104,15 @@ if (pathname == 'product.html' && id) {
 
     isFaved = await checkIfFaved(id, user_id);
     renderIfFaved(isFaved);
+  });
+
+  // rating
+  const rateBtn: HTMLButtonElement = document.querySelector("#rate-seller-btn")!;
+
+  // add eventlistener
+  rateBtn.addEventListener('click', async function () {
+    // open modal to rate user 0-5 stars, then send rating
+    openReviewDialog();
   });
 
   // commenting
@@ -136,6 +146,7 @@ if (pathname == 'product.html' && id) {
   if (token) {
     commentForm.classList.remove("hidden")
     faveBtn.classList.remove("hidden")
+    rateBtn.classList.remove("hidden")
   }
 }
 

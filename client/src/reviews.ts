@@ -5,6 +5,31 @@ const getUserReceivedReviews = async (user_id: number): Promise<Review[]> => {
     return await fetchData(`${apiUrl}reviews/seller/${user_id}`);
 }
 
+const openReviewDialog = () => {
+    const modal: HTMLDialogElement = document.querySelector("#review-dialog")!;
+    modal.showModal()
+    const sellerUsername = document.querySelector("#product-seller-name")?.textContent;
+    document.querySelector("#review-dialog-user")!.textContent = `${sellerUsername}`;
+
+    // back out of dialog
+    const cancel = document.querySelector("#review-dialog-close")!;
+
+    cancel.addEventListener("click", function () {
+        modal.close();
+    })
+
+    const form = document.querySelector("#review-form")!;
+
+    form.addEventListener("submit", function (evt) {
+        evt.preventDefault();
+    })
+
+}
+
+const postReview = async (rating: number): Promise<Review | void> => {
+    // TODO: implement sending a rating to user
+}
+
 const renderUserPageReviews = (reviews: Review[]) => {
     // alaosan täydelliset arvostelut missä päiväys arvostelija yms
     if (reviews.length > 0) {
@@ -58,4 +83,4 @@ const calculateUserReviewAverages = () => {
     });
 }
 
-export{getUserReceivedReviews, renderUserPageReviews, calculateAverage, calculateUserReviewAverages}
+export{getUserReceivedReviews, openReviewDialog, postReview, renderUserPageReviews, calculateAverage, calculateUserReviewAverages}

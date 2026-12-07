@@ -2,7 +2,7 @@ import { checkToken, logUserIn, registerUser } from './authentication';
 import { getAllProductComments, postComment, renderProductComments, } from './comments';
 import { checkIfFaved, deleteFavorite, getAllUserFavorites, postFavorite, renderIfFaved, renderUserFavorites, } from './favorites';
 import { getAllProducts, getProductById, uploadProduct, updateProduct, renderFrontpageProducts, renderProductPage, renderUsersProducts, searchProducts, } from './product';
-import { calculateUserReviewAverages, getUserReceivedReviews, renderUserPageReviews, } from './reviews';
+import { calculateUserReviewAverages, getUserReceivedReviews, openReviewDialog, renderUserPageReviews, } from './reviews';
 import { getUserById, renderProductSeller, renderUserProfile, updateUser } from './user';
 import { loadNav } from './nav';
 import { userFormValidation, watchRegistrationFields } from './register';
@@ -60,6 +60,13 @@ if (pathname == 'product.html' && id) {
         isFaved = await checkIfFaved(id, user_id);
         renderIfFaved(isFaved);
     });
+    // rating
+    const rateBtn = document.querySelector("#rate-seller-btn");
+    // add eventlistener
+    rateBtn.addEventListener('click', async function () {
+        // open modal to rate user 0-5 stars, then send rating
+        openReviewDialog();
+    });
     // commenting
     const commentForm = document.querySelector('#product-comment-form');
     commentForm.addEventListener('submit', async function (evt) {
@@ -86,6 +93,7 @@ if (pathname == 'product.html' && id) {
     if (token) {
         commentForm.classList.remove("hidden");
         faveBtn.classList.remove("hidden");
+        rateBtn.classList.remove("hidden");
     }
 }
 // UPLOAD NEW PRODUCT
