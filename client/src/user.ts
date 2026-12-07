@@ -1,13 +1,13 @@
 import { fetchData } from "./functions";
 import { getUserReceivedReviews, calculateAverage } from "./reviews";
-import { User, UserForm, NewUser } from "./types/user_types";
+import { User, NewUser } from "./types/user_types";
 import { apiUrl, imgUrl } from "./variables";
 
 const getUserById = async (id: number): Promise<User> => {
     return await fetchData(`${apiUrl}users/${id}`);
 }
 
-const registerUser = async(form: UserForm): Promise<NewUser | void> => {
+const registerUser = async(form: FormData): Promise<NewUser | void> => {
 
     const options: RequestInit = {
         method: "POST",
@@ -24,7 +24,7 @@ const updateUser = async(form: FormData): Promise<User | void> => {
     throw new Error('Sinulla ei ole oikeuksia muokata käyttäjäprofiilia.');
   }
 
-  const id = form.user_id;
+  const id = form.get("user_id");
 
   const options: RequestInit = {
     method: "PUT",

@@ -26,14 +26,11 @@ const logUserIn = async (): Promise<LoginUser | void> => {
     return await fetchData(`${apiUrl}auth/login`, options)
 }
 
-const registerUser = async(userForm: UserForm): Promise<NewUser | void> => {
+const registerUser = async(form: FormData): Promise<NewUser | void> => {
 
     const options: RequestInit = {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(userForm),
+        body: form,
     }
 
     return await fetchData(`${apiUrl}users`, options)

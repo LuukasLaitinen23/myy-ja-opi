@@ -20,13 +20,10 @@ const logUserIn = async () => {
     };
     return await fetchData(`${apiUrl}auth/login`, options);
 };
-const registerUser = async (userForm) => {
+const registerUser = async (form) => {
     const options = {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(userForm),
+        body: form,
     };
     return await fetchData(`${apiUrl}users`, options);
 };
