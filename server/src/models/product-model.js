@@ -177,39 +177,38 @@ const addProduct = async (product) => {
 };
 
 const modifyProduct = async (id, product, currentUser) => {
-  const {title, price} = product;
-  if (!title || !price) {
-    return {error: 'Missing required fields'};
-  }
-
-  let sql = `
-    UPDATE products
-    SET category_id = ?, event_id = ?, title = ?, \`condition\` = ?,
-        description = ?, price = ?, quantity = ?, is_sold = ?,
-        street_address = ?, city = ?, postal_code = ?
-  `;
-
-  const params = [
-    product.category_id || null,
-    product.event_id || null,
-    title,
-    product.condition || null,
-    product.description || null,
-    price,
-    product.quantity || 1,
-    product.is_sold ?? 0,
-    product.street_address || null,
-    product.city || null,
-    product.postal_code || null,
+  const allowedFields = [
+    'category_id',
+    'event_id',
+    'title',
+    'condition',
+    'description',
+    'price',
+    'quantity',
+    'is_sold',
+    'street_address',
+    'city',
+    'postal_code',
+    'image',
   ];
 
-  // Jos pyynnössä mukana uusi kuva, päivitetään myös image-sarake
-  if (product.image) {
-    sql += ', image = ?';
-    params.push(product.image);
+  const updates = [];
+  const params = [];
+
+  for (const field of allowedFields) {
+    if (product[field] !== undefined) {
+      const column = field === 'condition' ? '`condition`' : field; // condition on varattu sana, joten se pitää tarkastaa erikseen
+
+      updates.push(`${column} = ?`);
+      params.push(product[field]);
+    }
   }
 
-  sql += ' WHERE product_id = ?';
+  if (updates.length === 0) {
+    return {error: 'No fields to update'};
+  }
+
+  let sql = `UPDATE products SET ${updates.join(', ')} WHERE product_id = ?`;
   params.push(id);
 
   // Check if the current user is an admin (user_level = 1)
