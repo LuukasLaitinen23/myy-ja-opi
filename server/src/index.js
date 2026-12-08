@@ -45,12 +45,15 @@ app.use(
   helmet({
     crossOriginResourcePolicy: {policy: 'cross-origin'},
     contentSecurityPolicy: {
+      useDefaults: true,
       directives: {
         'frame-src': [
           "'self'",
           'https://www.google.com',
           'https://maps.google.com',
         ],
+        'img-src': ["'self'", 'data:', 'blob:'],
+        'script-src': ["'self'", 'https://cdn.tailwindcss.com'],
       },
     },
   })
