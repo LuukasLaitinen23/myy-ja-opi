@@ -81,6 +81,42 @@ const loadNav = (userData) => {
 
     </ul>
   </nav>
+
+
+    <!-- Kirjautumis- / rekisteröitymispopup -->
+    <dialog
+      id="auth-dialog"
+      class="m-auto w-[90%] max-w-sm rounded-3xl p-7 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm dark:bg-gray-800 dark:text-gray-100 dark:backdrop:bg-black/70"
+    >
+      <div class="flex flex-col gap-4 text-center">
+        <h2 id="auth-dialog-title" class="text-xl font-bold">
+          Kirjaudu sisään
+        </h2>
+        <p id="auth-dialog-text" class="text-gray-600 dark:text-gray-300">
+          Haluatko kirjautua sisään vai luoda uuden tunnuksen?
+        </p>
+
+        <a
+          href="login.html"
+          class="rounded-full bg-blue-600 px-6 py-3 text-white hover:bg-blue-500 active:bg-blue-700"
+        >
+          Kirjaudu
+        </a>
+        <a
+          href="register.html"
+          class="rounded-full bg-sky-200 px-6 py-3 text-blue-900 hover:bg-sky-300 active:bg-sky-400 dark:bg-sky-900 dark:text-sky-100 dark:hover:bg-sky-800 dark:active:bg-sky-700"
+        >
+          Rekisteröidy
+        </a>
+        <button
+          type="button"
+          id="auth-dialog-close"
+          class="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+        >
+          Peruuta
+        </button>
+      </div>
+    </dialog>
   `;
     main.insertAdjacentHTML('beforebegin', headerHtml);
     main.insertAdjacentHTML('afterend', navHtml);

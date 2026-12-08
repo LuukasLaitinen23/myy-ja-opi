@@ -1,12 +1,18 @@
 const year = new Date().getFullYear();
-const isLoggedIn = Boolean(window.localStorage.getItem("token"));
+const isLoggedIn = Boolean(window.localStorage.getItem('token'));
 
 // Kirjaudu- ja Rekisteröidy-linkit näytetään vain kirjautumattomalle
 const authLinks = isLoggedIn
-  ? ""
+  ? ''
   : `
         <a href="login.html" class="hover:underline">Kirjaudu</a>
         <a href="register.html" class="hover:underline">Rekisteröidy</a>`;
+
+const sellItem = !isLoggedIn
+  ? ''
+  : `
+<a href="upload.html" class="hover:underline">Myy tuote</a>
+`;
 
 const footerHtml = `
   <footer id="site-footer" class="mt-auto w-full bg-blue-600 text-white">
@@ -18,13 +24,13 @@ const footerHtml = `
 
       <nav class="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm font-medium" aria-label="Alatunniste">
         <a href="index.html" class="hover:underline">Etusivu</a>
-        <a href="upload.html" class="hover:underline">Myy tuote</a>${authLinks}
+        ${sellItem}${authLinks}
       </nav>
 
       <p class="text-xs text-blue-100">&copy; ${year} Myy ja Opi</p>
     </div>
   </footer>`;
 
-if (!document.getElementById("site-footer")) {
-  document.body.insertAdjacentHTML("beforeend", footerHtml);
+if (!document.getElementById('site-footer')) {
+  document.body.insertAdjacentHTML('beforeend', footerHtml);
 }

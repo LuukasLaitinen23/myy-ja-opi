@@ -104,39 +104,45 @@ if (pathname == 'product.html' && id) {
 // UPLOAD NEW PRODUCT
 if (pathname == 'upload.html') {
     const form = document.querySelector('#product-form');
-    const statusElement = document.querySelector('#upload-status');
-    const submitButton = form.querySelector('input[type="submit"], button[type="submit"]');
-    form.addEventListener('submit', async function (evt) {
-        evt.preventDefault();
-        if (submitButton)
-            submitButton.disabled = true;
-        statusElement.className =
-            'rounded-xl p-4 text-center text-lg font-medium bg-blue-50 text-blue-700';
-        statusElement.textContent = 'Julkaistaan ilmoitusta...';
-        try {
-            const formData = new FormData(form);
-            const product = await uploadProduct(formData);
-            statusElement.className =
-                'rounded-xl p-4 text-center text-lg font-medium bg-green-100 text-green-800';
-            statusElement.textContent =
-                'Tuote julkaistu onnistuneesti! Siirrytään tuotesivulle...';
-            if (product?.result?.product_id) {
-                setTimeout(() => {
-                    window.location.replace(`product.html?=${product.result.product_id}`);
-                }, 2000);
-            }
-        }
-        catch (error) {
-            statusElement.className =
-                'rounded-xl p-4 text-center text-lg font-medium bg-red-100 text-red-800';
-            statusElement.textContent =
-                error instanceof Error
-                    ? error.message
-                    : 'Tuotteen julkaiseminen epäonnistui. Yritä uudelleen.';
+    if (token) {
+        const statusElement = document.querySelector('#upload-status');
+        const submitButton = form.querySelector('input[type="submit"], button[type="submit"]');
+        form.addEventListener('submit', async function (evt) {
+            evt.preventDefault();
             if (submitButton)
-                submitButton.disabled = false;
-        }
-    });
+                submitButton.disabled = true;
+            statusElement.className =
+                'rounded-xl p-4 text-center text-lg font-medium bg-blue-50 text-blue-700';
+            statusElement.textContent = 'Julkaistaan ilmoitusta...';
+            try {
+                const formData = new FormData(form);
+                const product = await uploadProduct(formData);
+                statusElement.className =
+                    'rounded-xl p-4 text-center text-lg font-medium bg-green-100 text-green-800';
+                statusElement.textContent =
+                    'Tuote julkaistu onnistuneesti! Siirrytään tuotesivulle...';
+                if (product?.result?.product_id) {
+                    setTimeout(() => {
+                        window.location.replace(`product.html?=${product.result.product_id}`);
+                    }, 2000);
+                }
+            }
+            catch (error) {
+                statusElement.className =
+                    'rounded-xl p-4 text-center text-lg font-medium bg-red-100 text-red-800';
+                statusElement.textContent =
+                    error instanceof Error
+                        ? error.message
+                        : 'Tuotteen julkaiseminen epäonnistui. Yritä uudelleen.';
+                if (submitButton)
+                    submitButton.disabled = false;
+            }
+        });
+    }
+    else {
+        form.innerHTML = `<h1 class="text-2xl font-bold">Virhe</h1><p>Kirjaudu sisään myydäksesi tuotteita.</p>`;
+    }
+    form.classList.remove("hidden");
 }
 // EDIT PRODUCT
 if (pathname == 'edit_product.html' && id) {
