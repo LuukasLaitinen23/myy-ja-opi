@@ -213,7 +213,7 @@ if (pathname == 'user.html' && id) {
 }
 // EDIT USER
 if (pathname == 'edit_user.html' && id) {
-    const form = document.querySelector("#product-form");
+    const form = document.querySelector("#register-form");
     // prevent unauthorized access
     if (user_id == id || user_level == 1) {
         form.classList.remove("hidden");
