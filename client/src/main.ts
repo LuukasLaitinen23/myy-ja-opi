@@ -31,7 +31,7 @@ import {
   openReviewDialog,
   renderUserPageReviews,
 } from './reviews';
-import {getUserById, renderProductSeller, renderUserProfile, updateUser} from './user';
+import {avatarPreview, getUserById, renderProductSeller, renderUserProfile, updateUser} from './user';
 import {loadNav} from './nav';
 import { User } from './types/user_types';
 import { Product } from './types/product_types';
@@ -326,6 +326,7 @@ if (pathname == 'edit_user.html' && id) {
     const submitButton = form.querySelector(
       'input[type="submit"], button[type="submit"]'
     ) as HTMLButtonElement | HTMLInputElement | null;
+    avatarPreview();
     // event listener
     form.addEventListener('submit', async function (evt) {
       evt.preventDefault();
@@ -425,6 +426,7 @@ if (pathname == 'login.html') {
 if (pathname == 'register.html') {
   const form: HTMLFormElement = document.querySelector("#register-form")!;
   watchRegistrationFields()
+  avatarPreview();
 
   form.addEventListener('submit', async function (evt) {
     evt.preventDefault()

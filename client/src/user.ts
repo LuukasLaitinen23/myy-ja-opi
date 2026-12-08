@@ -38,6 +38,18 @@ const updateUser = async(form: FormData): Promise<User | void> => {
   return await fetchData(`${apiUrl}users/${id}`, options)
 }
 
+const avatarPreview = () => {
+  document.getElementById('avatar')!.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      document.getElementById('avatar-big-img')!.src =
+        URL.createObjectURL(file);
+      document.getElementById('image-name')!.textContent = file.name;
+    }
+  });
+
+}
+
 const renderUserProfile = (userData: User) => {
   // variables
   const {username, first_name, last_name, email, avatar} = userData;
@@ -72,4 +84,4 @@ const renderProductSeller = async (userData: User) => {
   document.querySelector('#product-seller-rating')!.textContent = `${rating}`;
 };
 
-export {getUserById, registerUser, updateUser, renderProductSeller, renderUserProfile }
+export {getUserById, registerUser, updateUser, avatarPreview, renderProductSeller, renderUserProfile }

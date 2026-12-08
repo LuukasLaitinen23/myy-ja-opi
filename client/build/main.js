@@ -3,7 +3,7 @@ import { getAllProductComments, postComment, renderProductComments, } from './co
 import { checkIfFaved, deleteFavorite, getAllUserFavorites, postFavorite, renderIfFaved, renderUserFavorites, } from './favorites';
 import { getAllProducts, getProductById, uploadProduct, updateProduct, renderFrontpageProducts, renderProductPage, renderUsersProducts, searchProducts, renderProductEditPage, productConditionPopup, productImagePreview, } from './product';
 import { calculateUserReviewAverages, getUserReceivedReviews, openReviewDialog, renderUserPageReviews, } from './reviews';
-import { getUserById, renderProductSeller, renderUserProfile, updateUser } from './user';
+import { avatarPreview, getUserById, renderProductSeller, renderUserProfile, updateUser } from './user';
 import { loadNav } from './nav';
 import { userFormValidation, watchRegistrationFields } from './register';
 const url = new URL(window.location.href);
@@ -232,6 +232,7 @@ if (pathname == 'edit_user.html' && id) {
         watchRegistrationFields();
         const statusElement = document.querySelector('#upload-status');
         const submitButton = form.querySelector('input[type="submit"], button[type="submit"]');
+        avatarPreview();
         // event listener
         form.addEventListener('submit', async function (evt) {
             evt.preventDefault();
@@ -318,6 +319,7 @@ if (pathname == 'login.html') {
 if (pathname == 'register.html') {
     const form = document.querySelector("#register-form");
     watchRegistrationFields();
+    avatarPreview();
     form.addEventListener('submit', async function (evt) {
         evt.preventDefault();
         // validate
