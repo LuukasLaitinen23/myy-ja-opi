@@ -404,23 +404,24 @@ body:not(:has(> header)) > main {
   margin-top: 82px;
 }
 
-/* Login / Register dialog
-.auth-dialog {
+/* Login / Register dialog */
+.centered-dialog {
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  /*
   margin: 0;
   width: 90%;
   max-width: 24rem;
-  border: none;
-}*/
+  border: none;*/
+}
 
-.auth-dialog::backdrop {
+.centered-dialog::backdrop {
   background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(4px);
 }
 
-.auth-dialog:not([open]) {
+.centered-dialog:not([open]) {
   display: none;
 }

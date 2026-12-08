@@ -86,7 +86,7 @@ const loadNav = (userData) => {
     <!-- Kirjautumis- / rekisteröitymispopup -->
     <dialog
       id="auth-dialog"
-      class="fixed top-[50%] left-[50%] m-0 translate-z-[-50%] translate-y-[-50%] translate-x-[-50%] w-[90%] max-w-sm rounded-3xl p-7 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm dark:bg-gray-800 dark:text-gray-100 dark:backdrop:bg-black/70"
+      class="m-auto w-[90%] max-w-sm rounded-3xl p-7 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm dark:bg-gray-800 dark:text-gray-100 dark:backdrop:bg-black/70"
     >
       <div class="flex flex-col gap-4 text-center">
         <h2 id="auth-dialog-title" class="text-xl font-bold">
