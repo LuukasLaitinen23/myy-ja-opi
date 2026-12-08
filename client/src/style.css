@@ -398,3 +398,8 @@ header {
 html, body {
   overflow-x: clip;
 }
+
+/* varataan headerin tila, kunnes nav.js lisää sen */
+body:not(:has(> header)) > main {
+  margin-top: 82px; 
+}
