@@ -75,7 +75,7 @@ const renderFrontpageProducts = (productsList: Product[]) => {
   for (const product of productsList) {
     const {product_id, title, price, image, city, category_id} = product;
     let cardHtml = `
-        <a class="flex flex-col justify-around bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] text-xl font-bold text-black product-card group dark:bg-gray-800 dark:shadow-black/60
+        <a class="flex flex-col justify-around bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] text-xl font-bold text-black product-card group dark:bg-gray-800 dark:shadow-black/60 dark:text-white
 " id="product-${product_id}-card" data-product-category="${category_id}" href="product.html?=${product_id}">
           <img src="${imgUrl}${image}" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
           ${title}
