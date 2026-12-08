@@ -356,7 +356,6 @@ if (pathname == 'edit_user.html' && id) {
             'rounded-xl p-4 text-center text-lg font-medium bg-green-100 text-green-800';
           statusElement.textContent =
             'Käyttäjätiedot päivitetty! Siirrytään käyttäjäsivulle...';
-          console.log(user)
           if (user?.user_id) {
             setTimeout(() => {
               window.location.replace(`user.html?=${user.user_id}`);
@@ -435,7 +434,6 @@ if (pathname == 'register.html') {
     if (isValid) {
       // make a formdata object
       const userForm = new FormData(form);
-      console.log(userForm);
       // post register
       const user = await registerUser(userForm);
 

@@ -10,7 +10,7 @@ const loadNav = (userData) => {
     }
     else {
         yourId = 0;
-        avatarUrl = 'public/user-svgrepo-com.svg';
+        avatarUrl = 'images/user-svgrepo-com.svg';
         username = "Kirjaudu";
     }
      let headerHtml = `
@@ -23,7 +23,7 @@ const loadNav = (userData) => {
     ">
 
     <a class="flex items-center" id="website-title" href="index.html">
-      <img src="public/myy-ja-opi-logo.png" alt="Myy ja Opi" class="h-10 w-auto md:h-12" fetchpriority="high">
+      <img src="images/myy-ja-opi-logo.png" alt="Myy ja Opi" class="h-10 w-auto md:h-12" fetchpriority="high">
     </a>
 
     <nav id="top-navi" class="relative flex flex-wrap items-center gap-2">
