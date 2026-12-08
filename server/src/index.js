@@ -47,10 +47,12 @@ app.use(
   })
 );
 
-// public-kansion kuvat tarjoillaan /public-urlissa
+// public-kansiossa tarjoillaa buildatut staattiset tiedostot, kuten index.html, CSS ja JS-tiedostot
 app.use('/public', express.static('public'));
 // uploads-kansion kuvat tarjoillaan /uploads-urlissa
 app.use('/uploads', express.static('uploads'));
+
+app.use(express.static('public'));
 
 // API "docs" using pug template engine
 app.get('/docs', (req, res) => {
