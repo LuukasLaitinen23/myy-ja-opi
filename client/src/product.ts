@@ -173,6 +173,47 @@ const renderProductPage = (productData: Product) => {
   document.querySelector('#seller_id')!.value = user_id;
 };
 
+const renderProductEditPage = (productData: Product) => {
+  // --- täytetään lomake tuotteen nykyisillä tiedoilla ---
+  const form: HTMLFormElement = document.querySelector("#product-form")!;
+  const setValue = (name, value) => {
+    const field = form.elements[name];
+    if (field && value !== null && value !== undefined) {
+    field.value = value;
+    }
+  };
+  setValue('title', productData.title);
+  setValue('price', productData.price);
+  setValue('description', productData.description ?? '');
+  setValue('category_id', productData.category_id);
+  setValue('street_address', productData.street_address);
+  setValue('postal_code', productData.postal_code);
+  setValue('city', productData.city);
+  // radiovalinnat
+  form.elements.is_sold.value = String(Number(productData.is_sold));
+  form.elements.condition.value = String(productData.condition);
+  // kunnon teksti napissa
+  const checkedCondition = form.querySelector('input[name="condition"]:checked');
+  const conditionLabel = document.querySelector('#condition-label');
+  if (checkedCondition && conditionLabel) {
+    conditionLabel.textContent = checkedCondition.dataset.label;
+    conditionLabel.classList.remove('text-gray-500');
+  }
+  // otsikko ja nykyinen kuva
+  const titleName = document.querySelector('#product-title-name');
+  if (titleName)
+    titleName.textContent = productData.title;
+  const bigImg = document.querySelector('#product-big-img');
+  if (bigImg && productData.image) {
+    bigImg.src = `${imgUrl}${productData.image}`;
+    bigImg.classList.remove('opacity-40', 'p-16');
+  }
+  const imageName = document.querySelector('#image-name');
+  if (imageName)
+    imageName.textContent = 'Nykyinen kuva (valitse uusi vaihtaaksesi)';
+
+}
+
 const renderUsersProducts = (products: Product[], user_id: number) => {
   if (products.length > 0) {
     const sellingContainer = document.querySelector('#user-selling-container')!;
@@ -203,5 +244,6 @@ export {
   renderFrontpageProducts,
   renderUsersProducts,
   renderProductPage,
+  renderProductEditPage,
   searchProducts,
 };

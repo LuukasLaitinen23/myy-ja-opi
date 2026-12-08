@@ -23,7 +23,7 @@ const loadNav = (userData) => {
     ">
 
     <a class="flex items-center" id="website-title" href="index.html">
-      <img src="images/myy-ja-opi-logo.png" alt="Myy ja Opi" class="h-10 w-auto md:h-12">
+      <img src="images/myy-ja-opi-logo.png" alt="Myy ja Opi" class="h-10 w-auto md:h-12" fetchpriority="high">
     </a>
 
     <nav id="top-navi" class="relative flex flex-wrap items-center gap-2">

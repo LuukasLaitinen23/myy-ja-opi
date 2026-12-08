@@ -21,6 +21,7 @@ import {
   renderProductPage,
   renderUsersProducts,
   searchProducts,
+  renderProductEditPage,
 } from './product';
 import {
   calculateUserReviewAverages,
@@ -33,6 +34,7 @@ import {loadNav} from './nav';
 import { User } from './types/user_types';
 import { Product } from './types/product_types';
 import { userFormValidation, watchRegistrationFields } from './register';
+import { imgUrl } from './variables';
 
 const url = new URL(window.location.href);
 const pathname: string = url.pathname.split('/').pop() || 'index.html';
@@ -40,6 +42,7 @@ const id: number = Number(url.search.split('=')[1]);
 
 const userData: User | void = await checkToken();
 const user_id: number = userData?.user_id || null;
+const user_level: number = userData?.user_level || null;
 const token = window.localStorage.getItem("token");
 
 // Etusivun renderöinti ja hakutoiminto
@@ -133,7 +136,7 @@ if (pathname == 'product.html' && id) {
   const editBtn = document.querySelector("#product-edit-btn")!;
 
   editBtn.addEventListener("click", function (evt) {
-    if (user_id == productData.user_id) {
+    if (user_id == productData.user_id || user_level == 1) {
       window.location.replace(`edit_product.html?=${id}`);
     } else {
       console.log("et voi muokata tätä tuotetta")
@@ -147,9 +150,11 @@ if (pathname == 'product.html' && id) {
     rateBtn.classList.remove("hidden");
   }
   // which buttons are visible to user themselves
-  if (user_id == productData.user_id) {
+  if (user_id == productData.user_id || user_level == 1) {
     editBtn.classList.remove("hidden");
-    rateBtn.classList.add("hidden");
+    if (user_id == productData.user_id) {
+      rateBtn.classList.add("hidden");
+    }
   }
 }
 
@@ -206,12 +211,9 @@ if (pathname == 'edit_product.html' && id) {
   const form: HTMLFormElement = document.querySelector("#product-form")!;
   const productData: Product = await getProductById(id);
 
-  // prevent unauthorized access
-  if (user_id !== productData.user_id) {
-    form.innerHTML = `<h1 class="text-2xl font-bold">Virhe</h1><p>Sinulla ei ole oikeuksia muokata tätä tuotetta.</p>`;
-    form.classList.remove("hidden");
-  } else {
-    form.classList.remove("hidden");
+  // only authorized users can access
+  if (user_id == productData.user_id || user_level == 1) {
+    renderProductEditPage(productData)
 
     const statusElement = document.querySelector(
       '#upload-status'
@@ -254,7 +256,10 @@ if (pathname == 'edit_product.html' && id) {
         if (submitButton) submitButton.disabled = false;
       }
     });
+  } else {
+    form.innerHTML = `<h1 class="text-2xl font-bold">Virhe</h1><p>Sinulla ei ole oikeuksia muokata tätä tuotetta.</p>`;
   }
+  form.classList.remove("hidden");
 
 }
 
@@ -269,14 +274,17 @@ if (pathname == 'user.html' && id) {
 
   //button to editing user
   const editBtn = document.querySelector("#user-edit-btn")!;
+  const logoutBtn = document.querySelector("#logout-btn")!;
 
-  if (user_id == id) {
-    const buttons = document.querySelector("#user-action-btns");
-    buttons?.classList.remove("hidden");
+  if (user_id == id || user_level == 1) {
+    editBtn.classList.remove("hidden");
+    if (user_id == id) {
+      logoutBtn.classList.remove("hidden");
+    }
   }
 
   editBtn.addEventListener("click", function (evt) {
-    if (user_id == id) {
+    if (user_id == id || user_level == 1) {
       window.location.replace(`edit_user.html?=${id}`);
     } else {
       console.log("et voi muokata tätä käyttäjää")
@@ -289,13 +297,10 @@ if (pathname == 'user.html' && id) {
 // EDIT USER
 
 if (pathname == 'edit_user.html' && id) {
-  const form: HTMLFormElement = document.querySelector("#register-form")!;
+  const form: HTMLFormElement = document.querySelector("#product-form")!;
 
   // prevent unauthorized access
-  if (user_id !== id) {
-    form.innerHTML = `<h1 class="text-2xl font-bold">Virhe</h1><p>Sinulla ei ole oikeuksia muokata tämän käyttäjän tietoja.</p>`;
-    form.classList.remove("hidden");
-  } else {
+  if (user_id == id || user_level == 1) {
     form.classList.remove("hidden");
     watchRegistrationFields()
     const statusElement = document.querySelector(
@@ -319,6 +324,13 @@ if (pathname == 'edit_user.html' && id) {
 
         try {
           const formData = new FormData(form);
+
+          // poistetaan tyhjät kentät (esim. valitsematon uusi kuva)
+          for (const [key, value] of [...formData.entries()]) {
+            if (value === '' || (value instanceof File && value.size === 0)) {
+              formData.delete(key);
+            }
+          }
           formData.append("user_id", `${id}`)
           const user = await updateUser(formData);
 
@@ -345,6 +357,8 @@ if (pathname == 'edit_user.html' && id) {
         }
       }
     });
+  } else {
+    form.innerHTML = `<h1 class="text-2xl font-bold">Virhe</h1><p>Sinulla ei ole oikeuksia muokata tämän käyttäjän tietoja.</p>`;
   }
 
 }

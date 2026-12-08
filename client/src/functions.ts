@@ -1,13 +1,13 @@
-const fetchData = async <T>(
-  url: string,
-  options: RequestInit = {}
-): Promise<T> => {
-  const response = await fetch(url, options);
-  if (!response.ok) {
-    throw new Error(`Error ${response.status}`);
-  }
-  const json = response.json();
-  return json;
+const fetchData = async (url, options = {}) => {
+    const response = await fetch(url, options);
+    // luetaan vastaus aina, myös virheissä
+    const json = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        const backendMessage = json.error?.message || json.message || '';
+        console.error('Pyyntö epäonnistui:', response.status, json);
+        throw new Error(backendMessage || `Error ${response.status}`);
+    }
+    return json;
 };
 
 const getUploadError = (status: number, backendMessage = ''): string => {
