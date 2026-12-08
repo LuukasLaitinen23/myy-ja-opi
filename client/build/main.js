@@ -6,12 +6,15 @@ import { calculateUserReviewAverages, getUserReceivedReviews, openReviewDialog, 
 import { getUserById, renderProductSeller, renderUserProfile, updateUser } from './user';
 import { loadNav } from './nav';
 import { userFormValidation, watchRegistrationFields } from './register';
+import { imgUrl } from './variables';
+
 const url = new URL(window.location.href);
 const pathname = url.pathname.split('/').pop() || 'index.html';
 const id = Number(url.search.split('=')[1]);
 const userData = await checkToken();
 const user_id = userData?.user_id || null;
 const token = window.localStorage.getItem("token");
+
 // Etusivun renderöinti ja hakutoiminto
 if (pathname == 'index.html' || pathname == '') {
     renderFrontpageProducts(await getAllProducts());
@@ -35,6 +38,7 @@ if (pathname == 'index.html' || pathname == '') {
         runSearch();
     });
 }
+
 // PRODUCT PAGE
 if (pathname == 'product.html' && id) {
     const productData = await getProductById(id);
@@ -98,6 +102,7 @@ if (pathname == 'product.html' && id) {
         rateBtn.classList.add("hidden");
     }
 }
+
 // UPLOAD NEW PRODUCT
 if (pathname == 'upload.html') {
     const form = document.querySelector('#product-form');
@@ -135,6 +140,7 @@ if (pathname == 'upload.html') {
         }
     });
 }
+
 // EDIT PRODUCT
 if (pathname == 'edit_product.html' && id) {
     const form = document.querySelector("#product-form");
@@ -145,6 +151,43 @@ if (pathname == 'edit_product.html' && id) {
         form.classList.remove("hidden");
     }
     else {
+        // --- täytetään lomake tuotteen nykyisillä tiedoilla ---
+        const setValue = (name, value) => {
+            const field = form.elements[name];
+            if (field && value !== null && value !== undefined) {
+                field.value = value;
+            }
+        };
+        setValue('title', productData.title);
+        setValue('price', productData.price);
+        setValue('description', productData.description ?? '');
+        setValue('category_id', productData.category_id);
+        setValue('street_address', productData.street_address);
+        setValue('postal_code', productData.postal_code);
+        setValue('city', productData.city);
+        // radiovalinnat
+        form.elements.is_sold.value = String(Number(productData.is_sold));
+        form.elements.condition.value = String(productData.condition);
+        // kunnon teksti napissa
+        const checkedCondition = form.querySelector('input[name="condition"]:checked');
+        const conditionLabel = document.querySelector('#condition-label');
+        if (checkedCondition && conditionLabel) {
+            conditionLabel.textContent = checkedCondition.dataset.label;
+            conditionLabel.classList.remove('text-gray-500');
+        }
+        // otsikko ja nykyinen kuva
+        const titleName = document.querySelector('#product-title-name');
+        if (titleName)
+            titleName.textContent = productData.title;
+        const bigImg = document.querySelector('#product-big-img');
+        if (bigImg && productData.image) {
+            bigImg.src = `${imgUrl}${productData.image}`;
+            bigImg.classList.remove('opacity-40', 'p-16');
+        }
+        const imageName = document.querySelector('#image-name');
+        if (imageName)
+            imageName.textContent = 'Nykyinen kuva (valitse uusi vaihtaaksesi)';
+
         form.classList.remove("hidden");
         const statusElement = document.querySelector('#upload-status');
         const submitButton = form.querySelector('input[type="submit"], button[type="submit"]');
@@ -158,6 +201,12 @@ if (pathname == 'edit_product.html' && id) {
             statusElement.textContent = 'Päivitetään tuotetta...';
             try {
                 const formData = new FormData(form);
+                // poistetaan tyhjät kentät (esim. valitsematon uusi kuva)
+                for (const [key, value] of [...formData.entries()]) {
+                    if (value === '' || (value instanceof File && value.size === 0)) {
+                        formData.delete(key);
+                    }
+                }
                 formData.append("product_id", `${id}`);
                 const product = await updateProduct(formData);
                 statusElement.className =
@@ -183,6 +232,7 @@ if (pathname == 'edit_product.html' && id) {
         });
     }
 }
+
 //USER
 if (pathname == 'user.html' && id) {
     renderUserProfile(await getUserById(id));
@@ -205,6 +255,7 @@ if (pathname == 'user.html' && id) {
         }
     });
 }
+
 // EDIT USER
 if (pathname == 'edit_user.html' && id) {
     const form = document.querySelector("#register-form");
@@ -258,6 +309,7 @@ if (pathname == 'edit_user.html' && id) {
         });
     }
 }
+
 // LOGIN
 if (pathname == 'login.html') {
     // elements
@@ -292,6 +344,7 @@ if (pathname == 'login.html') {
     }
     form.classList.remove("hidden");
 }
+
 if (pathname == 'register.html') {
     const form = document.querySelector("#register-form");
     watchRegistrationFields();
@@ -325,13 +378,16 @@ if (pathname == 'register.html') {
     }
     form.classList.remove("hidden");
 }
+
 loadNav(userData);
+
 const dialog = document.getElementById('auth-dialog');
 const dialogTitle = document.getElementById('auth-dialog-title');
 const dialogText = document.getElementById('auth-dialog-text');
 const closeButton = document.getElementById('auth-dialog-close');
 const DEFAULT_TITLE = 'Kirjaudu sisään';
 const DEFAULT_TEXT = 'Haluatko kirjautua sisään vai luoda uuden tunnuksen?';
+
 const isLoggedIn = () => {
     if (userData) {
         return true;
@@ -340,6 +396,7 @@ const isLoggedIn = () => {
         return false;
     }
 };
+
 if (dialog) {
     document
         .querySelectorAll('[data-auth-trigger]')
