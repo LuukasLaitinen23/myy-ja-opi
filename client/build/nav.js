@@ -10,7 +10,7 @@ const loadNav = (userData) => {
     }
     else {
         yourId = 0;
-        avatarUrl = 'images/user-svgrepo-com.svg';
+        avatarUrl = 'public/user-svgrepo-com.svg';
         username = "Kirjaudu";
     }
     let headerHtml = `
@@ -23,7 +23,7 @@ const loadNav = (userData) => {
     ">
 
     <a class="flex items-center" id="website-title" href="index.html">
-      <img src="images/myy-ja-opi-logo.png" alt="Myy ja Opi" class="h-10 w-auto md:h-12" fetchpriority="high">
+      <img src="public/myy-ja-opi-logo.png" alt="Myy ja Opi" class="h-10 w-auto md:h-12" fetchpriority="high">
     </a>
 
     <nav id="top-navi" class="relative flex flex-wrap items-center gap-2">
@@ -86,7 +86,7 @@ const loadNav = (userData) => {
     <!-- Kirjautumis- / rekisteröitymispopup -->
     <dialog
       id="auth-dialog"
-      class="m-auto w-[90%] max-w-sm rounded-3xl p-7 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm dark:bg-gray-800 dark:text-gray-100 dark:backdrop:bg-black/70"
+      class="auth-dialog w-[90%] max-w-sm rounded-3xl p-7 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm dark:bg-gray-800 dark:text-gray-100 dark:backdrop:bg-black/70"
     >
       <div class="flex flex-col gap-4 text-center">
         <h2 id="auth-dialog-title" class="text-xl font-bold">
