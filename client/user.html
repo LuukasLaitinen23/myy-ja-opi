@@ -5,19 +5,10 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Käyttäjäprofiili | Myy ja Opi</title>
-  <meta name="description" content="Käyttäjäprofiili Myy ja Opi -torilla: katso käyttäjän myymät tuotteet, tykätyt tuotteet ja saadut arvostelut." />
+  <title>Myy ja Opi</title>
 
   <link rel="icon" href="images/favicon.ico" sizes="any" />
-
-  <!-- Font Awesome: yhteys avataan etukäteen eikä sivun piirtäminen odota tyylitiedostoa -->
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    media="print" onload="this.media='all'" />
-  <noscript>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  </noscript>
-
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" type="text/css" href="src/style.css" />
   <script src="build/nav.js" type="module"></script>
@@ -32,7 +23,7 @@
     <div class="hidden md:block sticky top-24 z-20 w-fit">
       <button id="back-btn" type="button"
         class="group flex flex-row items-center gap-2 rounded-xl border border-white/60 bg-white/40 p-3 text-black shadow-md backdrop-blur-md transition duration-200 ease-out hover:scale-105 hover:bg-white/60 hover:shadow-lg active:translate-y-0 active:scale-95 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-100 dark:hover:bg-gray-700/80">
-        <i aria-hidden="true"
+        <i
           class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i><span>Takaisin</span>
       </button>
     </div>
@@ -41,18 +32,18 @@
     <section class="flex flex-col items-start gap-4">
       <div id="user-info" class="flex flex-row items-center gap-5 bg-gray-200 dark:bg-gray-800 p-5 rounded-2xl w-fit">
         <img src="images/user-svgrepo-com.svg" id="user-avatar" alt="Käyttäjän kuva" width="96" height="96"
-          class="size-24 rounded-full bg-white p-2 object-cover">
+          class="size-24 rounded-full bg-white p-2">
         <div class="flex flex-col gap-1 text-lg break-all">
-          <h1 class="text-2xl font-bold">
+          <p class="text-2xl font-bold">
             <span id="user-name">Käyttäjänimi</span>
-          </h1>
+          </p>
           <p>
             <span id="user-first-name">Etu</span>
             <span id="user-last-name">Suku</span>
           </p>
           <p id="user-email">esimerkki@sähköposti.fi</p>
           <p>
-            <i aria-hidden="true" class="fa-solid fa-star text-yellow-400"></i>
+            <i class="fa-solid fa-star text-yellow-400"></i>
             <span id="user-rating">0.0</span> tähteä
           </p>
         </div>
@@ -61,12 +52,12 @@
       <div id="user-action-btns" class="flex flex-row flex-wrap gap-2">
         <button type="button" id="user-edit-btn"
           class="hidden flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 transition duration-200 hover:scale-[1.03] hover:bg-blue-500 hover:shadow-lg active:translate-y-0 active:scale-95 active:bg-blue-700">
-          <i aria-hidden="true" class="fa-solid fa-pen-to-square"></i>Muokkaa tietoja
+          <i class="fa-solid fa-pen-to-square"></i>Muokkaa tietoja
         </button>
 
         <button type="button" id="logout-btn"
           class=" hidden flex flex-row items-center gap-2 rounded-xl bg-red-600 p-3 text-white transition duration-200 hover:scale-[1.03] hover:bg-red-500 hover:shadow-lg active:translate-y-0 active:scale-95 active:bg-red-700">
-          <i aria-hidden="true" class="fa-solid fa-right-from-bracket"></i>Kirjaudu ulos
+          <i class="fa-solid fa-right-from-bracket"></i>Kirjaudu ulos
         </button>
       </div>
     </section>
@@ -77,7 +68,7 @@
       <!-- mitä käyttäjä myy -->
 
       <div id="user-selling-container"
-        class="min-h-[290px] overflow-x-auto flex flex-row gap-4 w-full py-3 text-lg text-gray-500 dark:text-gray-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        class="overflow-x-auto flex flex-row gap-4 w-full py-3 text-lg text-gray-500 dark:text-gray-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         Ei tuotteita.
       </div>
     </section>
@@ -90,7 +81,7 @@
       <!-- mistä tuotteista tämä käyttäjä on tykännyt -->
 
       <div id="user-favorites-container"
-        class="min-h-[290px] overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 text-lg text-gray-500 dark:text-gray-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 text-lg text-gray-500 dark:text-gray-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         Ei tuotteita.
       </div>
     </section>
@@ -103,11 +94,11 @@
         </h2>
         <div class="flex items-center gap-2 text-lg">
           <div id="rating-stars" class="flex gap-1">
-            <i aria-hidden="true" class="fa-regular fa-star text-gray-300 dark:text-gray-600"></i>
-            <i aria-hidden="true" class="fa-regular fa-star text-gray-300 dark:text-gray-600"></i>
-            <i aria-hidden="true" class="fa-regular fa-star text-gray-300 dark:text-gray-600"></i>
-            <i aria-hidden="true" class="fa-regular fa-star text-gray-300 dark:text-gray-600"></i>
-            <i aria-hidden="true" class="fa-regular fa-star text-gray-300 dark:text-gray-600"></i>
+            <i class="fa-regular fa-star text-gray-300 dark:text-gray-600"></i>
+            <i class="fa-regular fa-star text-gray-300 dark:text-gray-600"></i>
+            <i class="fa-regular fa-star text-gray-300 dark:text-gray-600"></i>
+            <i class="fa-regular fa-star text-gray-300 dark:text-gray-600"></i>
+            <i class="fa-regular fa-star text-gray-300 dark:text-gray-600"></i>
           </div>
           <span id="rating-average" class="font-bold">0.0</span>
           <span id="rating-count" class="text-gray-500 dark:text-gray-400">(<span id="rating-amount">0</span>
@@ -117,7 +108,7 @@
       <!-- käyttäjän saamat arvostelut muilta -->
 
       <div id="reviews-container"
-        class="min-h-[120px] overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 text-gray-500 dark:text-gray-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 dark:text-gray-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         Ei arvosteluja.
       </div>
     </section>
