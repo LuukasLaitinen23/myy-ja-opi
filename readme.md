@@ -2,7 +2,11 @@
 
 ## About
 
-This project entails a marketplace application intended primarily for university students. Items that can be sold include work laptops, overalls badges or tickets to student events.
+This project entails a marketplace application intended primarily for university students. Items that can be sold include work laptops, overalls badges or tickets to student events. Users can set products up for sale, comment and like other user's products and review other users.
+
+## Database structure
+
+## Project structure
 
 ## Git practices
 
