@@ -32,7 +32,7 @@ const loadNav = (userData) => {
         data-auth-text="Jotta voit myydä tuotteita, sinun täytyy kirjautua sisään tai rekisteröityä." class="flex flex-row items-center gap-2
         rounded-full bg-orange-400 text-white p-3
         hover:bg-orange-300
-        active:bg-orange-500"><i class="fa-solid fa-plus"></i><span class="nav-label">Lisää tuote</span></a>
+        active:bg-orange-500"><i class="fa-solid fa-plus"></i><span class="nav-label">Myy tuote</span></a>
 
       <a href="user.html?=${yourId}" data-auth-trigger class="
         flex items-center gap-2
