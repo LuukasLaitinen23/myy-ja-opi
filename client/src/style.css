@@ -404,7 +404,7 @@ body:not(:has(> header)) > main {
   margin-top: 82px;
 }
 
-/* Login / Register dialog */
+/* Login / Register dialog
 .auth-dialog {
   position: fixed;
   top: 50%;
@@ -414,7 +414,7 @@ body:not(:has(> header)) > main {
   width: 90%;
   max-width: 24rem;
   border: none;
-}
+}*/
 
 .auth-dialog::backdrop {
   background: rgba(0, 0, 0, 0.5);
