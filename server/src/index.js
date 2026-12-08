@@ -44,6 +44,15 @@ app.use(cors());
 app.use(
   helmet({
     crossOriginResourcePolicy: {policy: 'cross-origin'},
+    contentSecurityPolicy: {
+      directives: {
+        'frame-src': [
+          "'self'",
+          'https://www.google.com',
+          'https://maps.google.com',
+        ],
+      },
+    },
   })
 );
 
