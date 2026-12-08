@@ -22,13 +22,15 @@
     <script src="build/footer.js" type="module"></script>
   </head>
 
-  <body class="w-full flex flex-col items-center">
+  <body
+    class="w-full flex flex-col items-center dark:bg-gray-900 dark:text-gray-100"
+  >
     <main class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8">
       <div class="hidden md:block sticky top-24 z-20 w-fit">
         <button
           id="back-btn"
           type="button"
-          class="group flex flex-row items-center gap-2 rounded-xl border border-white/60 bg-white/40 p-3 text-black shadow-md backdrop-blur-md transition duration-200 ease-out hover:-translate-y-1 hover:bg-white/60 hover:shadow-lg active:translate-y-0 active:scale-95"
+          class="group flex flex-row items-center gap-2 rounded-xl border border-white/60 bg-white/40 p-3 text-black shadow-md backdrop-blur-md transition duration-200 ease-out hover:-translate-y-1 hover:bg-white/60 hover:shadow-lg active:translate-y-0 active:scale-95 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-100 dark:hover:bg-gray-700/80"
         >
           <i
             class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"
@@ -60,14 +62,18 @@
             minlength="3"
             maxlength="30"
             aria-describedby="username-error"
-            class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none"
+            class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500"
           />
           <ul id="username-rules" class="text-sm flex flex-col gap-1">
             <li data-rule="length" style="color: #6b7280">
               * Vähintään 3 merkkiä (<span id="username-count">0</span> / 3)
             </li>
           </ul>
-          <p id="username-error" class="text-sm text-red-600" hidden></p>
+          <p
+            id="username-error"
+            class="text-sm text-red-600 dark:text-red-400"
+            hidden
+          ></p>
         </div>
 
         <!-- Salasana -->
@@ -81,13 +87,13 @@
               placeholder="Anna salasana..."
               minlength="8"
               aria-describedby="password-error"
-              class="w-full rounded-xl border-2 border-gray-300 p-3 pr-14 text-lg focus:border-blue-600 focus:outline-none"
+              class="w-full rounded-xl border-2 border-gray-300 p-3 pr-14 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500"
             />
             <button
               type="button"
               id="toggle-password"
               aria-label="Näytä salasana"
-              class="absolute inset-y-0 right-0 px-4 text-gray-500 hover:text-blue-600"
+              class="absolute inset-y-0 right-0 px-4 text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
             >
               <i class="fa-solid fa-eye"></i>
             </button>
@@ -99,7 +105,11 @@
             <li data-rule="upper" style="color: #6b7280">* Iso kirjain</li>
             <li data-rule="number" style="color: #6b7280">* Numero</li>
           </ul>
-          <p id="password-error" class="text-sm text-red-600" hidden></p>
+          <p
+            id="password-error"
+            class="text-sm text-red-600 dark:text-red-400"
+            hidden
+          ></p>
         </div>
 
         <!-- Sähköposti -->
@@ -111,36 +121,52 @@
             name="email"
             placeholder="esimerkki@hfjdk.com"
             aria-describedby="email-error"
-            class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none"
+            class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500"
           />
-          <p id="email-error" class="text-sm text-red-600" hidden></p>
+          <p
+            id="email-error"
+            class="text-sm text-red-600 dark:text-red-400"
+            hidden
+          ></p>
         </div>
 
         <!-- Henkilötiedot -->
         <div class="flex flex-col gap-3 w-full">
           <h2 class="text-xl font-bold">Henkilötiedot</h2>
 
-          <label for="first_name" class="text-gray-700">Etunimi</label>
+          <label for="first_name" class="text-gray-700 dark:text-gray-300"
+            >Etunimi</label
+          >
           <input
             type="text"
             name="first_name"
             id="first_name"
             placeholder="Anna etunimi..."
             aria-describedby="first-name-error"
-            class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none"
+            class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500"
           />
-          <p id="first-name-error" class="text-sm text-red-600" hidden></p>
+          <p
+            id="first-name-error"
+            class="text-sm text-red-600 dark:text-red-400"
+            hidden
+          ></p>
 
-          <label for="last_name" class="text-gray-700">Sukunimi</label>
+          <label for="last_name" class="text-gray-700 dark:text-gray-300"
+            >Sukunimi</label
+          >
           <input
             type="text"
             name="last_name"
             id="last_name"
             placeholder="Anna sukunimi..."
             aria-describedby="last-name-error"
-            class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none"
+            class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500"
           />
-          <p id="last-name-error" class="text-sm text-red-600" hidden></p>
+          <p
+            id="last-name-error"
+            class="text-sm text-red-600 dark:text-red-400"
+            hidden
+          ></p>
         </div>
 
         <!-- Kuva -->
@@ -149,7 +175,7 @@
           <img
             src="images/placeholder.png"
             id="avatar-big-img"
-            class="w-full aspect-[4/3] object-contain rounded-2xl bg-gray-100"
+            class="w-full aspect-[4/3] object-contain rounded-2xl bg-gray-100 dark:bg-gray-800"
             alt="Käyttäjän kuva"
           />
 
@@ -161,7 +187,9 @@
               <i class="fa-solid fa-image"></i>
               Valitse kuva
             </label>
-            <span id="image-name" class="text-gray-500">Ei valittua kuvaa</span>
+            <span id="image-name" class="text-gray-500 dark:text-gray-400"
+              >Ei valittua kuvaa</span
+            >
           </div>
 
           <input
