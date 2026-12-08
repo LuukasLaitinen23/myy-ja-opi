@@ -106,7 +106,7 @@ const renderFrontpageProducts = (productsList: Product[]) => {
         <a class="flex flex-col justify-around bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] text-xl font-bold text-black product-card group dark:bg-gray-800 dark:shadow-black/60 dark:text-white
 " id="product-${product_id}-card" data-product-category="${category_id}" href="product.html?=${product_id}">
           <img src="${imgUrl}${image}" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
-          ${title}
+          <p class="break-all sm:break-auto">${title}</p>
           <div>
             <p class="text-sm text-gray-600 dark:text-gray-400
               ">${city}</p>
