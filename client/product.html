@@ -16,6 +16,7 @@
   <script src="build/map.js" type="module"></script>
   <script src="build/back.js" type="module"></script>
   <script src="build/footer.js" type="module"></script>
+  <script src="build/review-star.js" type="module"></script>
 </head>
 
 <body class="w-full flex flex-col items-center">
@@ -186,29 +187,63 @@
 
   <!-- REVIEW DIALOG -->
   <dialog id="review-dialog"
-    class="m-auto w-[90%] max-w-sm rounded-3xl p-7 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
-    <div class="flex flex-col gap-4 items-center">
-      <h2 id="review-dialog-title" class="text-xl font-bold">
+    class="m-auto w-[90%] max-w-sm overflow-hidden rounded-3xl p-0 shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
+
+    <!-- yläosa -->
+    <div class="flex flex-col items-center gap-1 bg-blue-600 px-7 pb-5 pt-6 text-center text-white">
+      <span class="flex size-12 items-center justify-center rounded-full bg-white/20 text-2xl">
+        <i class="fa-solid fa-ranking-star"></i>
+      </span>
+      <h2 id="review-dialog-title" class="mt-1 text-xl font-bold">
         Arvostele käyttäjä
       </h2>
-      <p id="review-dialog-text" class="text-gray-600">
-        Kuinka arvostelisit käyttäjän "<span id="review-dialog-user"></span>"?
+      <p id="review-dialog-text" class="text-sm text-blue-100">
+        Kuinka arvostelisit käyttäjän "<span id="review-dialog-user" class="font-semibold text-white"></span>"?
       </p>
-      <form id="review-form" class="flex flex-col gap-2">
-        <div class="flex flex-row gap-2">
-          <label>0</label>
-          <input id="rating" name="rating" type="range" min="0" max="5" step="0.5" required>
-          <label>5</label>
-        </div>
-        <!-- hidden form field to send seller_id with review -->
-        <input type="number" id="seller_id" name="seller_id" class="hidden">
-        <input type="submit" value="Arvostele"
-          class="rounded-full bg-blue-600 px-6 py-3 text-white hover:bg-blue-500 active:bg-blue-700">
-      </form>
-      <button type="button" id="review-dialog-close" class="text-sm text-gray-500 hover:text-gray-700">
-        Peruuta
-      </button>
     </div>
+
+    <!-- lomake -->
+    <form id="review-form" class="flex flex-col items-center gap-5 px-7 pb-6 pt-6">
+
+      <!-- tähdet -->
+      <div class="flex flex-col items-center gap-2">
+        <div id="review-stars" class="flex gap-1 text-4xl" role="radiogroup" aria-label="Arvosana">
+          <button type="button" data-value="1" aria-label="1 tähti"
+            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+          <button type="button" data-value="2" aria-label="2 tähteä"
+            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+          <button type="button" data-value="3" aria-label="3 tähteä"
+            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+          <button type="button" data-value="4" aria-label="4 tähteä"
+            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+          <button type="button" data-value="5" aria-label="5 tähteä"
+            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+        </div>
+        <p class="text-3xl font-bold text-gray-800">
+          <span id="review-value">0</span><span class="text-lg font-medium text-gray-400"> / 5</span>
+        </p>
+        <p id="review-label" class="h-5 text-sm font-medium text-gray-500">Valitse tähdet</p>
+      </div>
+
+      <!-- valittu arvosana lähtee tästä -->
+      <input id="rating" name="rating" type="hidden" value="0">
+
+      <!-- hidden form field to send seller_id with review -->
+      <input type="number" id="seller_id" name="seller_id" class="hidden">
+
+      <!-- napit -->
+      <div class="flex w-full flex-col gap-2">
+        <input type="submit" value="Arvostele" disabled
+          class="w-full cursor-pointer rounded-full bg-blue-600 px-6 py-3 font-semibold text-white
+                 transition duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-lg
+                 active:translate-y-0 active:scale-95 active:bg-blue-700
+                 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:bg-blue-600 disabled:hover:shadow-none">
+        <button type="button" id="review-dialog-close"
+          class="w-full rounded-full px-6 py-2 text-sm text-gray-500 transition hover:bg-gray-100 hover:text-gray-700">
+          Peruuta
+        </button>
+      </div>
+    </form>
   </dialog>
 </body>
 

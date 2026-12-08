@@ -1,33 +1,53 @@
 import { fetchData } from "./functions";
 import { apiUrl } from "./variables";
+
 const getUserReceivedReviews = async (user_id) => {
     return await fetchData(`${apiUrl}reviews/seller/${user_id}`);
 };
+
 const openReviewDialog = () => {
     const modal = document.querySelector("#review-dialog");
-    modal.showModal();
+    const form = document.querySelector("#review-form");
+    const rating = document.querySelector("#rating");
+    const submitBtn = form.querySelector('input[type="submit"]');
+
     const sellerUsername = document.querySelector("#product-seller-name")?.textContent;
     document.querySelector("#review-dialog-user").textContent = `${sellerUsername}`;
-    // back out of dialog
-    const cancel = document.querySelector("#review-dialog-close");
-    cancel.addEventListener("click", function () {
-        modal.close();
-    });
-    const form = document.querySelector("#review-form");
-    form.addEventListener("submit", async function (evt) {
+
+    // nollataan tähdet (ei form.reset(), ettei seller_id tyhjene)
+    rating.value = 0;
+    rating.dispatchEvent(new Event("input"));
+
+    modal.showModal();
+
+    // back out of dialog (once = kuuntelija poistuu käytön jälkeen)
+    document.querySelector("#review-dialog-close").addEventListener(
+        "click",
+        () => modal.close(),
+        { once: true }
+    );
+
+    // onsubmit korvaa edellisen käsittelijän, joten niitä ei kerry
+    form.onsubmit = async (evt) => {
         evt.preventDefault();
+        submitBtn.disabled = true;
         try {
             const review = new FormData(form);
             const response = await postReview(review);
-            if (response.review_id) {
+            if (response?.review_id) {
                 window.location.reload();
             }
         }
         catch (error) {
             console.log(error.message);
         }
-    });
+        finally {
+            // tähdet päättävät, onko nappi käytössä
+            submitBtn.disabled = Number(rating.value) < 1;
+        }
+    };
 };
+
 const postReview = async (form) => {
     const token = window.localStorage.getItem("token");
     if (!token) {
@@ -35,8 +55,8 @@ const postReview = async (form) => {
         return;
     }
     const review = {
-        seller_id: form.get("seller_id"),
-        rating: form.get("rating")
+        seller_id: Number(form.get("seller_id")),
+        rating: Number(form.get("rating"))
     };
     const options = {
         method: "POST",
@@ -48,6 +68,7 @@ const postReview = async (form) => {
     };
     return await fetchData(`${apiUrl}reviews`, options);
 };
+
 const renderUserPageReviews = (reviews) => {
     // alaosan täydelliset arvostelut missä päiväys arvostelija yms
     if (reviews.length > 0) {
@@ -69,6 +90,7 @@ const renderUserPageReviews = (reviews) => {
         }
     }
 };
+
 const calculateAverage = (reviews) => {
     let sum = 0;
     let avg = 0;
@@ -80,6 +102,7 @@ const calculateAverage = (reviews) => {
     }
     return avg;
 };
+
 const calculateUserReviewAverages = () => {
     // Laskee profiilisivulla olevien arvosteluiden keskiarvon
     // Sitten visualisoi ne tähtinä
@@ -96,4 +119,5 @@ const calculateUserReviewAverages = () => {
             : 'fa-regular fa-star text-gray-300';
     });
 };
+
 export { getUserReceivedReviews, openReviewDialog, postReview, renderUserPageReviews, calculateAverage, calculateUserReviewAverages };
