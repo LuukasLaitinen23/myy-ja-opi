@@ -394,3 +394,7 @@ header {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+html, body {
+  overflow-x: clip;
+}
