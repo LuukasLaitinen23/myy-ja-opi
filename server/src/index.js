@@ -53,7 +53,7 @@ app.use('/public', express.static('public'));
 app.use('/uploads', express.static('uploads'));
 
 // API "docs" using pug template engine
-app.get('/', (req, res) => {
+app.get('/docs', (req, res) => {
   res.render('index', {
     title: 'MYY JA OPI - API',
     message: 'MYY ja Opi -sovelluksen API-dokumentaatio!',
