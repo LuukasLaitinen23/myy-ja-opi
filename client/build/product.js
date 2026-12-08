@@ -33,14 +33,14 @@ const updateProduct = async (form) => {
     if (!token) {
         throw new Error('Sinulla ei ole oikeuksia muokata tuotetta.');
     }
-    const id = form.get("product_id");
-    form.delete("product_id");
+    const id = form.get('product_id');
+    form.delete('product_id');
     const options = {
-        method: "PUT",
+        method: 'PUT',
         headers: {
             Authorization: 'Bearer ' + token,
         },
-        body: form
+        body: form,
     };
     return await fetchData(`${apiUrl}products/${id}`, options);
 };
@@ -57,12 +57,15 @@ const renderFrontpageProducts = (productsList) => {
     for (const product of productsList) {
         const { product_id, title, price, image, city, category_id } = product;
         let cardHtml = `
-        <a class="flex flex-col justify-around bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] text-xl font-bold text-black product-card group" id="product-${product_id}-card" data-product-category="${category_id}" href="product.html?=${product_id}">
+        <a class="flex flex-col justify-around bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] text-xl font-bold text-black product-card group dark:bg-gray-800 dark:shadow-black/60
+" id="product-${product_id}-card" data-product-category="${category_id}" href="product.html?=${product_id}">
           <img src="${imgUrl}${image}" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
           ${title}
           <div>
-            <p class="text-sm text-gray-600">${city}</p>
-            <p class="text-xl text-green-600">${price}€</p>
+            <p class="text-sm text-gray-600 dark:text-gray-400
+              ">${city}</p>
+            <p class="text-xl text-green-600 dark:text-green-400
+              ">${price}€</p>
           </div>
         </a>
 
