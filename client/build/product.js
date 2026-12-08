@@ -44,6 +44,30 @@ const updateProduct = async (form) => {
     };
     return await fetchData(`${apiUrl}products/${id}`, options);
 };
+const productConditionPopup = () => {
+    const conditionDialog = document.getElementById('condition-dialog');
+    const conditionLabel = document.getElementById('condition-label');
+    document
+        .getElementById('condition-open')
+        .addEventListener('click', () => conditionDialog.showModal());
+    document
+        .getElementById('condition-done')
+        .addEventListener('click', () => conditionDialog.close());
+    conditionDialog.addEventListener('change', (e) => {
+        conditionLabel.textContent = e.target.dataset.label;
+        conditionLabel.classList.remove('text-gray-500', 'dark:text-gray-400');
+    });
+};
+const productImagePreview = () => {
+    document.getElementById('image').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            document.getElementById('product-big-img').src =
+                URL.createObjectURL(file);
+            document.getElementById('image-name').textContent = file.name;
+        }
+    });
+};
 // render on pages
 const renderFrontpageProducts = (productsList) => {
     const target = document.querySelector('#product-row');
@@ -190,4 +214,4 @@ const renderUsersProducts = (products, user_id) => {
         }
     }
 };
-export { getAllProducts, getProductById, uploadProduct, updateProduct, renderFrontpageProducts, renderUsersProducts, renderProductPage, renderProductEditPage, searchProducts, };
+export { getAllProducts, getProductById, uploadProduct, updateProduct, productConditionPopup, productImagePreview, renderFrontpageProducts, renderUsersProducts, renderProductPage, renderProductEditPage, searchProducts, };

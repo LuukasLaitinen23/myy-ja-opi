@@ -1,7 +1,7 @@
 import { checkToken, logUserIn, registerUser } from './authentication';
 import { getAllProductComments, postComment, renderProductComments, } from './comments';
 import { checkIfFaved, deleteFavorite, getAllUserFavorites, postFavorite, renderIfFaved, renderUserFavorites, } from './favorites';
-import { getAllProducts, getProductById, uploadProduct, updateProduct, renderFrontpageProducts, renderProductPage, renderUsersProducts, searchProducts, renderProductEditPage, } from './product';
+import { getAllProducts, getProductById, uploadProduct, updateProduct, renderFrontpageProducts, renderProductPage, renderUsersProducts, searchProducts, renderProductEditPage, productConditionPopup, productImagePreview, } from './product';
 import { calculateUserReviewAverages, getUserReceivedReviews, openReviewDialog, renderUserPageReviews, } from './reviews';
 import { getUserById, renderProductSeller, renderUserProfile, updateUser } from './user';
 import { loadNav } from './nav';
@@ -107,6 +107,9 @@ if (pathname == 'upload.html') {
     if (token) {
         const statusElement = document.querySelector('#upload-status');
         const submitButton = form.querySelector('input[type="submit"], button[type="submit"]');
+        // condition pop up
+        productConditionPopup();
+        productImagePreview();
         form.addEventListener('submit', async function (evt) {
             evt.preventDefault();
             if (submitButton)
@@ -153,6 +156,9 @@ if (pathname == 'edit_product.html' && id) {
         renderProductEditPage(productData);
         const statusElement = document.querySelector('#upload-status');
         const submitButton = form.querySelector('input[type="submit"], button[type="submit"]');
+        // condition pop up
+        productConditionPopup();
+        productImagePreview();
         // event listener
         form.addEventListener('submit', async function (evt) {
             evt.preventDefault();

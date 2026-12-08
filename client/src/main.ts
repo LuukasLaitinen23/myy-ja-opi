@@ -22,6 +22,8 @@ import {
   renderUsersProducts,
   searchProducts,
   renderProductEditPage,
+  productConditionPopup,
+  productImagePreview,
 } from './product';
 import {
   calculateUserReviewAverages,
@@ -170,6 +172,10 @@ if (pathname == 'upload.html') {
       'input[type="submit"], button[type="submit"]'
     ) as HTMLButtonElement | HTMLInputElement | null;
 
+    // condition pop up
+    productConditionPopup();
+    productImagePreview();
+
     form.addEventListener('submit', async function (evt) {
       evt.preventDefault();
 
@@ -227,6 +233,11 @@ if (pathname == 'edit_product.html' && id) {
     const submitButton = form.querySelector(
       'input[type="submit"], button[type="submit"]'
     ) as HTMLButtonElement | HTMLInputElement | null;
+
+    // condition pop up
+    productConditionPopup();
+    productImagePreview();
+
     // event listener
     form.addEventListener('submit', async function (evt) {
       evt.preventDefault();
