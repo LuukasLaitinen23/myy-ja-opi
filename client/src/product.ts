@@ -159,8 +159,6 @@ const renderProductPage = (productData: Product) => {
   }
   // categories
   document.querySelector('#product-category')!.textContent = category_name;
-  document.querySelector('#product-category')!.href =
-    `categories/${category_id}`;
   //address
   document.querySelector('#product-street-address')!.textContent =
     street_address;
