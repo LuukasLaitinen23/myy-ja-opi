@@ -1,139 +1,196 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Myy ja Opi</title>
 
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Myy ja Opi</title>
+    <link rel="icon" href="images/favicon.ico" sizes="any" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" type="text/css" href="src/style.css" />
+    <script src="build/nav.js" type="module"></script>
+    <script src="build/main.js" type="module"></script>
+    <script src="build/back.js" type="module"></script>
+    <script src="build/logout.js" type="module"></script>
+    <script src="build/footer.js" type="module"></script>
+  </head>
 
-  <link rel="icon" href="images/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" type="text/css" href="src/style.css">
-  <script src="build/nav.js" type="module"></script>
-  <script src="build/main.js" type="module"></script>
-  <script src="build/back.js" type="module"></script>
-  <script src="build/logout.js" type="module"></script>
-  <script src="build/footer.js" type="module"></script>
-</head>
-
-<body class="w-full flex flex-col items-center">
-
-  <main class="w-[92%] max-w-6xl mx-auto mb-32 px-2 py-6 flex flex-col gap-10">
-
-    <div class="hidden md:block sticky top-24 z-20 w-fit">
-      <button id="back-btn" type="button"
-        class="group flex flex-row items-center gap-2 rounded-xl border border-white/60 bg-white/40 p-3 text-black shadow-md backdrop-blur-md
-               transition duration-200 ease-out
-               hover:-translate-y-1 hover:bg-white/60 hover:shadow-lg
-               active:translate-y-0 active:scale-95">
-        <i class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i><span>Takaisin</span>
-      </button>
-    </div>
-
-    <!-- Käyttäjän tiedot -->
-    <section class="flex flex-col items-start gap-4">
-      <div id="user-info" class="flex flex-row items-center gap-5 bg-gray-200 p-5 rounded-2xl w-fit">
-        <img src="images/user-svgrepo-com.svg" id="user-avatar" alt="Käyttäjän kuva"
-          class="size-24 rounded-full bg-white p-2">
-        <div class="flex flex-col gap-1 text-lg break-all">
-          <p class="text-2xl font-bold"><span id="user-name">Käyttäjänimi</span></p>
-          <p><span id="user-first-name">Etu</span> <span id="user-last-name">Suku</span></p>
-          <p id="user-email">esimerkki@sähköposti.fi</p>
-          <p><i class="fa-solid fa-star text-yellow-400"></i> <span id="user-rating">0.0</span> tähteä</p>
-        </div>
-      </div>
-      <!-- painikkeet näkyvät vain käyttäjän omalla sivulla! -->
-      <div id="user-action-btns" class="hidden flex flex-row flex-wrap gap-2">
-        <button type="button" id="user-edit-btn" class="flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 transition duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-lg
-                 active:translate-y-0 active:scale-95 active:bg-blue-700">
-          <i class="fa-solid fa-pen-to-square"></i>Muokkaa tietoja
-        </button>
-
-        <button type="button" id="logout-btn" class="flex flex-row items-center gap-2 rounded-xl bg-red-600 p-3 text-white
-                 transition duration-200 hover:-translate-y-0.5 hover:bg-red-500 hover:shadow-lg
-                 active:translate-y-0 active:scale-95 active:bg-red-700">
-          <i class="fa-solid fa-right-from-bracket"></i>Kirjaudu ulos
+  <body
+    class="w-full flex flex-col items-center dark:bg-gray-900 dark:text-gray-100"
+  >
+    <main
+      class="w-[92%] max-w-6xl mx-auto mb-32 px-2 py-6 flex flex-col gap-10"
+    >
+      <div class="hidden md:block sticky top-24 z-20 w-fit">
+        <button
+          id="back-btn"
+          type="button"
+          class="group flex flex-row items-center gap-2 rounded-xl border border-white/60 bg-white/40 p-3 text-black shadow-md backdrop-blur-md transition duration-200 ease-out hover:-translate-y-1 hover:bg-white/60 hover:shadow-lg active:translate-y-0 active:scale-95 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-100 dark:hover:bg-gray-700/80"
+        >
+          <i
+            class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"
+          ></i
+          ><span>Takaisin</span>
         </button>
       </div>
-    </section>
 
-    <!-- Käyttäjä myy -->
-    <section class="w-full flex flex-col gap-4">
-      <h2 id="user-selling" class="text-2xl font-bold">Käyttäjä myy</h2>
-      <!-- mitä käyttäjä myy -->
-
-      <div id="user-selling-container" class="overflow-x-auto flex flex-row gap-4 w-full py-3 text-lg text-gray-500
-        [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-
-        Ei tuotteita.
-
-      </div>
-    </section>
-
-    <!-- Suosikit -->
-    <section class="w-full flex flex-col gap-4">
-      <h2 id="user-favorites" class="text-2xl font-bold">Käyttäjän tykkäämät</h2>
-      <!-- mistä tuotteista tämä käyttäjä on tykännyt -->
-
-      <div id="user-favorites-container" class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 text-lg text-gray-500
-        [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-
-        Ei tuotteita.
-
-      </div>
-    </section>
-
-    <!-- Arvostelut -->
-    <section class="w-full flex flex-col gap-4">
-
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <h2 id="user-reviews" class="text-2xl font-bold">Saadut arvostelut</h2>
-        <div class="flex items-center gap-2 text-lg">
-          <div id="rating-stars" class="flex gap-1">
-            <i class="fa-regular fa-star text-gray-300"></i>
-            <i class="fa-regular fa-star text-gray-300"></i>
-            <i class="fa-regular fa-star text-gray-300"></i>
-            <i class="fa-regular fa-star text-gray-300"></i>
-            <i class="fa-regular fa-star text-gray-300"></i>
+      <!-- Käyttäjän tiedot -->
+      <section class="flex flex-col items-start gap-4">
+        <div
+          id="user-info"
+          class="flex flex-row items-center gap-5 bg-gray-200 dark:bg-gray-800 p-5 rounded-2xl w-fit"
+        >
+          <img
+            src="images/user-svgrepo-com.svg"
+            id="user-avatar"
+            alt="Käyttäjän kuva"
+            class="size-24 rounded-full bg-white dark:bg-gray-200 p-2"
+          />
+          <div class="flex flex-col gap-1 text-lg break-all">
+            <p class="text-2xl font-bold">
+              <span id="user-name">Käyttäjänimi</span>
+            </p>
+            <p>
+              <span id="user-first-name">Etu</span>
+              <span id="user-last-name">Suku</span>
+            </p>
+            <p id="user-email">esimerkki@sähköposti.fi</p>
+            <p>
+              <i class="fa-solid fa-star text-yellow-400"></i>
+              <span id="user-rating">0.0</span> tähteä
+            </p>
           </div>
-          <span id="rating-average" class="font-bold">0.0</span>
-          <span id="rating-count" class="text-gray-500">(<span id="rating-amount">0</span> arvostelua)</span>
         </div>
+        <!-- painikkeet näkyvät vain käyttäjän omalla sivulla! -->
+        <div id="user-action-btns" class="hidden flex flex-row flex-wrap gap-2">
+          <button
+            type="button"
+            id="user-edit-btn"
+            class="flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 transition duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-lg active:translate-y-0 active:scale-95 active:bg-blue-700"
+          >
+            <i class="fa-solid fa-pen-to-square"></i>Muokkaa tietoja
+          </button>
+
+          <button
+            type="button"
+            id="logout-btn"
+            class="flex flex-row items-center gap-2 rounded-xl bg-red-600 p-3 text-white transition duration-200 hover:-translate-y-0.5 hover:bg-red-500 hover:shadow-lg active:translate-y-0 active:scale-95 active:bg-red-700"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i>Kirjaudu ulos
+          </button>
+        </div>
+      </section>
+
+      <!-- Käyttäjä myy -->
+      <section class="w-full flex flex-col gap-4">
+        <h2 id="user-selling" class="text-2xl font-bold">Käyttäjä myy</h2>
+        <!-- mitä käyttäjä myy -->
+
+        <div
+          id="user-selling-container"
+          class="overflow-x-auto flex flex-row gap-4 w-full py-3 text-lg text-gray-500 dark:text-gray-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          Ei tuotteita.
+        </div>
+      </section>
+
+      <!-- Suosikit -->
+      <section class="w-full flex flex-col gap-4">
+        <h2 id="user-favorites" class="text-2xl font-bold">
+          Käyttäjän tykkäämät
+        </h2>
+        <!-- mistä tuotteista tämä käyttäjä on tykännyt -->
+
+        <div
+          id="user-favorites-container"
+          class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 text-lg text-gray-500 dark:text-gray-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          Ei tuotteita.
+        </div>
+      </section>
+
+      <!-- Arvostelut -->
+      <section class="w-full flex flex-col gap-4">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <h2 id="user-reviews" class="text-2xl font-bold">
+            Saadut arvostelut
+          </h2>
+          <div class="flex items-center gap-2 text-lg">
+            <div id="rating-stars" class="flex gap-1">
+              <i
+                class="fa-regular fa-star text-gray-300 dark:text-gray-600"
+              ></i>
+              <i
+                class="fa-regular fa-star text-gray-300 dark:text-gray-600"
+              ></i>
+              <i
+                class="fa-regular fa-star text-gray-300 dark:text-gray-600"
+              ></i>
+              <i
+                class="fa-regular fa-star text-gray-300 dark:text-gray-600"
+              ></i>
+              <i
+                class="fa-regular fa-star text-gray-300 dark:text-gray-600"
+              ></i>
+            </div>
+            <span id="rating-average" class="font-bold">0.0</span>
+            <span id="rating-count" class="text-gray-500 dark:text-gray-400"
+              >(<span id="rating-amount">0</span> arvostelua)</span
+            >
+          </div>
+        </div>
+        <!-- käyttäjän saamat arvostelut muilta -->
+
+        <div
+          id="reviews-container"
+          class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3 dark:text-gray-400 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          Ei arvosteluja.
+        </div>
+      </section>
+    </main>
+
+    <!-- Kirjautumis- / rekisteröitymispopup -->
+    <dialog
+      id="auth-dialog"
+      class="m-auto w-[90%] max-w-sm rounded-3xl p-7 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm dark:bg-gray-800 dark:text-gray-100 dark:backdrop:bg-black/70"
+    >
+      <div class="flex flex-col gap-4 text-center">
+        <h2 id="auth-dialog-title" class="text-xl font-bold">
+          Kirjaudu sisään
+        </h2>
+        <p id="auth-dialog-text" class="text-gray-600 dark:text-gray-300">
+          Haluatko kirjautua sisään vai luoda uuden tunnuksen?
+        </p>
+
+        <a
+          href="login.html"
+          class="rounded-full bg-blue-600 px-6 py-3 text-white hover:bg-blue-500 active:bg-blue-700"
+        >
+          Kirjaudu
+        </a>
+        <a
+          href="register.html"
+          class="rounded-full bg-sky-200 px-6 py-3 text-blue-900 hover:bg-sky-300 active:bg-sky-400 dark:bg-sky-900 dark:text-sky-100 dark:hover:bg-sky-800 dark:active:bg-sky-700"
+        >
+          Rekisteröidy
+        </a>
+        <button
+          type="button"
+          id="auth-dialog-close"
+          class="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+        >
+          Peruuta
+        </button>
       </div>
-      <!-- käyttäjän saamat arvostelut muilta -->
-
-      <div id="reviews-container" class="overflow-x-auto flex flex-row flex-nowrap gap-4 w-full py-3
-        [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-
-        Ei arvosteluja.
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Kirjautumis- / rekisteröitymispopup -->
-  <dialog id="auth-dialog"
-    class="m-auto w-[90%] max-w-sm rounded-3xl p-7 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
-    <div class="flex flex-col gap-4 text-center">
-      <h2 id="auth-dialog-title" class="text-xl font-bold">Kirjaudu sisään</h2>
-      <p id="auth-dialog-text" class="text-gray-600">Haluatko kirjautua sisään vai luoda uuden tunnuksen?</p>
-
-      <a href="login.html" class="rounded-full bg-blue-600 px-6 py-3 text-white hover:bg-blue-500 active:bg-blue-700">
-        Kirjaudu
-      </a>
-      <a href="register.html"
-        class="rounded-full bg-sky-200 px-6 py-3 text-blue-900 hover:bg-sky-300 active:bg-sky-400">
-        Rekisteröidy
-      </a>
-      <button type="button" id="auth-dialog-close" class="text-sm text-gray-500 hover:text-gray-700">
-        Peruuta
-      </button>
-    </div>
-  </dialog>
-
-</body>
-
+    </dialog>
+  </body>
 </html>
