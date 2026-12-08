@@ -77,22 +77,6 @@ const renderFrontpageProducts = (productsList: Product[]) => {
       product;
     let cardHtml = `
         <div class="flex flex-col justify-around bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] product-card group" id="product-${product_id}-card" data-product-category="${category_id}">
-          <button id="product-${product_id}-heart"
-          class="absolute hidden
-          rounded-full
-          bg-white
-          text-stone-400
-          w-10
-          h-10
-          top-4
-          left-4
-          shadow-md
-          shadow-black/30
-          group-hover:block
-          hover:text-red-400
-          active:text-red-600">
-          <i class="fa-solid fa-heart"></i>
-          </button>
           <a class="text-xl font-bold text-black" href="product.html?=${product_id}">
           <img src="${imgUrl}${image}" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
           ${title}</a>
