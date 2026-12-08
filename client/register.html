@@ -1,233 +1,138 @@
 <!doctype html>
 <html lang="fi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
-    <title>Myy ja Opi</title>
 
-    <link rel="icon" href="images/favicon.ico" sizes="any" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" type="text/css" href="src/style.css" />
-    <script src="build/main.js" type="module"></script>
-    <script src="build/nav.js" type="module"></script>
-    <script src="build/back.js" type="module"></script>
-    <script src="build/footer.js" type="module"></script>
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Myy ja Opi</title>
 
-  <body
-    class="w-full flex flex-col items-center dark:bg-gray-900 dark:text-gray-100"
-  >
-    <main class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8">
-      <div class="hidden md:block sticky top-24 z-20 w-fit">
-        <button
-          id="back-btn"
-          type="button"
-          class="group flex flex-row items-center gap-2 rounded-xl border border-white/60 bg-white/40 p-3 text-black shadow-md backdrop-blur-md transition duration-200 ease-out hover:scale-105 hover:bg-white/60 hover:shadow-lg active:translate-y-0 active:scale-95 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-100 dark:hover:bg-gray-700/80"
-        >
-          <i
-            class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"
-          ></i
-          ><span>Takaisin</span>
-        </button>
+  <link rel="icon" href="images/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" type="text/css" href="src/style.css" />
+  <script src="build/main.js" type="module"></script>
+  <script src="build/nav.js" type="module"></script>
+  <script src="build/back.js" type="module"></script>
+  <script src="build/footer.js" type="module"></script>
+</head>
+
+<body class="w-full flex flex-col items-center dark:bg-gray-900 dark:text-gray-100">
+  <main class="w-[92%] max-w-2xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8 dark:text-gray-100">
+    <div class="hidden md:block sticky top-24 z-20 w-fit">
+      <button id="back-btn" type="button"
+        class="group flex flex-row items-center gap-2 rounded-xl border border-white/60 bg-white/40 p-3 text-black shadow-md backdrop-blur-md transition duration-200 ease-out hover:scale-105 hover:bg-white/60 hover:shadow-lg active:translate-y-0 active:scale-95 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-100 dark:hover:bg-gray-700/80">
+        <i
+          class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i><span>Takaisin</span>
+      </button>
+    </div>
+
+    <form id="register-form" novalidate class="hidden w-full flex flex-col gap-8" name="register-form">
+      <div class="flex flex-col gap-2">
+        <h1 class="text-3xl font-bold">Rekisteröidy</h1>
+        <p class="text-gray-600 dark:text-gray-400">
+          Tähdellä merkityt kentät ovat pakollisia.
+        </p>
       </div>
 
-      <form
-        id="register-form"
-        novalidate
-        class="hidden w-full flex flex-col gap-8"
-        name="register-form"
-      >
-        <div class="flex flex-col gap-2">
-          <h1 class="text-3xl font-bold">Rekisteröidy</h1>
-          <p class="text-gray-600 dark:text-gray-400">
-            Tähdellä merkityt kentät ovat pakollisia.
-          </p>
+      <!-- Käyttäjänimi -->
+      <div class="flex flex-col gap-3 w-full">
+        <label for="username" class="text-xl font-bold">Käyttäjänimi*</label>
+        <input type="text" id="username" name="username" placeholder="Keksi käyttäjänimi..." required minlength="3"
+          maxlength="30" aria-describedby="username-error"
+          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500" />
+        <ul id="username-rules" class="text-sm flex flex-col gap-1">
+          <li data-rule="length" style="color: #6b7280">
+            * Vähintään 3 merkkiä (<span id="username-count">0</span> / 3)
+          </li>
+        </ul>
+        <p id="username-error" class="text-sm text-red-600 dark:text-red-400" hidden></p>
+      </div>
+
+      <!-- Salasana -->
+      <div class="flex flex-col gap-3 w-full">
+        <label for="password" class="text-xl font-bold">Salasana*</label>
+        <div class="relative w-full">
+          <input type="password" id="password" name="password" placeholder="Keksi salasana..." required minlength="8"
+            aria-describedby="password-error"
+            class="w-full rounded-xl border-2 border-gray-300 p-3 pr-14 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500" />
+          <button type="button" id="toggle-password" aria-label="Näytä salasana"
+            class="absolute inset-y-0 right-0 px-4 text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400">
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+        <ul id="password-rules" class="text-sm flex flex-col gap-1">
+          <li data-rule="length" style="color: #6b7280">
+            * Vähintään 8 merkkiä (<span id="password-count">0</span> / 8)
+          </li>
+          <li data-rule="upper" style="color: #6b7280">* Iso kirjain</li>
+          <li data-rule="number" style="color: #6b7280">* Numero</li>
+        </ul>
+        <p id="password-error" class="text-sm text-red-600 dark:text-red-400" hidden></p>
+      </div>
+
+      <!-- Sähköposti -->
+      <div class="flex flex-col gap-3 w-full">
+        <label for="email" class="text-xl font-bold">Sähköposti*</label>
+        <input type="email" id="email" name="email" placeholder="esimerkki@hfjdk.com" required
+          aria-describedby="email-error"
+          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500" />
+        <p id="email-error" class="text-sm text-red-600 dark:text-red-400" hidden></p>
+      </div>
+
+      <!-- Henkilötiedot -->
+      <div class="flex flex-col gap-3 w-full">
+        <h2 class="text-xl font-bold">Henkilötiedot*</h2>
+
+        <label for="first_name" class="text-gray-700 dark:text-gray-300">Etunimi</label>
+        <input type="text" name="first_name" id="first_name" placeholder="Anna etunimi..." required
+          aria-describedby="first-name-error"
+          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500" />
+        <p id="first-name-error" class="text-sm text-red-600 dark:text-red-400" hidden></p>
+
+        <label for="last_name" class="text-gray-700 dark:text-gray-300">Sukunimi</label>
+        <input type="text" name="last_name" id="last_name" placeholder="Anna sukunimi..." required
+          aria-describedby="last-name-error"
+          class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500" />
+        <p id="last-name-error" class="text-sm text-red-600 dark:text-red-400" hidden></p>
+      </div>
+
+      <!-- Kuva -->
+      <div class="flex flex-col gap-3 w-full">
+        <span class="text-xl font-bold">Kuva*</span>
+        <img src="images/placeholder.png" id="avatar-big-img"
+          class="w-full aspect-[4/3] object-contain rounded-2xl bg-gray-100 dark:bg-gray-800" alt="Käyttäjän kuva" />
+
+        <div class="flex flex-wrap items-center gap-4">
+          <label for="avatar"
+            class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-lg font-semibold text-white hover:bg-blue-700 active:bg-blue-800">
+            <i class="fa-solid fa-image"></i>
+            Valitse kuva
+          </label>
+          <span id="image-name" class="text-gray-500 dark:text-gray-400">Ei valittua kuvaa</span>
         </div>
 
-        <!-- Käyttäjänimi -->
-        <div class="flex flex-col gap-3 w-full">
-          <label for="username" class="text-xl font-bold">Käyttäjänimi*</label>
-          <input
-            type="text"
-            id="username"
-            name="username"
-            placeholder="Keksi käyttäjänimi..."
-            required
-            minlength="3"
-            maxlength="30"
-            aria-describedby="username-error"
-            class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500"
-          />
-          <ul id="username-rules" class="text-sm flex flex-col gap-1">
-            <li data-rule="length" style="color: #6b7280">
-              * Vähintään 3 merkkiä (<span id="username-count">0</span> / 3)
-            </li>
-          </ul>
-          <p
-            id="username-error"
-            class="text-sm text-red-600 dark:text-red-400"
-            hidden
-          ></p>
-        </div>
+        <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" required class="sr-only" />
+      </div>
 
-        <!-- Salasana -->
-        <div class="flex flex-col gap-3 w-full">
-          <label for="password" class="text-xl font-bold">Salasana*</label>
-          <div class="relative w-full">
-            <input
-              type="password"
-              id="password"
-              name="password"
-              placeholder="Keksi salasana..."
-              required
-              minlength="8"
-              aria-describedby="password-error"
-              class="w-full rounded-xl border-2 border-gray-300 p-3 pr-14 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500"
-            />
-            <button
-              type="button"
-              id="toggle-password"
-              aria-label="Näytä salasana"
-              class="absolute inset-y-0 right-0 px-4 text-gray-500 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400"
-            >
-              <i class="fa-solid fa-eye"></i>
-            </button>
-          </div>
-          <ul id="password-rules" class="text-sm flex flex-col gap-1">
-            <li data-rule="length" style="color: #6b7280">
-              * Vähintään 8 merkkiä (<span id="password-count">0</span> / 8)
-            </li>
-            <li data-rule="upper" style="color: #6b7280">* Iso kirjain</li>
-            <li data-rule="number" style="color: #6b7280">* Numero</li>
-          </ul>
-          <p
-            id="password-error"
-            class="text-sm text-red-600 dark:text-red-400"
-            hidden
-          ></p>
-        </div>
+      <input type="submit" value="Rekisteröidy"
+        class="w-full bg-blue-600 p-4 rounded-2xl text-white text-lg font-semibold cursor-pointer" />
+    </form>
+  </main>
 
-        <!-- Sähköposti -->
-        <div class="flex flex-col gap-3 w-full">
-          <label for="email" class="text-xl font-bold">Sähköposti*</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="esimerkki@hfjdk.com"
-            required
-            aria-describedby="email-error"
-            class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500"
-          />
-          <p
-            id="email-error"
-            class="text-sm text-red-600 dark:text-red-400"
-            hidden
-          ></p>
-        </div>
+  <script src="build/register.js" type="module"></script>
 
-        <!-- Henkilötiedot -->
-        <div class="flex flex-col gap-3 w-full">
-          <h2 class="text-xl font-bold">Henkilötiedot*</h2>
+  <script>
+    // Kuvan esikatselu
+    document.getElementById('avatar').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        document.getElementById('avatar-big-img').src =
+          URL.createObjectURL(file);
+        document.getElementById('image-name').textContent = file.name;
+      }
+    });
+  </script>
+</body>
 
-          <label for="first_name" class="text-gray-700 dark:text-gray-300"
-            >Etunimi</label
-          >
-          <input
-            type="text"
-            name="first_name"
-            id="first_name"
-            placeholder="Anna etunimi..."
-            required
-            aria-describedby="first-name-error"
-            class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500"
-          />
-          <p
-            id="first-name-error"
-            class="text-sm text-red-600 dark:text-red-400"
-            hidden
-          ></p>
-
-          <label for="last_name" class="text-gray-700 dark:text-gray-300"
-            >Sukunimi</label
-          >
-          <input
-            type="text"
-            name="last_name"
-            id="last_name"
-            placeholder="Anna sukunimi..."
-            required
-            aria-describedby="last-name-error"
-            class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500"
-          />
-          <p
-            id="last-name-error"
-            class="text-sm text-red-600 dark:text-red-400"
-            hidden
-          ></p>
-        </div>
-
-        <!-- Kuva -->
-        <div class="flex flex-col gap-3 w-full">
-          <span class="text-xl font-bold">Kuva*</span>
-          <img
-            src="images/placeholder.png"
-            id="avatar-big-img"
-            class="w-full aspect-[4/3] object-contain rounded-2xl bg-gray-100 dark:bg-gray-800"
-            alt="Käyttäjän kuva"
-          />
-
-          <div class="flex flex-wrap items-center gap-4">
-            <label
-              for="avatar"
-              class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-lg font-semibold text-white hover:bg-blue-700 active:bg-blue-800"
-            >
-              <i class="fa-solid fa-image"></i>
-              Valitse kuva
-            </label>
-            <span id="image-name" class="text-gray-500 dark:text-gray-400"
-              >Ei valittua kuvaa</span
-            >
-          </div>
-
-          <input
-            type="file"
-            id="avatar"
-            name="avatar"
-            accept="image/png, image/jpeg"
-            required
-            class="sr-only"
-          />
-        </div>
-
-        <input
-          type="submit"
-          value="Rekisteröidy"
-          class="w-full bg-blue-600 p-4 rounded-2xl text-white text-lg font-semibold cursor-pointer"
-        />
-      </form>
-    </main>
-
-    <script src="build/register.js" type="module"></script>
-
-    <script>
-      // Kuvan esikatselu
-      document.getElementById('avatar').addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (file) {
-          document.getElementById('avatar-big-img').src =
-            URL.createObjectURL(file);
-          document.getElementById('image-name').textContent = file.name;
-        }
-      });
-    </script>
-  </body>
 </html>

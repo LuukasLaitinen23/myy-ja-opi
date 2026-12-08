@@ -1,386 +1,253 @@
 <!doctype html>
 <html lang="fi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
-    <title>Myy ja Opi</title>
 
-    <link rel="icon" href="images/favicon.ico" sizes="any" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" type="text/css" href="src/style.css" />
-    <script src="build/nav.js" type="module"></script>
-    <script src="build/main.js" type="module"></script>
-    <script src="build/map.js" type="module"></script>
-    <script src="build/back.js" type="module"></script>
-    <script src="build/footer.js" type="module"></script>
-    <script src="build/review-star.js" type="module"></script>
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Myy ja Opi</title>
 
-  <body
-    class="w-full flex flex-col items-center dark:bg-gray-900 dark:text-gray-100"
-  >
-    <main class="w-[92%] max-w-6xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8">
-      <!-- takaisin-nappi -->
-      <div class="hidden md:block sticky top-24 z-20 w-fit">
-        <button
-          id="back-btn"
-          type="button"
-          class="group flex flex-row items-center gap-2 rounded-xl border border-white/60 bg-white/40 p-3 text-black shadow-md backdrop-blur-md transition duration-200 ease-out hover:scale-105 hover:bg-white/60 hover:shadow-lg active:translate-y-0 active:scale-95 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-100 dark:hover:bg-gray-700/80"
-        >
-          <i
-            class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"
-          ></i
-          ><span>Takaisin</span>
-        </button>
+  <link rel="icon" href="images/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" type="text/css" href="src/style.css" />
+  <script src="build/nav.js" type="module"></script>
+  <script src="build/main.js" type="module"></script>
+  <script src="build/map.js" type="module"></script>
+  <script src="build/back.js" type="module"></script>
+  <script src="build/footer.js" type="module"></script>
+  <script src="build/review-star.js" type="module"></script>
+</head>
+
+<body class="w-full flex flex-col items-center dark:bg-gray-900 dark:text-gray-100">
+  <main class="w-[92%] max-w-6xl mx-auto mb-32 px-2 py-6 flex flex-col gap-8 dark:text-gray-100">
+    <!-- takaisin-nappi -->
+    <div class="hidden md:block sticky top-24 z-20 w-fit">
+      <button id="back-btn" type="button"
+        class="group flex flex-row items-center gap-2 rounded-xl border border-white/60 bg-white/40 p-3 text-black shadow-md backdrop-blur-md transition duration-200 ease-out hover:scale-105 hover:bg-white/60 hover:shadow-lg active:translate-y-0 active:scale-95 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-100 dark:hover:bg-gray-700/80">
+        <i
+          class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i><span>Takaisin</span>
+      </button>
+    </div>
+
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-start">
+      <!-- kuva -->
+      <div class="w-full max-w-md self-center lg:self-start lg:w-[45%] lg:max-w-none lg:sticky lg:top-24">
+        <img src="images/placeholder.jpg" id="product-img" alt="Tuotteen kuva" fetchpriority="high"
+          class="w-full h-auto aspect-square object-contain" />
       </div>
 
-      <div class="flex flex-col gap-8 lg:flex-row lg:items-start">
-        <!-- kuva -->
-        <div
-          class="w-full max-w-md self-center lg:self-start lg:w-[45%] lg:max-w-none lg:sticky lg:top-24"
-        >
-          <img
-            src="images/placeholder.jpg"
-            id="product-img"
-            alt="Tuotteen kuva"
-            fetchpriority="high"
-            class="w-full h-auto aspect-square object-contain"
-          />
+      <!-- tiedot -->
+      <div class="flex flex-col gap-8 w-full lg:flex-1">
+        <div class="flex flex-col gap-3">
+          <h1 id="product-title" class="text-3xl font-bold"></h1>
+          <div class="flex flex-col gap-1">
+            <!-- teksti muutetaan "myyty" jos on saatu myydyksi -->
+            <p id="product-sold-status" class="text-base">Myydään</p>
+            <p class="text-3xl font-bold text-green-700 dark:text-green-400">
+              <span id="product-price">0</span>€
+            </p>
+          </div>
         </div>
 
-        <!-- tiedot -->
-        <div class="flex flex-col gap-8 w-full lg:flex-1">
-          <div class="flex flex-col gap-3">
-            <h1 id="product-title" class="text-3xl font-bold"></h1>
-            <div class="flex flex-col gap-1">
-              <!-- teksti muutetaan "myyty" jos on saatu myydyksi -->
-              <p id="product-sold-status" class="text-base">Myydään</p>
-              <p class="text-3xl font-bold text-green-700 dark:text-green-400">
-                <span id="product-price">0</span>€
-              </p>
-            </div>
-          </div>
+        <section class="flex flex-row flex-wrap gap-2">
+          <!-- näkyy vain käyttäjälle itselle -->
+          <button id="product-edit-btn" type="button" aria-label="Muokkaa"
+            class="hidden flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700">
+            <i class="fa-solid fa-pen-to-square"></i><span class="hidden md:block">Muokkaa</span>
+          </button>
 
-          <section class="flex flex-row flex-wrap gap-2">
-            <!-- näkyy vain käyttäjälle itselle -->
-            <button
-              id="product-edit-btn"
-              type="button"
-              aria-label="Muokkaa"
-              class="hidden flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700"
-            >
-              <i class="fa-solid fa-pen-to-square"></i
-              ><span class="hidden md:block">Muokkaa</span>
-            </button>
-
-            <!--
+          <!--
           <button id="purchase-btn" type="button"
             class="flex flex-row items-center gap-2 bg-blue-600 text-white rounded-xl p-3 active:bg-blue-700">
             <i class="fa-solid fa-cart-shopping"></i><span class="hidden md:block">Lisää ostoskoriin</span>
           </button>-->
 
-            <button
-              id="like-btn"
-              type="button"
-              aria-label="Tykkää"
-              class="hidden flex flex-row items-center gap-2 rounded-xl bg-red-100 p-3 text-red-400 active:text-red-500 active:bg-red-300 dark:bg-red-950/60 dark:text-red-400 dark:active:bg-red-900"
-            >
-              <i class="fa-solid fa-heart"></i
-              ><span class="hidden md:block">Tykkää</span>
-            </button>
-
-            <button
-              id="product-map-btn"
-              type="button"
-              aria-label="Kartta"
-              class="flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700"
-            >
-              <i class="fa-solid fa-location-dot"></i
-              ><span class="hidden md:block">Kartta</span>
-            </button>
-          </section>
-
-          <section class="flex flex-col gap-2">
-            <h2 class="text-2xl font-bold">Kuvaus</h2>
-            <p id="product-description"></p>
-          </section>
-
-          <section class="flex flex-col gap-2">
-            <h2 class="text-2xl font-bold">Lisätietoa</h2>
-            <div class="flex flex-col gap-1">
-              <p><b>Kunto: </b><span id="product-condition">Kunto</span></p>
-              <p>
-                <b>Kategoria: </b><span id="product-category">Kategoria</span>
-              </p>
-              <p>
-                <b>Sijainti: </b><span id="product-street-address">Osoite</span>
-                <span id="product-postal-code">00000</span>
-                <span id="product-city">Espoo</span>
-              </p>
-              <p>
-                <b>Lisätty: </b><span id="product-creation-date">1.1.2026</span>
-              </p>
-            </div>
-          </section>
-
-          <section class="flex flex-col gap-2">
-            <h2 class="text-2xl font-bold">Tietoa myyjästä</h2>
-            <div class="flex flex-row gap-2 items-center">
-              <a
-                href="#"
-                id="product-seller-info"
-                class="flex flex-row items-center gap-3 bg-gray-200 dark:bg-gray-800 p-3 rounded-full w-fit"
-              >
-                <img
-                  src="images/user-svgrepo-com.svg"
-                  id="product-seller-avatar"
-                  alt="Myyjän kuva"
-                  class="bg-white dark:bg-gray-200 size-12 rounded-full"
-                />
-                <div>
-                  <p
-                    class="font-bold text-blue-600 dark:text-blue-400"
-                    id="product-seller-name"
-                  >
-                    Myyjänkäyttis
-                  </p>
-                  <p><span id="product-seller-rating">0</span>/5 tähteä</p>
-                </div>
-              </a>
-              <button
-                id="rate-seller-btn"
-                type="button"
-                class="hidden flex flex-row items-center gap-2 bg-blue-600 text-white rounded-full p-3 hover:bg-blue-500 active:bg-blue-700"
-              >
-                <i class="fa-solid fa-star"></i> Arvostele
-              </button>
-            </div>
-          </section>
-
-          <section class="flex flex-col gap-2">
-            <h2 class="text-2xl font-bold">Kommentit</h2>
-            <form id="product-comment-form" class="hidden flex flex-col gap-2">
-              <label for="comment-content" class="text-xl font-bold"
-                >Kirjoita kommentti</label
-              >
-              <textarea
-                id="comment-content"
-                name="content"
-                rows="3"
-                placeholder="Kirjoita..."
-                maxlength="255"
-                required
-                class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500"
-              ></textarea>
-              <input
-                type="submit"
-                id="comment-send"
-                value="Lisää kommentti"
-                class="w-fit bg-blue-600 p-4 rounded-2xl text-white text-lg font-semibold cursor-pointer"
-              />
-            </form>
-            <div id="product-comment-section" class="flex flex-col gap-2"></div>
-          </section>
-        </div>
-      </div>
-    </main>
-
-    <!-- kartta-popup (piilossa kunnes Kartta-nappia painetaan) -->
-    <div
-      id="map-popup"
-      class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50 backdrop-blur-sm p-4"
-    >
-      <div
-        class="w-full max-w-2xl rounded-2xl bg-white dark:bg-gray-800 dark:text-gray-100 shadow-xl overflow-hidden"
-      >
-        <div
-          class="flex items-center justify-between gap-4 p-3 border-b border-gray-200 dark:border-gray-700"
-        >
-          <h2 class="text-lg font-bold">
-            <i
-              class="fa-solid fa-location-dot text-blue-600 dark:text-blue-400"
-            ></i>
-            Sijainti
-          </h2>
-          <button
-            id="map-close-btn"
-            type="button"
-            aria-label="Sulje"
-            class="rounded-full size-10 hover:bg-gray-100 active:bg-gray-200 dark:hover:bg-gray-700 dark:active:bg-gray-600"
-          >
-            <i class="fa-solid fa-xmark"></i>
+          <button id="like-btn" type="button" aria-label="Tykkää"
+            class="hidden flex flex-row items-center gap-2 rounded-xl bg-red-100 p-3 text-red-400 active:text-red-500 active:bg-red-300 dark:bg-red-950/60 dark:text-red-400 dark:active:bg-red-900">
+            <i class="fa-solid fa-heart"></i><span class="hidden md:block">Tykkää</span>
           </button>
-        </div>
 
-        <!-- kartta tulee tähän -->
-        <div
-          id="map-container"
-          class="flex flex-col items-center justify-center gap-2 w-full h-[60vh] bg-gray-100 text-gray-500 dark:bg-gray-900 dark:text-gray-400"
-        >
-          <i class="fa-solid fa-map-location-dot text-5xl"></i>
-          <p>Kartta tulee tähän</p>
-        </div>
+          <button id="product-map-btn" type="button" aria-label="Kartta"
+            class="flex flex-row items-center gap-2 bg-blue-600 rounded-xl text-white p-3 active:bg-blue-700">
+            <i class="fa-solid fa-location-dot"></i><span class="hidden md:block">Kartta</span>
+          </button>
+        </section>
+
+        <section class="flex flex-col gap-2">
+          <h2 class="text-2xl font-bold">Kuvaus</h2>
+          <p id="product-description"></p>
+        </section>
+
+        <section class="flex flex-col gap-2">
+          <h2 class="text-2xl font-bold">Lisätietoa</h2>
+          <div class="flex flex-col gap-1">
+            <p><b>Kunto: </b><span id="product-condition">Kunto</span></p>
+            <p>
+              <b>Kategoria: </b><span id="product-category">Kategoria</span>
+            </p>
+            <p>
+              <b>Sijainti: </b><span id="product-street-address">Osoite</span>
+              <span id="product-postal-code">00000</span>
+              <span id="product-city">Espoo</span>
+            </p>
+            <p>
+              <b>Lisätty: </b><span id="product-creation-date">1.1.2026</span>
+            </p>
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-2">
+          <h2 class="text-2xl font-bold">Tietoa myyjästä</h2>
+          <div class="flex flex-row gap-2 items-center">
+            <a href="#" id="product-seller-info"
+              class="flex flex-row items-center gap-3 bg-gray-200 dark:bg-gray-800 p-3 rounded-full w-fit">
+              <img src="images/user-svgrepo-com.svg" id="product-seller-avatar" alt="Myyjän kuva"
+                class="bg-white dark:bg-gray-200 size-12 rounded-full" />
+              <div>
+                <p class="font-bold text-blue-600 dark:text-blue-400" id="product-seller-name">
+                  Myyjänkäyttis
+                </p>
+                <p><span id="product-seller-rating">0</span>/5 tähteä</p>
+              </div>
+            </a>
+            <button id="rate-seller-btn" type="button"
+              class="hidden flex flex-row items-center gap-2 bg-blue-600 text-white rounded-full p-3 hover:bg-blue-500 active:bg-blue-700">
+              <i class="fa-solid fa-star"></i> Arvostele
+            </button>
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-2">
+          <h2 class="text-2xl font-bold">Kommentit</h2>
+          <form id="product-comment-form" class="hidden flex flex-col gap-2">
+            <label for="comment-content" class="text-xl font-bold">Kirjoita kommentti</label>
+            <textarea id="comment-content" name="content" rows="3" placeholder="Kirjoita..." maxlength="255" required
+              class="w-full rounded-xl border-2 border-gray-300 p-3 text-lg focus:border-blue-600 focus:outline-none dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:placeholder-gray-400 dark:focus:border-blue-500"></textarea>
+            <input type="submit" id="comment-send" value="Lisää kommentti"
+              class="w-fit bg-blue-600 p-4 rounded-2xl text-white text-lg font-semibold cursor-pointer" />
+          </form>
+          <div id="product-comment-section" class="flex flex-col gap-2"></div>
+        </section>
       </div>
     </div>
+  </main>
 
-    <!-- Kirjautumis- / rekisteröitymispopup -->
-    <dialog
-      id="auth-dialog"
-      class="m-auto w-[90%] max-w-sm rounded-3xl p-7 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm dark:bg-gray-800 dark:text-gray-100 dark:backdrop:bg-black/70"
-    >
-      <div class="flex flex-col gap-4 text-center">
-        <h2 id="auth-dialog-title" class="text-xl font-bold">
-          Kirjaudu sisään
+  <!-- kartta-popup (piilossa kunnes Kartta-nappia painetaan) -->
+  <div id="map-popup" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-gray-800 dark:text-gray-100 shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between gap-4 p-3 border-b border-gray-200 dark:border-gray-700">
+        <h2 class="text-lg font-bold">
+          <i class="fa-solid fa-location-dot text-blue-600 dark:text-blue-400"></i>
+          Sijainti
         </h2>
-        <p id="auth-dialog-text" class="text-gray-600 dark:text-gray-300">
-          Haluatko kirjautua sisään vai luoda uuden tunnuksen?
-        </p>
+        <button id="map-close-btn" type="button" aria-label="Sulje"
+          class="rounded-full size-10 hover:bg-gray-100 active:bg-gray-200 dark:hover:bg-gray-700 dark:active:bg-gray-600">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
 
-        <a
-          href="login.html"
-          class="rounded-full bg-blue-600 px-6 py-3 text-white hover:bg-blue-500 active:bg-blue-700"
-        >
-          Kirjaudu
-        </a>
-        <a
-          href="register.html"
-          class="rounded-full bg-sky-200 px-6 py-3 text-blue-900 hover:bg-sky-300 active:bg-sky-400 dark:bg-sky-900 dark:text-sky-100 dark:hover:bg-sky-800 dark:active:bg-sky-700"
-        >
-          Rekisteröidy
-        </a>
-        <button
-          type="button"
-          id="auth-dialog-close"
-          class="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
-        >
+      <!-- kartta tulee tähän -->
+      <div id="map-container"
+        class="flex flex-col items-center justify-center gap-2 w-full h-[60vh] bg-gray-100 text-gray-500 dark:bg-gray-900 dark:text-gray-400">
+        <i class="fa-solid fa-map-location-dot text-5xl"></i>
+        <p>Kartta tulee tähän</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kirjautumis- / rekisteröitymispopup -->
+  <dialog id="auth-dialog"
+    class="m-auto w-[90%] max-w-sm rounded-3xl p-7 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm dark:bg-gray-800 dark:text-gray-100 dark:backdrop:bg-black/70">
+    <div class="flex flex-col gap-4 text-center">
+      <h2 id="auth-dialog-title" class="text-xl font-bold">
+        Kirjaudu sisään
+      </h2>
+      <p id="auth-dialog-text" class="text-gray-600 dark:text-gray-300">
+        Haluatko kirjautua sisään vai luoda uuden tunnuksen?
+      </p>
+
+      <a href="login.html" class="rounded-full bg-blue-600 px-6 py-3 text-white hover:bg-blue-500 active:bg-blue-700">
+        Kirjaudu
+      </a>
+      <a href="register.html"
+        class="rounded-full bg-sky-200 px-6 py-3 text-blue-900 hover:bg-sky-300 active:bg-sky-400 dark:bg-sky-900 dark:text-sky-100 dark:hover:bg-sky-800 dark:active:bg-sky-700">
+        Rekisteröidy
+      </a>
+      <button type="button" id="auth-dialog-close"
+        class="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+        Peruuta
+      </button>
+    </div>
+  </dialog>
+
+  <!-- REVIEW DIALOG -->
+  <dialog id="review-dialog"
+    class="m-auto w-[90%] max-w-sm overflow-hidden rounded-3xl p-0 shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm dark:bg-gray-800 dark:text-gray-100 dark:backdrop:bg-black/70">
+    <!-- yläosa -->
+    <div class="flex flex-col items-center gap-1 bg-blue-600 px-7 pb-5 pt-6 text-center text-white">
+      <span class="flex size-12 items-center justify-center rounded-full bg-white/20 text-2xl">
+        <i class="fa-solid fa-ranking-star"></i>
+      </span>
+      <h2 id="review-dialog-title" class="mt-1 text-xl font-bold">
+        Arvostele käyttäjä
+      </h2>
+      <p id="review-dialog-text" class="text-sm text-blue-100">
+        Kuinka arvostelisit käyttäjän "<span id="review-dialog-user" class="font-semibold text-white"></span>"?
+      </p>
+    </div>
+
+    <!-- lomake -->
+    <form id="review-form" class="flex flex-col items-center gap-5 px-7 pb-6 pt-6">
+      <!-- tähdet -->
+      <div class="flex flex-col items-center gap-2">
+        <div id="review-stars" class="flex gap-1 text-4xl" role="radiogroup" aria-label="Arvosana">
+          <button type="button" data-value="1" aria-label="1 tähti"
+            class="star-btn text-gray-300 dark:text-gray-600 transition duration-150 hover:scale-125 focus:outline-none">
+            <i class="fa-solid fa-star"></i>
+          </button>
+          <button type="button" data-value="2" aria-label="2 tähteä"
+            class="star-btn text-gray-300 dark:text-gray-600 transition duration-150 hover:scale-125 focus:outline-none">
+            <i class="fa-solid fa-star"></i>
+          </button>
+          <button type="button" data-value="3" aria-label="3 tähteä"
+            class="star-btn text-gray-300 dark:text-gray-600 transition duration-150 hover:scale-125 focus:outline-none">
+            <i class="fa-solid fa-star"></i>
+          </button>
+          <button type="button" data-value="4" aria-label="4 tähteä"
+            class="star-btn text-gray-300 dark:text-gray-600 transition duration-150 hover:scale-125 focus:outline-none">
+            <i class="fa-solid fa-star"></i>
+          </button>
+          <button type="button" data-value="5" aria-label="5 tähteä"
+            class="star-btn text-gray-300 dark:text-gray-600 transition duration-150 hover:scale-125 focus:outline-none">
+            <i class="fa-solid fa-star"></i>
+          </button>
+        </div>
+        <p class="text-3xl font-bold text-gray-800 dark:text-gray-100">
+          <span id="review-value">0</span><span class="text-lg font-medium text-gray-400"> / 5</span>
+        </p>
+        <p id="review-label" class="h-5 text-sm font-medium text-gray-500 dark:text-gray-400">
+          Valitse tähdet
+        </p>
+      </div>
+
+      <!-- valittu arvosana lähtee tästä -->
+      <input id="rating" name="rating" type="hidden" value="0" />
+
+      <!-- hidden form field to send seller_id with review -->
+      <input type="number" id="seller_id" name="seller_id" class="hidden" />
+
+      <!-- napit -->
+      <div class="flex w-full flex-col gap-2">
+        <input type="submit" value="Arvostele" disabled
+          class="w-full cursor-pointer rounded-full bg-blue-600 px-6 py-3 font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-lg active:translate-y-0 active:scale-95 active:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:bg-blue-600 disabled:hover:shadow-none" />
+        <button type="button" id="review-dialog-close"
+          class="w-full rounded-full px-6 py-2 text-sm text-gray-500 transition hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-200">
           Peruuta
         </button>
       </div>
-    </dialog>
+    </form>
+  </dialog>
+</body>
 
-    <!-- REVIEW DIALOG -->
-    <dialog
-      id="review-dialog"
-      class="m-auto w-[90%] max-w-sm overflow-hidden rounded-3xl p-0 shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-sm dark:bg-gray-800 dark:text-gray-100 dark:backdrop:bg-black/70"
-    >
-      <!-- yläosa -->
-      <div
-        class="flex flex-col items-center gap-1 bg-blue-600 px-7 pb-5 pt-6 text-center text-white"
-      >
-        <span
-          class="flex size-12 items-center justify-center rounded-full bg-white/20 text-2xl"
-        >
-          <i class="fa-solid fa-ranking-star"></i>
-        </span>
-        <h2 id="review-dialog-title" class="mt-1 text-xl font-bold">
-          Arvostele käyttäjä
-        </h2>
-        <p id="review-dialog-text" class="text-sm text-blue-100">
-          Kuinka arvostelisit käyttäjän "<span
-            id="review-dialog-user"
-            class="font-semibold text-white"
-          ></span
-          >"?
-        </p>
-      </div>
-
-      <!-- lomake -->
-      <form
-        id="review-form"
-        class="flex flex-col items-center gap-5 px-7 pb-6 pt-6"
-      >
-        <!-- tähdet -->
-        <div class="flex flex-col items-center gap-2">
-          <div
-            id="review-stars"
-            class="flex gap-1 text-4xl"
-            role="radiogroup"
-            aria-label="Arvosana"
-          >
-            <button
-              type="button"
-              data-value="1"
-              aria-label="1 tähti"
-              class="star-btn text-gray-300 dark:text-gray-600 transition duration-150 hover:scale-125 focus:outline-none"
-            >
-              <i class="fa-solid fa-star"></i>
-            </button>
-            <button
-              type="button"
-              data-value="2"
-              aria-label="2 tähteä"
-              class="star-btn text-gray-300 dark:text-gray-600 transition duration-150 hover:scale-125 focus:outline-none"
-            >
-              <i class="fa-solid fa-star"></i>
-            </button>
-            <button
-              type="button"
-              data-value="3"
-              aria-label="3 tähteä"
-              class="star-btn text-gray-300 dark:text-gray-600 transition duration-150 hover:scale-125 focus:outline-none"
-            >
-              <i class="fa-solid fa-star"></i>
-            </button>
-            <button
-              type="button"
-              data-value="4"
-              aria-label="4 tähteä"
-              class="star-btn text-gray-300 dark:text-gray-600 transition duration-150 hover:scale-125 focus:outline-none"
-            >
-              <i class="fa-solid fa-star"></i>
-            </button>
-            <button
-              type="button"
-              data-value="5"
-              aria-label="5 tähteä"
-              class="star-btn text-gray-300 dark:text-gray-600 transition duration-150 hover:scale-125 focus:outline-none"
-            >
-              <i class="fa-solid fa-star"></i>
-            </button>
-          </div>
-          <p class="text-3xl font-bold text-gray-800 dark:text-gray-100">
-            <span id="review-value">0</span
-            ><span class="text-lg font-medium text-gray-400"> / 5</span>
-          </p>
-          <p
-            id="review-label"
-            class="h-5 text-sm font-medium text-gray-500 dark:text-gray-400"
-          >
-            Valitse tähdet
-          </p>
-        </div>
-
-        <!-- valittu arvosana lähtee tästä -->
-        <input id="rating" name="rating" type="hidden" value="0" />
-
-        <!-- hidden form field to send seller_id with review -->
-        <input type="number" id="seller_id" name="seller_id" class="hidden" />
-
-        <!-- napit -->
-        <div class="flex w-full flex-col gap-2">
-          <input
-            type="submit"
-            value="Arvostele"
-            disabled
-            class="w-full cursor-pointer rounded-full bg-blue-600 px-6 py-3 font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-lg active:translate-y-0 active:scale-95 active:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:bg-blue-600 disabled:hover:shadow-none"
-          />
-          <button
-            type="button"
-            id="review-dialog-close"
-            class="w-full rounded-full px-6 py-2 text-sm text-gray-500 transition hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-200"
-          >
-            Peruuta
-          </button>
-        </div>
-      </form>
-    </dialog>
-  </body>
 </html>
