@@ -25,12 +25,12 @@
 
     <!-- takaisin-nappi -->
     <div class="hidden md:block sticky top-24 z-20 w-fit">
-      <button id="back-btn" type="button"
-        class="group flex flex-row items-center gap-2 rounded-xl border border-white/60 bg-white/40 p-3 text-black shadow-md backdrop-blur-md
+      <button id="back-btn" type="button" class="group flex flex-row items-center gap-2 rounded-xl border border-white/60 bg-white/40 p-3 text-black shadow-md backdrop-blur-md
                transition duration-200 ease-out
                hover:-translate-y-1 hover:bg-white/60 hover:shadow-lg
                active:translate-y-0 active:scale-95">
-        <i class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i><span>Takaisin</span>
+        <i
+          class="fa-solid fa-arrow-left transition-transform duration-200 group-hover:-translate-x-1"></i><span>Takaisin</span>
       </button>
     </div>
 
@@ -68,7 +68,7 @@
           </button>-->
 
           <button id="like-btn" type="button" aria-label="Tykkää"
-            class="hidden flex flex-row items-center gap-2 rounded-xl bg-red-100 p-3 text-red-400 active:text-red-600">
+            class="hidden flex flex-row items-center gap-2 rounded-xl bg-red-100 p-3 text-red-400 active:text-red-500 active:bg-red-300">
             <i class="fa-solid fa-heart"></i><span class="hidden md:block">Tykkää</span>
           </button>
 
@@ -88,7 +88,7 @@
           <div class="flex flex-col gap-1">
             <p><b>Kunto: </b><span id="product-condition">Kunto</span></p>
             <p>
-              <b>Kategoria: </b><a id="product-category" href="#">Kategoria</a>
+              <b>Kategoria: </b><span id="product-category">Kategoria</span>
             </p>
             <p>
               <b>Sijainti: </b><span id="product-street-address">Osoite</span>
@@ -109,7 +109,7 @@
               <img src="images/user-svgrepo-com.svg" id="product-seller-avatar" alt="Myyjän kuva"
                 class="bg-white size-12 rounded-full" />
               <div>
-                <p class="font-bold" id="product-seller-name">Myyjänkäyttis</p>
+                <p class="font-bold text-blue-600" id="product-seller-name">Myyjänkäyttis</p>
                 <p><span id="product-seller-rating">0</span>/5 tähteä</p>
               </div>
             </a>
@@ -209,15 +209,20 @@
       <div class="flex flex-col items-center gap-2">
         <div id="review-stars" class="flex gap-1 text-4xl" role="radiogroup" aria-label="Arvosana">
           <button type="button" data-value="1" aria-label="1 tähti"
-            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i
+              class="fa-solid fa-star"></i></button>
           <button type="button" data-value="2" aria-label="2 tähteä"
-            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i
+              class="fa-solid fa-star"></i></button>
           <button type="button" data-value="3" aria-label="3 tähteä"
-            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i
+              class="fa-solid fa-star"></i></button>
           <button type="button" data-value="4" aria-label="4 tähteä"
-            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i
+              class="fa-solid fa-star"></i></button>
           <button type="button" data-value="5" aria-label="5 tähteä"
-            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i class="fa-solid fa-star"></i></button>
+            class="star-btn text-gray-300 transition duration-150 hover:scale-125 focus:outline-none"><i
+              class="fa-solid fa-star"></i></button>
         </div>
         <p class="text-3xl font-bold text-gray-800">
           <span id="review-value">0</span><span class="text-lg font-medium text-gray-400"> / 5</span>

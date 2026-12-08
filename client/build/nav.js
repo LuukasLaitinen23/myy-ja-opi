@@ -13,7 +13,7 @@ const loadNav = (userData) => {
         avatarUrl = 'images/user-svgrepo-com.svg';
         username = "Kirjaudu";
     }
-     let headerHtml = `
+    let headerHtml = `
   <header class="
     flex flex-wrap justify-between items-center gap-8
     sticky top-0 z-10

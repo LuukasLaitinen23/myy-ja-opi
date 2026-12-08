@@ -73,34 +73,17 @@ const renderFrontpageProducts = (productsList: Product[]) => {
   }
 
   for (const product of productsList) {
-    const {product_id, title, price, image, postal_code, city, category_id} =
+    const {product_id, title, price, image, city, category_id} =
       product;
     let cardHtml = `
-        <div class="flex flex-col justify-around bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] product-card group" id="product-${product_id}-card" data-product-category="${category_id}">
-          <button id="product-${product_id}-heart"
-          class="absolute hidden
-          rounded-full
-          bg-white
-          text-stone-400
-          w-10
-          h-10
-          top-4
-          left-4
-          shadow-md
-          shadow-black/30
-          group-hover:block
-          hover:text-red-400
-          active:text-red-600">
-          <i class="fa-solid fa-heart"></i>
-          </button>
-          <a class="text-xl font-bold text-black" href="product.html?=${product_id}">
+        <a class="flex flex-col justify-around bg-white shadow-md shadow-black-950 rounded-3xl p-3 gap-3 min-w-[200px] text-xl font-bold text-black product-card group" id="product-${product_id}-card" data-product-category="${category_id}" href="product.html?=${product_id}">
           <img src="${imgUrl}${image}" alt="" aria-hidden="true" class="w-[100%] h-auto aspect-square rounded-2xl object-contain">
-          ${title}</a>
+          ${title}
           <div>
             <p class="text-sm text-gray-600">${city}</p>
-            <p class="text-xl text-blue-600">${price}€</p>
+            <p class="text-xl text-green-600">${price}€</p>
           </div>
-        </div>
+        </a>
 
         `;
     target.innerHTML += cardHtml;
@@ -175,8 +158,6 @@ const renderProductPage = (productData: Product) => {
   }
   // categories
   document.querySelector('#product-category')!.textContent = category_name;
-  document.querySelector('#product-category')!.href =
-    `categories/${category_id}`;
   //address
   document.querySelector('#product-street-address')!.textContent =
     street_address;
