@@ -163,7 +163,7 @@ h3 {
   padding: 28px;
   box-shadow: var(--shadow-soft);
   */
-  background-color: var(--surface);
+  /* background-color: var(--surface); */
 }
 
 #search-form > div:first-of-type {
@@ -341,56 +341,56 @@ header {
 
 /* Etusivun tuoteruudukko */
 #product-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    width: 100%;
-    min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
 }
 
 /* Tuotekortit */
 #product-row .product-card {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    padding: 10px;
-    box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
 }
 
 /* Tuotteiden kuvat */
 #product-row .product-card img {
-    width: 100%;
-    max-width: 100%;
-    display: block;
+  width: 100%;
+  max-width: 100%;
+  display: block;
 }
 
 /* Tabletit ja tietokoneet */
 @media (min-width: 768px) {
-    #product-row {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
-    }
+  #product-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
 }
 
 #product-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-    min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  min-width: 0;
 }
 
 #product-row .product-card {
-    min-width: 0;
-    width: 100%;
-    max-width: 100%;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 #product-row .product-card a {
-    min-width: 0;
-    overflow-wrap: anywhere;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 768px) {
-    #product-row {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+  #product-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
